@@ -342,7 +342,7 @@ ul.lx-rank { list-style: none; padding: 0; }
 
   <details id="method">
     <summary>How this was worked out</summary>
-    <p>Spotify gives artists and tracks but no genres or release dates, so each one was tagged with a broad genre, a style and the decade its music comes from (for artists, the decade of their core catalogue). Top artists and most-played tracks count 3×, because they say more about long-run taste; recently played tracks, followed artists, each of the 119 songs on the Anytime Vibe playlist and each of my 777 Liked Songs count 1×. Spotify only returns about 20 items per question (top artists, top tracks, recent plays, followed artists); Anytime Vibe and Liked Songs were read from their playlist pages. Plenty of the liked songs are deep cuts, reissues and compilation tracks, so their tags are a best guess: songs whose artist's home country couldn't be placed are left off the map, and those without a confident release decade count toward genres but not decades. Countries, the genre lessons, the family tree and the liner notes were written with Claude, based on general music history; map outlines come from Natural Earth via world-atlas. Listening data is a snapshot from 2 December 2026.</p>
+    <p>Spotify gives artists and tracks but no genres or release dates, so each one was tagged with a broad genre, a style and the decade its music comes from (for artists, the decade of their core catalogue). Each source gets a fixed share of the total, so the biggest list can't outvote the others: top artists, most-played tracks and followed artists make up 40% (with top artists and most-played tracks counting 3× within that), the 119 songs on the Anytime Vibe playlist 15%, recently played tracks 15%, and my 777 Liked Songs 30%. Spotify only returns about 20 items per question (top artists, top tracks, recent plays, followed artists); Anytime Vibe and Liked Songs were read from their playlist pages. Plenty of the liked songs are deep cuts, reissues and compilation tracks, so their tags are a best guess: songs whose artist's home country couldn't be placed are left off the map, and those without a confident release decade count toward genres but not decades. Countries, the genre lessons, the family tree and the liner notes were written with Claude, based on general music history; map outlines come from Natural Earth via world-atlas. Listening data is a snapshot from 2 December 2026.</p>
   </details>
   </section>
 </div>
@@ -524,11 +524,11 @@ dash.draw('decade-chart', (el) => {
   if (genre) g.append('rect').attr('x', (r) => x(r.decade)).attr('width', x.bandwidth()).attr('y', (r) => y(r.part)).attr('height', (r) => y(0) - y(r.part)).attr('rx', 2)
     .style('fill', window.LX.colors[0]).style('opacity', (r) => (!selD || r.decade === selD ? 1 : 0.3));
   g.append('text').attr('x', (r) => x(r.decade) + x.bandwidth() / 2).attr('y', (r) => y(genre ? Math.max(r.part, 0) : r.weight) - 5).attr('text-anchor', 'middle')
-    .text((r) => (genre ? (r.part ? r.part : '') : d3.format('.0f')(r.share) + '%'));
+    .text((r) => (genre ? (r.part ? d3.format('.1f')(r.part) + '%' : '') : d3.format('.0f')(r.share) + '%'));
   const narrow = x.bandwidth() < 34;
   g.append('text').attr('x', (r) => x(r.decade) + x.bandwidth() / 2).attr('y', H - 6).attr('text-anchor', 'middle').text((r) => (narrow ? "'" + r.decade.slice(2) : r.decade));
   g.append('rect').attr('x', (r) => x(r.decade) - x.step() * x.paddingInner() / 2).attr('width', x.step()).attr('y', 0).attr('height', H).style('fill', 'transparent')
-    .on('mousemove', (ev, r) => tip.show(ev, r.decade, genre ? `${genre}: weight ${r.part} of ${r.weight}` : `${d3.format('.1f')(r.share)}% · ${r.items} artists/tracks`))
+    .on('mousemove', (ev, r) => tip.show(ev, r.decade, genre ? `${genre}: ${d3.format('.1f')(r.part)}% of all listening (the decade is ${d3.format('.1f')(r.weight)}%)` : `${d3.format('.1f')(r.share)}% · ${r.items} artists/tracks`))
     .on('mouseleave', () => tip.hide())
     .on('click', (ev, r) => { tip.hide(); window.LX.set({ decade: selD === r.decade ? null : r.decade }); });
 });
@@ -556,7 +556,7 @@ dash.draw('heatmap', (el) => {
       svg.append('rect').attr('class', 'lx-hit').attr('x', labW + j * cw + 1).attr('y', 22 + i * ch + 1).attr('width', cw - 2).attr('height', ch - 2).attr('rx', 2)
         .style('fill', c ? window.LX.colors[0] : 'var(--cds-chart-grid)')
         .style('fill-opacity', c ? (0.15 + 0.85 * c.w / max) * (on ? 1 : 0.35) : 0.5)
-        .on('mousemove', (ev) => tip.show(ev, `${gn}, ${d}`, c ? `weight ${c.w} · ${c.n} artists/tracks` : 'nothing yet'))
+        .on('mousemove', (ev) => tip.show(ev, `${gn}, ${d}`, c ? `${d3.format('.1f')(c.w)}% of listening · ${c.n} artists/tracks` : 'nothing yet'))
         .on('mouseleave', () => tip.hide())
         .on('click', () => { tip.hide(); const same = sg === gn && sd === d; window.LX.set(same ? { genre: null, decade: null } : { genre: gn, decade: d }); });
     });
@@ -755,7 +755,7 @@ dash.draw('tree', (el) => {
     }
     d3.select(this).attr('x', pick[0]).attr('y', pick[1]);
   });
-  g.on('mousemove', (ev, n) => tip.show(ev, n.label, `${n.region}, from about ${n.year} · e.g. ${n.example} · weight ${n.w}`)).on('mouseleave', () => tip.hide())
+  g.on('mousemove', (ev, n) => tip.show(ev, n.label, `${n.region}, from about ${n.year} · e.g. ${n.example} · ${d3.format('.1f')(n.w)}% of my listening`)).on('mouseleave', () => tip.hide())
     .on('click', (ev, n) => { tip.hide(); window.LX.treeSel = sel === n.nid ? null : n.nid; dash.draw('tree'); dash.draw('tree-detail'); });
 });
 
