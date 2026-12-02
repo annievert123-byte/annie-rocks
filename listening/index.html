@@ -194,6 +194,8 @@ ul.lx-rank { list-style: none; padding: 0; }
 .lx-tt-ra { font-size: 17px; color: #8A8578; line-height: 1.1; }
 .lx-tt-note { margin: 0; font-size: 13px; line-height: 1.45; color: #8A8578; }
 .lx-tt-empty { margin: 0; color: #8A8578; }
+.lx-tt-player { margin-top: 20px; border-radius: 12px; overflow: hidden; min-height: 152px; background: #1C1B19; }
+.lx-tt-player iframe { display: block; border: 0; }
 </style>
 </head>
 <body>
@@ -311,6 +313,7 @@ ul.lx-rank { list-style: none; padding: 0; }
     <section class="lx-tt-wrap" id="turntable-card" aria-label="Record player">
       <div class="lx-eyebrow">NOW SPINNING</div>
       <div class="lx-tt" data-draw="turntable"></div>
+      <div class="lx-tt-player"><div id="tt-player"></div></div>
     </section>
     <h3 class="lx-h3" id="shelf-h">My shelf</h3>
     <p class="lx-sub">Every record in the collection.</p>
@@ -571,7 +574,13 @@ window.LX.noteFor = (r) => {
   const a = window.LX.norm(album);
   return N.data.find((n) => window.LX.norm(n.album) === a || String(n.aliases || '').split(' | ').filter(Boolean).some((x) => window.LX.norm(x) === a)) || null;
 };
+window.LX.spId = (r) => {
+  if (/^[A-Za-z0-9]{10,30}$/.test(String(r.spotify || ''))) return r.spotify;
+  const n = window.LX.noteFor(r);
+  return n && /^[A-Za-z0-9]{10,30}$/.test(String(n.spotify || '')) ? n.spotify : null;
+};
 window.LX.spotifyFor = (r) => {
+  if (window.LX.spId(r)) return 'https://open.spotify.com/album/' + window.LX.spId(r);
   const n = window.LX.noteFor(r);
   return n && /^[A-Za-z0-9]{10,30}$/.test(String(n.spotify || '')) ? 'https://open.spotify.com/album/' + n.spotify
     : 'https://open.spotify.com/search/' + encodeURIComponent((r.artist || '') + ' ' + (r.album || ''));
@@ -839,7 +848,7 @@ window.LX.crackle = (on) => {
     }
     const src = ctx.createBufferSource(); src.buffer = buf; src.loop = true;
     const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 3800;
-    const g = ctx.createGain(); g.gain.value = 0.55;
+    const g = ctx.createGain(); g.gain.value = 0.16;
     src.connect(lp); lp.connect(g); g.connect(ctx.destination); src.start(); A.src = src;
   } catch (e) {}
 };
@@ -874,7 +883,39 @@ window.LX.scratch = (() => {
     kill() { if (!nodes) return; try { nodes.noise.stop(); nodes.osc.stop(); } catch (e) {} nodes = null; }
   };
 })();
-window.LX.ttPlay = (on) => {
+// Spotify player: the embed lives outside the redrawn turntable so it survives redraws
+window.LX.sp = { ctl: null, uri: null, quietUntil: 0, pos: null };
+window.LX.curRec = () => { const o = window.LX.owned(); return o ? o.find((r) => String(r.id) === window.LX.tt.id) : null; };
+window.LX.spLoad = (play) => {
+  const S = window.LX.sp, r = window.LX.curRec(), id = r && window.LX.spId(r);
+  if (!S.ctl || !id) return;
+  const uri = 'spotify:album:' + id;
+  S.quietUntil = performance.now() + 2500;
+  if (S.uri !== uri) { S.uri = uri; S.pos = null; S.ctl.loadUri(uri); if (play) setTimeout(() => S.ctl.play(), 700); }
+  else if (play) S.ctl.resume ? S.ctl.resume() : S.ctl.play();
+};
+window.onSpotifyIframeApiReady = (API) => {
+  const el = document.getElementById('tt-player');
+  const boot = () => {
+    const r = window.LX.curRec(), id = r && window.LX.spId(r);
+    if (!id) { setTimeout(boot, 300); return; }
+    window.LX.sp.uri = 'spotify:album:' + id;
+    API.createController(el, { uri: window.LX.sp.uri, width: '100%', height: 152, theme: 'dark' }, (ctl) => {
+      window.LX.sp.ctl = ctl;
+      ctl.addListener('playback_update', (e) => {
+        const d = e.data || {}, T = window.LX.tt, S = window.LX.sp;
+        S.pos = typeof d.position === 'number' ? d.position : null;
+        if (performance.now() < S.quietUntil) return;
+        if (!d.isPaused && !T.playing) window.LX.ttPlay(true, true);
+        else if (d.isPaused && T.playing && T.dropped) window.LX.ttPlay(false, true);
+      });
+      if (window.LX.tt.playing) window.LX.spLoad(true);
+    });
+  };
+  boot();
+};
+window.LX.ttPlay = (on, fromPlayer) => {
+  if (!fromPlayer) { const S = window.LX.sp; if (on) window.LX.spLoad(true); else if (S.ctl) { S.quietUntil = performance.now() + 1500; S.ctl.pause(); } }
   const T = window.LX.tt;
   T.playing = on;
   if (!on) { T.dropped = false; window.LX.crackle(false); }
@@ -945,16 +986,15 @@ dash.draw('turntable', (el) => {
   lcd.append(st, tt, ta, clock);
 
   const ctl = document.createElement('div'); ctl.className = 'lx-tt-ctl';
-  const sp = document.createElement('a'); sp.className = 'lx-tt-btn hot'; sp.href = window.LX.spotifyFor(cur); sp.target = '_blank'; sp.rel = 'noopener';
-  sp.textContent = 'Play it on Spotify ↗';
-  sp.addEventListener('click', () => { if (!T.playing) window.LX.ttPlay(true); });
-  const pb = document.createElement('button'); pb.type = 'button'; pb.className = 'lx-tt-btn';
-  pb.textContent = T.playing ? 'Lift the needle' : 'Drop the needle'; pb.setAttribute('aria-pressed', T.playing ? 'true' : 'false');
+  const sp = document.createElement('a'); sp.className = 'lx-tt-btn'; sp.href = window.LX.spotifyFor(cur); sp.target = '_blank'; sp.rel = 'noopener';
+  sp.textContent = 'Open in Spotify ↗';
+  const pb = document.createElement('button'); pb.type = 'button'; pb.className = 'lx-tt-btn hot';
+  pb.textContent = T.playing ? '❚❚ Lift the needle' : '▶ Drop the needle'; pb.setAttribute('aria-pressed', T.playing ? 'true' : 'false');
   pb.onclick = () => window.LX.ttPlay(!T.playing);
   const cb = document.createElement('button'); cb.type = 'button'; cb.className = 'lx-tt-btn';
-  cb.textContent = 'Sound: ' + (window.LX.audio.on ? 'on' : 'off'); cb.setAttribute('aria-pressed', window.LX.audio.on ? 'true' : 'false');
+  cb.textContent = 'Crackle: ' + (window.LX.audio.on ? 'on' : 'off'); cb.setAttribute('aria-pressed', window.LX.audio.on ? 'true' : 'false');
   cb.onclick = () => { window.LX.audio.on = !window.LX.audio.on; window.LX.crackle(T.playing && T.dropped); dash.draw('turntable'); };
-  ctl.append(sp, pb, cb);
+  ctl.append(pb, sp, cb);
 
   const list = document.createElement('div'); list.className = 'lx-tt-list'; list.setAttribute('role', 'list');
   recs.forEach((r) => {
@@ -964,12 +1004,12 @@ dash.draw('turntable', (el) => {
     const name = document.createElement('span'); name.className = 'lx-tt-rn'; name.textContent = r.album || '';
     const who = document.createElement('span'); who.className = 'lx-tt-ra'; who.textContent = r.artist || '';
     b.append(dot, name, who);
-    b.onclick = () => { if (on) return; T.id = String(r.id); T.arm = T.playing ? Math.min(T.arm, 0.4) : T.arm; T.dropped = false; T.elapsed = 0; if (T.playing) window.LX.crackle(false); dash.draw('turntable'); };
+    b.onclick = () => { if (on) return; T.id = String(r.id); T.arm = T.playing ? Math.min(T.arm, 0.4) : T.arm; T.dropped = false; T.elapsed = 0; if (T.playing) window.LX.crackle(false); window.LX.spLoad(T.playing); dash.draw('turntable'); };
     list.appendChild(b);
   });
 
   const note = document.createElement('p'); note.className = 'lx-tt-note';
-  note.textContent = 'Pick a record, then press Play: the turntable spins here and the album opens in Spotify. Grab the record and drag it back and forth to scratch. The crackle and scratch sounds play here; the music plays in Spotify.';
+  note.textContent = 'Pick a record and drop the needle to play it right here through Spotify. If you\'re logged in to Spotify in this browser you\'ll hear full tracks; otherwise Spotify plays 30-second previews. Grab the record and drag it to scratch.';
   side.append(lcd, ctl, list, note);
   el.append(deck, side);
 });
@@ -1039,10 +1079,11 @@ dash.draw('turntable', (el) => {
     for (let y = -4; y <= 4; y++) for (let x = -4; x <= 4; x++) { const r = Math.sqrt(x * x + y * y); if (r <= 4.2) set(PX + x, PY + y, r <= 2 ? P.rim2 : P.top); }
     ctx2.putImageData(img, 0, 0);
     const clk = document.getElementById('tt-clock');
-    if (clk) { const s = Math.floor(T.elapsed / 1000), txt = String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); if (clk.textContent !== txt) clk.textContent = txt; }
+    if (clk) { const s = Math.floor((window.LX.sp.pos != null && T.playing ? window.LX.sp.pos : T.elapsed) / 1000), txt = String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); if (clk.textContent !== txt) clk.textContent = txt; }
   };
   requestAnimationFrame(frame);
 }
 </script>
+<script src="https://open.spotify.com/embed/iframe-api/v1" async></script>
 </body>
 </html>
