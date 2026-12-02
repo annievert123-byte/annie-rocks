@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ease — personal styling for men, a concept by Annie Vert</title>
+<meta name="description" content="A mock-up for a men's personal styling business in the Bay Area, designed by Annie Vert.">
+<meta property="og:title" content="Ease — personal styling for men, a concept by Annie Vert">
+<meta property="og:description" content="A mock-up for a men's personal styling business in the Bay Area, designed by Annie Vert.">
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=VT323&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F3EF}
+a{color:#2E3F8F}a:hover{color:#1F2C66}
+@keyframes ease-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.ease-track{animation:ease-marquee 28s linear infinite}
+@media (prefers-reduced-motion: reduce){.ease-track{animation:none}}
+.ease-cta:hover{background:#1F2C66 !important}
+.ease-ghost:hover{background:#111111 !important;color:#F4F3EF !important}
+.ease-card:hover{border-color:#111111 !important}
+@keyframes ease-blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+.ease-blink{animation:ease-blink 1.1s steps(1) infinite}
+@media (prefers-reduced-motion: reduce){.ease-blink{animation:none}}
+@media (pointer: fine){.ease-xh,.ease-xh *{cursor:none !important}.ease-xh input,.ease-xh select,.ease-xh textarea{cursor:text !important}}
+</style>
+
+</head>
+<body>
+<div id="dc-root"></div>
+<a href="/" style="position:fixed;left:16px;bottom:16px;z-index:9999;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border-radius:999px;background:#111111;color:#F4F3EF;font:500 13px/1 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.04em;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.18)">← A CONCEPT BY ANNIE VERT</a>
+<script src="/vendor/preact.min.js"></script>
+<script>
+
+var h = preact.h;
+function L(s, p) { var parts = p.split('.'); var o = s[parts[0]]; for (var i = 1; i < parts.length && o != null; i++) o = o[parts[i]]; return o; }
+function T(x) { return x == null || x === false ? '' : String(x); }
+function A(x) { return Array.isArray(x) ? x : []; }
+class DCLogic {
+  constructor(props) { this.props = props || {}; this.state = {}; }
+  setState(p, cb) {
+    var n = typeof p === 'function' ? p(this.state, this.props) : p;
+    this.state = Object.assign({}, this.state, n);
+    if (this.__app) this.__app.forceUpdate(cb); else if (cb) cb();
+  }
+  forceUpdate(cb) { if (this.__app) this.__app.forceUpdate(cb); }
+}
+
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { spin: 0, frame: 0, settled: false, spawned: 0, leaving: false, gone: false, xhOn: false, xhX: 0, xhY: 0, xhLink: false };
+    this.xhRaf = null;
+    this.xhMove = (e) => {
+      const tg = e.target;
+      this.xhPos = { x: e.clientX, y: e.clientY, link: !!(tg && tg.closest && tg.closest('a,button,select,input,textarea,label')) };
+      if (this.xhRaf) return;
+      this.xhRaf = requestAnimationFrame(() => {
+        this.xhRaf = null;
+        const p = this.xhPos;
+        this.setState({ xhOn: true, xhX: p.x, xhY: p.y, xhLink: p.link });
+      });
+    };
+    this.xhOut = (e) => { if (!e.relatedTarget) this.setState({ xhOn: false }); };
+    this.bodies = [];
+    this.raf = null;
+    this.mouse = null;
+    this.settledOnce = false;
+    this.spawned = 0;
+    this.total = 44;
+    this.W = 1440;
+    this.floor = 860;
+    this.loop = (t) => this.tick(t);
+    this.onLeave = () => { this.mouse = null; };
+    this.onMove = (e) => {
+      const x = e.clientX;
+      const y = e.clientY;
+      const now = performance.now();
+      let vx = 0, vy = 0;
+      if (this.mouse) {
+        const dtm = Math.max(8, now - this.mouse.t);
+        vx = ((x - this.mouse.x) / dtm) * 1000;
+        vy = ((y - this.mouse.y) / dtm) * 1000;
+      }
+      this.mouse = { x, y, t: now, vx, vy };
+      if (!this.raf && !this.state.leaving && this.spawned >= this.total && this.bodies.length) {
+        this.calm = 0;
+        this.last = null;
+        this.raf = requestAnimationFrame(this.loop);
+      }
+    };
+    this.skipLoader = () => this.leave();
+    this.replayLoader = () => this.startLoader(true);
+    this.ticking = false;
+    this.onScroll = (e) => {
+      if (this.ticking) return;
+      this.ticking = true;
+      requestAnimationFrame(() => {
+        this.ticking = false;
+        const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduce) return;
+        const t = e && e.target;
+        const y = (!t || t === document || t === document.documentElement || t === document.body) ? (window.scrollY || document.documentElement.scrollTop || 0) : (t.scrollTop || 0);
+        this.setState({ spin: Math.round(y * 0.6) % 360 });
+      });
+    };
+  }
+  componentDidMount() {
+    window.addEventListener('scroll', this.onScroll, true);
+    if (window.matchMedia && window.matchMedia('(pointer: fine)').matches) {
+      window.addEventListener('mousemove', this.xhMove, { passive: true });
+      document.addEventListener('mouseout', this.xhOut);
+    }
+    this.startLoader(false);
+  }
+  buildShapes(px) {
+    const tee = ['....###..###....','..############..','.##############.','################','################','...##########...','...##########...','...##########...','...##########...','...##########...','...##########...','...##########...','...##########...','...##########...'];
+    const jeans = ['##########','##########','##########','##########','##########','####..####','####..####','####..####','####..####','####..####','####..####','####..####','####..####','####..####','####..####','####..####'];
+    return [
+      { d: this.toPath(tee), cols: 16, rows: 14, px, colors: ['#FFFFFF', '#FFFFFF', '#FFFFFF', '#111111', '#111111', '#2E3F8F', '#9DB2D8'] },
+      { d: this.toPath(jeans), cols: 10, rows: 16, px, colors: ['#1F2C66', '#2E3F8F', '#2E3F8F', '#5D79B8', '#9DB2D8', '#2B2B28'] }
+    ];
+  }
+  makeBody(i) {
+    const s = this.shapes[i % 2];
+    const w = s.cols * s.px;
+    const h = s.rows * s.px;
+    const margin = Math.min(120, this.W * 0.08);
+    const x = margin + Math.random() * Math.max(10, this.W - 2 * margin - w);
+    return {
+      w, h, x, y: -h - 40,
+      vx: (Math.random() - 0.5) * 260,
+      vy: 450 + Math.random() * 250,
+      r: (Math.random() - 0.5) * 40,
+      tilt: (Math.random() - 0.5) * 18,
+      d: s.d, vb: '0 0 ' + s.cols + ' ' + s.rows,
+      color: s.colors[Math.floor(Math.random() * s.colors.length)]
+    };
+  }
+  step(dt) {
+    const g = 3300;
+    const bs = this.bodies;
+    const m = this.mouse;
+    if (m && performance.now() - m.t < 140) {
+      const R = 180;
+      const speed = Math.min(2500, Math.hypot(m.vx, m.vy));
+      for (const b of bs) {
+        const dx = b.x + b.w / 2 - m.x;
+        const dy = b.y + b.h / 2 - m.y;
+        const dist = Math.hypot(dx, dy);
+        if (dist >= R) continue;
+        const f = 1 - dist / R;
+        const nx = dist > 0 ? dx / dist : 0;
+        const ny = dist > 0 ? dy / dist : -1;
+        const push = (500 + speed * 0.9) * f * dt * 7;
+        b.vx += nx * push + m.vx * 0.35 * f * dt * 7;
+        b.vy += ny * push + m.vy * 0.35 * f * dt * 7 - 700 * f * dt * 7;
+      }
+    }
+    for (const b of bs) {
+      b.vy += g * dt;
+      b.x += b.vx * dt;
+      b.y += b.vy * dt;
+      b.vx *= 1 - 0.8 * dt;
+      if (b.x < 0) { b.x = 0; b.vx = -b.vx * 0.4; }
+      if (b.x + b.w > this.W) { b.x = this.W - b.w; b.vx = -b.vx * 0.4; }
+      if (b.y + b.h > this.floor) {
+        b.y = this.floor - b.h;
+        if (b.vy > 0) b.vy = -b.vy * 0.35;
+        if (Math.abs(b.vy) < 90) b.vy = 0;
+        b.vx *= 0.82;
+      }
+    }
+    for (let k = 0; k < 4; k++) {
+      for (let i = 0; i < bs.length; i++) {
+        for (let j = i + 1; j < bs.length; j++) {
+          const a = bs[i], c = bs[j];
+          const ox = Math.min(a.x + a.w, c.x + c.w) - Math.max(a.x, c.x);
+          const oy = Math.min(a.y + a.h, c.y + c.h) - Math.max(a.y, c.y);
+          if (ox <= 0 || oy <= 0) continue;
+          if (oy < ox) {
+            const top = a.y < c.y ? a : c;
+            const bot = top === a ? c : a;
+            top.y -= oy;
+            if (top.vy > bot.vy) {
+              const rel = top.vy - bot.vy;
+              top.vy = bot.vy - rel * 0.35;
+              if (rel < 120) top.vy = bot.vy;
+            }
+            const dir = (top.x + top.w / 2) - (bot.x + bot.w / 2);
+            const overhang = Math.abs(dir) / ((top.w + bot.w) / 2);
+            if (overhang > 0.45) top.vx += (dir >= 0 ? 1 : -1) * 900 * dt * overhang;
+            top.vx *= 0.92;
+          } else {
+            const left = a.x < c.x ? a : c;
+            const right = left === a ? c : a;
+            left.x -= ox / 2;
+            right.x += ox / 2;
+            const v = left.vx - right.vx;
+            if (v > 0) { left.vx -= v * 0.6; right.vx += v * 0.6; }
+          }
+        }
+      }
+    }
+    for (const b of bs) {
+      const target = Math.max(-30, Math.min(30, b.vx * 0.06)) + b.tilt;
+      b.r += (target - b.r) * 0.12;
+    }
+  }
+  startLoader(force) {
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce && !force) { this.setState({ gone: true }); return; }
+    if (this.raf) cancelAnimationFrame(this.raf);
+    this.raf = null;
+    if (this.goneTimer) clearTimeout(this.goneTimer);
+    this.W = window.innerWidth || 1440;
+    const H = Math.min(window.innerHeight || 900, 1100);
+    this.floor = H - 40;
+    if (this.autoLeave) clearTimeout(this.autoLeave);
+    this.autoLeave = null;
+    const small = this.W < 700;
+    this.total = small ? 26 : 44;
+    this.shapes = this.buildShapes(small ? 5 : 8);
+    this.bodies = [];
+    this.spawned = 0;
+    this.calm = 0;
+    this.settledOnce = false;
+    this.last = null;
+    this.startedAt = null;
+    this.setState({ leaving: false, gone: false, settled: false, spawned: 0 });
+    this.raf = requestAnimationFrame(this.loop);
+  }
+  tick(t) {
+    if (this.state.leaving) { this.raf = null; return; }
+    if (this.last === null) { this.last = t; if (this.startedAt === null || this.spawned >= this.total) this.startedAt = t; this.lastSpawn = t - 1000; }
+    const dt = Math.min(0.033, (t - this.last) / 1000);
+    this.last = t;
+    if (this.spawned < this.total && t - this.lastSpawn > 55) {
+      this.bodies.push(this.makeBody(this.spawned));
+      this.spawned += 1;
+      this.lastSpawn = t;
+    }
+    this.step(dt / 2);
+    this.step(dt / 2);
+    let moving = false;
+    for (const b of this.bodies) {
+      if (Math.abs(b.vx) > 12 || Math.abs(b.vy) > 12) { moving = true; break; }
+    }
+    if (this.spawned >= this.total && !moving) this.calm += 1; else this.calm = 0;
+    const timeout = t - this.startedAt > 18000;
+    const done = this.spawned >= this.total && (this.calm > 40 || timeout);
+    if (done) this.settledOnce = true;
+    if (done && !this.autoLeave) this.autoLeave = setTimeout(() => this.leave(), 2500);
+    this.setState({ frame: this.state.frame + 1, spawned: this.spawned, settled: this.settledOnce });
+    if (!done) this.raf = requestAnimationFrame(this.loop);
+    else this.raf = null;
+  }
+  leave() {
+    if (this.state.leaving) return;
+    if (this.raf) cancelAnimationFrame(this.raf);
+    this.raf = null;
+    this.setState({ leaving: true });
+    this.goneTimer = setTimeout(() => this.setState({ gone: true }), 1100);
+  }
+  componentWillUnmount() {
+    window.removeEventListener('scroll', this.onScroll, true);
+    window.removeEventListener('mousemove', this.xhMove);
+    document.removeEventListener('mouseout', this.xhOut);
+    if (this.xhRaf) cancelAnimationFrame(this.xhRaf);
+    if (this.raf) cancelAnimationFrame(this.raf);
+    if (this.goneTimer) clearTimeout(this.goneTimer);
+    if (this.autoLeave) clearTimeout(this.autoLeave);
+  }
+  toPath(rows) {
+    let d = '';
+    rows.forEach((row, y) => {
+      for (let x = 0; x < row.length; x++) {
+        if (row[x] === '#') d += 'M' + x + ' ' + y + 'h1v1h-1z';
+      }
+    });
+    return d;
+  }
+  renderVals() {
+    const dropItems = this.bodies.map((b) => ({
+      w: b.w, h: b.h,
+      x: Math.round(b.x), y: Math.round(b.y),
+      r: Math.round(b.r * 10) / 10,
+      d: b.d, vb: b.vb, color: b.color
+    }));
+    const settled = this.state.settled;
+    const pct = settled ? 100 : Math.min(99, Math.round((this.state.spawned / (this.total || 1)) * 95));
+    return {
+      spin: this.state.spin,
+      showLoader: !this.state.gone,
+      loaderShift: this.state.leaving ? -100 : 0,
+      dropItems,
+      floorLine: this.floor + 2,
+      loadStatus: settled ? 'WARDROBE LOADED · 100%' : 'LOADING WARDROBE · ' + pct + '%',
+      loadButton: settled ? '[ enter site ]' : '[ skip ]',
+      skipLoader: this.skipLoader,
+      replayLoader: this.replayLoader,
+      onMove: this.onMove,
+      onLeave: this.onLeave,
+      xhOn: this.state.xhOn,
+      xhX: this.state.xhX,
+      xhY: this.state.xhY,
+      xhLink: this.state.xhLink,
+      xhCoords: 'X ' + String(Math.round(this.state.xhX)).padStart(4, '0') + '  Y ' + String(Math.round(this.state.xhY)).padStart(4, '0') + (this.state.xhLink ? '  · CLICK' : '')
+    };
+  }
+}
+
+
+function RENDER(v){var s=v;return ["\n","\n",h("div",{"class":"ease-xh","style":"min-height: 100vh; background: #F4F3EF; color: #111111; font-family: 'Inter Tight', system-ui, sans-serif"},"\n\n  ",(L(s,"showLoader") ? ["\n    ",h("div",{"onmousemove":L(s,"onMove"),"onmouseleave":L(s,"onLeave"),"role":"status","aria-label":"Loading the site","style":"position: fixed; inset: 0; z-index: 100; overflow: hidden; background: #F4F3EF; color: #111111; font-family: 'VT323', monospace; transform: translateY("+T(L(s,"loaderShift"))+"%); transition: transform 1000ms cubic-bezier(0.7, 0, 0.2, 1)"},"\n      ",h("div",{"style":"position: absolute; top: min(10vh, 110px); left: 0; right: 0; display: flex; flex-direction: column; align-items: center; gap: 14px; z-index: 2; pointer-events: none; padding: 0 16px"},"\n        ",h("div",{"style":"display: flex; align-items: center; gap: 0.08em; font-size: clamp(64px, 10vw, 150px)"},"\n          ",h("span",{"style":"line-height: 0.8"},"> ease"),"\n          ",h("span",{"class":"ease-blink","style":"display: block; width: 0.34em; height: 0.68em; background: #111111"}),"\n        "),"\n        ",h("span",{"style":"font-size: clamp(22px, 2.2vw, 30px); color: #5E5D58"},T(L(s,"loadStatus"))),"\n      "),"\n      ",h("div",{"style":"position: absolute; top: 24px; right: 24px; z-index: 3"},"\n        ",h("button",{"type":"button","class":"ease-ghost","onclick":L(s,"skipLoader"),"style":"min-height: 44px; padding: 0 16px; border: 2px solid #111111; background: #F4F3EF; font-family: 'VT323', monospace; font-size: 24px; cursor: pointer; color: #111111"},T(L(s,"loadButton"))),"\n      "),"\n      ",h("div",{"aria-hidden":"true","style":"position: absolute; left: 0; right: 0; top: "+T(L(s,"floorLine"))+"px; height: 2px; background: #111111"}),"\n      ",(A(L(s,"dropItems")).map(function(it){return (function(s){s["b"]=it;return ["\n        ",h("div",{"aria-hidden":"true","style":"position: absolute; left: 0; top: 0; width: "+T(L(s,"b.w"))+"px; height: "+T(L(s,"b.h"))+"px; transform: translate("+T(L(s,"b.x"))+"px, "+T(L(s,"b.y"))+"px) rotate("+T(L(s,"b.r"))+"deg); will-change: transform"},"\n          ",h("svg",{"viewBox":L(s,"b.vb"),"width":"100%","height":"100%","preserveAspectRatio":"none","shape-rendering":"crispEdges","style":"display: block; overflow: visible; filter: drop-shadow(3px 0 0 #111111) drop-shadow(-3px 0 0 #111111) drop-shadow(0 3px 0 #111111) drop-shadow(0 -3px 0 #111111)"},h("path",{"d":L(s,"b.d"),"fill":L(s,"b.color")})),"\n        "),"\n      "];})(Object.create(s));})),"\n    "),"\n  "] : null),"\n\n  ",h("header",{"style":"position: sticky; top: 0; z-index: 10; background: rgba(244,243,239,0.92); backdrop-filter: blur(10px); border-bottom: 1px solid #DAD8D1"},"\n    ",h("nav",{"aria-label":"Main","style":"max-width: 1280px; margin: 0 auto; padding: 18px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px"},"\n      ",h("a",{"href":"#top","style":"display: flex; align-items: center; gap: 12px; text-decoration: none; color: #111111"},"\n        ",h("span",{"style":"display: inline-flex; perspective: 600px"},h("span",{"style":"display: inline-flex; align-items: center; gap: 4px; background: #111111; color: #E9E5D8; border-radius: 8px; padding: 5px 12px 5px 10px; box-shadow: inset 0 0 0 2px #2B2B28; transform: rotateY("+T(L(s,"spin"))+"deg); will-change: transform"},h("span",{"style":"font-family: 'VT323', monospace; font-size: 30px; line-height: 1"},"> ease"),h("span",{"class":"ease-blink","style":"display: block; width: 11px; height: 22px; background: #E9E5D8"}))),"\n        ",h("span",{"style":"font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #5E5D58; letter-spacing: 0.06em"},"SAN FRANCISCO"),"\n      "),"\n      ",h("div",{"style":"display: flex; flex-wrap: wrap; align-items: center; gap: 28px; font-size: 15px"},"\n        ",h("a",{"href":"#how","style":"color: #111111; text-decoration: none"},"How it works"),"\n        ",h("a",{"href":"#lookbook","style":"color: #111111; text-decoration: none"},"Lookbook"),"\n        ",h("a",{"href":"/ease/founders/","style":"color: #111111; text-decoration: none"},"Founders"),"\n        ",h("a",{"href":"#book","class":"ease-cta","style":"background: #2E3F8F; color: #FFFFFF; text-decoration: none; padding: 12px 20px; border-radius: 999px; font-weight: 500; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center"},"Book a call"),"\n      "),"\n    "),"\n  "),"\n\n  ",h("section",{"id":"top","style":"max-width: 1280px; margin: 0 auto; padding: 96px 32px 64px"},"\n    ",h("div",{"style":"margin: 0 0 28px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px"},"\n      ",h("p",{"style":"margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.08em; color: #5E5D58"},"PERSONAL STYLING FOR MEN · BAY AREA"),"\n      \n    "),"\n    ",h("h1",{"style":"margin: 0; font-size: clamp(64px, 11vw, 176px); line-height: 0.9; letter-spacing: -0.055em; font-weight: 600"},"Get dressed",h("br",{}),"with ease."),"\n    ",h("div",{"style":"margin-top: 56px; display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-end; justify-content: space-between"},"\n      ",h("p",{"style":"margin: 0; max-width: 560px; font-size: 22px; line-height: 1.4; color: #2A2A28"},"Clothes that fit like they were made for you, picked by someone who knows the difference."),"\n      ",h("div",{"style":"display: flex; flex-wrap: wrap; gap: 12px"},"\n        ",h("a",{"href":"#how","class":"ease-cta","style":"background: #2E3F8F; color: #FFFFFF; text-decoration: none; padding: 18px 28px; border-radius: 999px; font-size: 17px; font-weight: 500"},"Start with the Basics"),"\n        ",h("a",{"href":"#book","class":"ease-ghost","style":"border: 1px solid #111111; color: #111111; text-decoration: none; padding: 17px 28px; border-radius: 999px; font-size: 17px; font-weight: 500"},"Book an intro call"),"\n      "),"\n    "),"\n  "),"\n\n  ",h("section",{"aria-label":"Definition","style":"max-width: 1280px; margin: 0 auto; padding: 0 32px 72px"},"\n    ",h("div",{"style":"border: 1px solid #111111; border-radius: 20px; padding: 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 32px; background: #FFFFFF"},"\n      ",h("div",{},"\n        ",h("p",{"style":"margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #5E5D58"},"ease /iːz/ (n.)"),"\n        ",h("p",{"style":"margin: 12px 0 0; font-size: 26px; line-height: 1.3; letter-spacing: -0.02em"},"The room a tailor builds into a garment so it moves with you."),"\n      "),"\n      ",h("div",{"style":"display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; font-family: 'JetBrains Mono', monospace; font-size: 13px"},"\n        ",h("div",{"style":"border-top: 1px solid #DAD8D1; padding-top: 12px"},h("span",{"style":"color: #5E5D58"},"01"),h("br",{}),"Japanese denim"),"\n        ",h("div",{"style":"border-top: 1px solid #DAD8D1; padding-top: 12px"},h("span",{"style":"color: #5E5D58"},"02"),h("br",{}),"Vintage Levi's"),"\n        ",h("div",{"style":"border-top: 1px solid #DAD8D1; padding-top: 12px"},h("span",{"style":"color: #5E5D58"},"03"),h("br",{}),"Fit, then tailor"),"\n        ",h("div",{"style":"border-top: 1px solid #DAD8D1; padding-top: 12px"},h("span",{"style":"color: #5E5D58"},"04"),h("br",{}),"Nothing wasted"),"\n      "),"\n    "),"\n  "),"\n\n  ",h("div",{"aria-hidden":"true","style":"overflow: hidden; border-top: 1px solid #111111; border-bottom: 1px solid #111111; background: #111111; color: #F4F3EF"},"\n    ",h("div",{"class":"ease-track","style":"display: flex; width: max-content; gap: 48px; padding: 18px 0; font-size: 28px; font-weight: 500; letter-spacing: -0.02em; white-space: nowrap"},h("span",{},"Vintage Levi's"),h("span",{"style":"color: rgb(142, 155, 214)"},"✕"),h("span",{},"Japanese cotton"),h("span",{"style":"color: rgb(142, 155, 214)"},"✕"),h("span",{},"The right white tee"),h("span",{"style":"color: rgb(142, 155, 214)"},"✕"),h("span",{},"Fit fixed by a tailor"),h("span",{"style":"color: rgb(142, 155, 214)"},"✕"),h("span",{},"Fewer, better things"),h("span",{"style":"color: rgb(142, 155, 214)"},"✕"),"\n      ",h("span",{},"Vintage Levi's"),h("span",{"style":"color: rgb(142, 155, 214)"},"✕"),h("span",{},"Japanese cotton"),h("span",{"style":"color: rgb(142, 155, 214)"},"✕"),h("span",{},"The right white tee"),h("span",{"style":"color: rgb(142, 155, 214)"},"✕"),h("span",{},"Fit fixed by a tailor"),h("span",{"style":"color: rgb(142, 155, 214)"},"✕"),h("span",{},"Fewer, better things"),h("span",{"style":"color: rgb(142, 155, 214)"},"✕"),"\n    "),"\n  "),"\n\n  ",h("section",{"id":"how","style":"max-width: 1280px; margin: 0 auto; padding: 120px 32px 64px"},"\n    ",h("div",{"style":"display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 48px"},"\n      ",h("h2",{"style":"margin: 0; font-size: clamp(40px, 6vw, 80px); line-height: 0.95; letter-spacing: -0.045em; font-weight: 600"},"Three ways",h("br",{}),"to work with us."),"\n      ",h("p",{"style":"margin: 0; max-width: 380px; font-size: 18px; line-height: 1.45; color: #2A2A28"},"Flat fees, no hourly meter. Clothes are bought separately, on your budget, and we tell you upfront what we'd spend."),"\n    "),"\n    ",h("div",{"style":"display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px"},"\n      ",h("article",{"class":"ease-card","style":"border: 1px solid #DAD8D1; border-radius: 20px; padding: 32px; background: #FFFFFF; display: flex; flex-direction: column; gap: 20px"},"\n        ",h("div",{"style":"display: flex; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #5E5D58"},h("span",{},"01"),h("span",{},"~3 HOURS")),"\n        ",h("h3",{"style":"margin: 0; font-size: 34px; letter-spacing: -0.03em; font-weight: 600"},"The Edit"),"\n        ",h("p",{"style":"margin: 0; font-size: 17px; line-height: 1.5; color: #2A2A28"},"We go through your closet with you, keep what works, fix the fit on what nearly does, and hand you a short, ranked buy list."),"\n        ",h("ul",{"style":"margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 15px"},"\n          ",h("li",{"style":"border-top: 1px solid #ECEAE4; padding-top: 10px"},"Closet edit at your place"),"\n          ",h("li",{"style":"border-top: 1px solid #ECEAE4; padding-top: 10px"},"Fit and tailoring notes"),"\n          ",h("li",{"style":"border-top: 1px solid #ECEAE4; padding-top: 10px"},"Buy list with links"),"\n        "),"\n        ",h("p",{"style":"margin: auto 0 0; font-size: 28px; font-weight: 600; letter-spacing: -0.02em"},"[PRICE]"),"\n      "),"\n      ",h("article",{"class":"ease-card","style":"border: 1px solid #111111; border-radius: 20px; padding: 32px; background: #111111; color: #F4F3EF; display: flex; flex-direction: column; gap: 20px"},"\n        ",h("div",{"style":"display: flex; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #B9B7B0"},h("span",{},"02 · MOST POPULAR"),h("span",{},"~4 WEEKS")),"\n        ",h("h3",{"style":"margin: 0; font-size: 34px; letter-spacing: -0.03em; font-weight: 600"},"The Rebuild"),"\n        ",h("p",{"style":"margin: 0; font-size: 17px; line-height: 1.5; color: #DAD8D1"},"A full reset. The edit, then two shopping days across the city's best small shops and our vintage stock, tailoring handled, and your old pieces resold."),"\n        ",h("ul",{"style":"margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 15px"},"\n          ",h("li",{"style":"border-top: 1px solid #33332F; padding-top: 10px"},"Everything in The Edit"),"\n          ",h("li",{"style":"border-top: 1px solid #33332F; padding-top: 10px"},"2 accompanied shopping days"),"\n          ",h("li",{"style":"border-top: 1px solid #33332F; padding-top: 10px"},"Photo lookbook of your outfits"),"\n          ",h("li",{"style":"border-top: 1px solid #33332F; padding-top: 10px"},"Old wardrobe resold for you"),"\n        "),"\n        ",h("p",{"style":"margin: auto 0 0; font-size: 28px; font-weight: 600; letter-spacing: -0.02em"},"[PRICE]"),"\n      "),"\n      ",h("article",{"class":"ease-card","style":"border: 1px solid #DAD8D1; border-radius: 20px; padding: 32px; background: #FFFFFF; display: flex; flex-direction: column; gap: 20px"},"\n        ",h("div",{"style":"display: flex; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #5E5D58"},h("span",{},"03"),h("span",{},"12 MONTHS")),"\n        ",h("h3",{"style":"margin: 0; font-size: 34px; letter-spacing: -0.03em; font-weight: 600"},"The Retainer"),"\n        ",h("p",{"style":"margin: 0; font-size: 17px; line-height: 1.5; color: #2A2A28"},"Never think about it again. A rebuild, then a check-in every season, first pick of our vintage drops, and a stylist a text away."),"\n        ",h("ul",{"style":"margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 15px"},"\n          ",h("li",{"style":"border-top: 1px solid #ECEAE4; padding-top: 10px"},"Everything in The Rebuild"),"\n          ",h("li",{"style":"border-top: 1px solid #ECEAE4; padding-top: 10px"},"Quarterly wardrobe drops"),"\n          ",h("li",{"style":"border-top: 1px solid #ECEAE4; padding-top: 10px"},"First access to vintage and small-label releases"),"\n          ",h("li",{"style":"border-top: 1px solid #ECEAE4; padding-top: 10px"},"Text us anytime"),"\n        "),"\n        ",h("p",{"style":"margin: auto 0 0; font-size: 28px; font-weight: 600; letter-spacing: -0.02em"},"[PRICE] / yr"),"\n      "),"\n    "),"\n  "),"\n\n  ",h("section",{"aria-labelledby":"believe","style":"max-width: 1280px; margin: 0 auto; padding: 72px 32px"},"\n    ",h("h2",{"id":"believe","style":"margin: 0 0 40px; font-size: clamp(40px, 6vw, 80px); line-height: 0.95; letter-spacing: -0.045em; font-weight: 600"},"How we choose."),"\n    ",h("div",{"style":"display: flex; flex-direction: column"},"\n      ",h("div",{"style":"display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; border-top: 1px solid #111111; padding: 28px 0"},"\n        ",h("span",{"style":"font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #5E5D58"},"01 / QUALITY"),"\n        ",h("span",{"style":"font-size: 28px; font-weight: 600; letter-spacing: -0.02em"},"Fewer, better things."),"\n        ",h("span",{"style":"font-size: 17px; line-height: 1.5; color: #2A2A28"},"Natural fabrics, honest construction, makers we can name. If it won't last five years, we don't recommend it."),"\n      "),"\n      ",h("div",{"style":"display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; border-top: 1px solid #111111; padding: 28px 0"},"\n        ",h("span",{"style":"font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #5E5D58"},"02 / VINTAGE"),"\n        ",h("span",{"style":"font-size: 28px; font-weight: 600; letter-spacing: -0.02em"},"At least one pre-owned piece in every rebuild."),"\n        ",h("span",{"style":"font-size: 17px; line-height: 1.5; color: #2A2A28"},"Old Levi's, workwear, knitwear and military pieces from our own sourcing. Already broken in, and better made than most new clothes."),"\n      "),"\n      ",h("div",{"style":"display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; border-top: 1px solid #111111; border-bottom: 1px solid #111111; padding: 28px 0"},"\n        ",h("span",{"style":"font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #5E5D58"},"03 / NOTHING WASTED"),"\n        ",h("span",{"style":"font-size: 28px; font-weight: 600; letter-spacing: -0.02em"},"Your old clothes don't go in the bin."),"\n        ",h("span",{"style":"font-size: 17px; line-height: 1.5; color: #2A2A28"},"We resell what's worth selling and credit it back to you. The rest is donated, with receipts."),"\n      "),"\n    "),"\n  "),"\n\n  ",h("section",{"id":"lookbook","style":"max-width: 1280px; margin: 0 auto; padding: 72px 32px"},"\n    ",h("div",{"style":"display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 40px"},"\n      ",h("h2",{"style":"margin: 0; font-size: clamp(40px, 6vw, 80px); line-height: 0.95; letter-spacing: -0.045em; font-weight: 600"},"Before, after."),"\n      ",h("p",{"style":"margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #5E5D58"},"EVERY PIECE TAGGED AND SHOPPABLE"),"\n    "),"\n    ",h("div",{"style":"display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px"},"\n      ",h("figure",{"style":"margin: 0"},"\n        ",h("div",{"role":"img","aria-label":"Placeholder for client photo","style":"height: 440px; border-radius: 20px; background: #E4E2DB; border: 1px dashed #9C9A93; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #5E5D58"},"CLIENT 01 · PHOTO"),"\n        ",h("figcaption",{"style":"margin-top: 14px; display: flex; justify-content: space-between; font-size: 15px"},h("span",{},"[Client role, age]"),h("span",{"style":"color: #5E5D58"},"The Rebuild")),"\n      "),"\n      ",h("figure",{"style":"margin: 0"},"\n        ",h("div",{"role":"img","aria-label":"Placeholder for client photo","style":"height: 440px; border-radius: 20px; background: #E4E2DB; border: 1px dashed #9C9A93; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #5E5D58"},"CLIENT 02 · PHOTO"),"\n        ",h("figcaption",{"style":"margin-top: 14px; display: flex; justify-content: space-between; font-size: 15px"},h("span",{},"[Client role, age]"),h("span",{"style":"color: #5E5D58"},"The Edit")),"\n      "),"\n      ",h("figure",{"style":"margin: 0"},"\n        ",h("div",{"role":"img","aria-label":"Placeholder for client photo","style":"height: 440px; border-radius: 20px; background: #E4E2DB; border: 1px dashed #9C9A93; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #5E5D58"},"CLIENT 03 · PHOTO"),"\n        ",h("figcaption",{"style":"margin-top: 14px; display: flex; justify-content: space-between; font-size: 15px"},h("span",{},"[Client role, age]"),h("span",{"style":"color: #5E5D58"},"The Retainer")),"\n      "),"\n    "),"\n  "),"\n\n  ",h("section",{"aria-label":"Founders","style":"max-width: 1280px; margin: 0 auto; padding: 48px 32px 72px"},"\n    ",h("a",{"href":"/ease/founders/","class":"ease-ghost","style":"display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px; border: 1px solid #111111; border-radius: 20px; padding: 40px; text-decoration: none; color: #111111"},h("span",{"style":"font-size: clamp(32px, 4.5vw, 56px); font-weight: 600; letter-spacing: -0.04em; position: relative"},"Meet the Stylist."),"\n      ",h("span",{"style":"font-family: \"JetBrains Mono\", monospace; font-size: 14px"},"HOVER TO SPIN →"),"\n    "),"\n  "),"\n\n  ",h("section",{"id":"book","style":"background: #2E3F8F; color: #FFFFFF"},"\n    ",h("div",{"style":"max-width: 1280px; margin: 0 auto; padding: 120px 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 56px; align-items: start"},"\n      ",h("div",{},"\n        ",h("h2",{"style":"margin: 0; font-size: clamp(48px, 7vw, 104px); line-height: 0.92; letter-spacing: -0.05em; font-weight: 600"},"15 minutes.",h("br",{}),"No pressure."),"\n        ",h("p",{"style":"margin: 28px 0 0; max-width: 440px; font-size: 19px; line-height: 1.45; color: #DDE2F5"},"Tell us a little about how you dress now. We'll tell you honestly whether we can help, and what it would cost."),"\n      "),"\n      ",h("form",{"style":"display: flex; flex-direction: column; gap: 18px; background: #FFFFFF; color: #111111; border-radius: 20px; padding: 32px"},"\n        ",h("label",{"style":"display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 500"},"Name\n          ",h("input",{"type":"text","style":"height: 48px; border: 1px solid #C9C7C0; border-radius: 12px; padding: 0 14px; font-size: 16px; font-family: inherit"}),"\n        "),"\n        ",h("label",{"style":"display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 500"},"Email\n          ",h("input",{"type":"email","style":"height: 48px; border: 1px solid #C9C7C0; border-radius: 12px; padding: 0 14px; font-size: 16px; font-family: inherit"}),"\n        "),"\n        ",h("label",{"style":"display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 500"},"What do you want help with?\n          ",h("select",{"style":"height: 48px; border: 1px solid #C9C7C0; border-radius: 12px; padding: 0 12px; font-size: 16px; font-family: inherit; background: #FFFFFF"},"\n            ",h("option",{},"A quick edit"),"\n            ",h("option",{},"A full rebuild"),"\n            ",h("option",{},"Ongoing help"),"\n            ",h("option",{},"Not sure yet"),"\n          "),"\n        "),"\n        ",h("button",{"type":"button","style":"height: 56px; border: 0; border-radius: 999px; background: #111111; color: #FFFFFF; font-size: 17px; font-weight: 500; font-family: inherit; cursor: pointer"},"Pick a time"),"\n      "),"\n    "),"\n  "),"\n\n  ",h("footer",{"style":"background: #111111; color: #B9B7B0"},"\n    ",h("div",{"style":"max-width: 1280px; margin: 0 auto; padding: 48px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px"},"\n      ",h("span",{"style":"display: inline-flex; align-items: center; gap: 10px; color: #E9E5D8"},h("span",{"style":"font-family: 'VT323', monospace; font-size: 96px; line-height: 1"},"> ease"),h("span",{"class":"ease-blink","style":"display: block; width: 34px; height: 70px; background: #E9E5D8"})),"\n      ",h("div",{"style":"display: flex; flex-wrap: wrap; gap: 28px; font-family: 'JetBrains Mono', monospace; font-size: 13px"},"\n        ",h("a",{"href":"#top","style":"color: #B9B7B0"},"Instagram"),"\n        ",h("a",{"href":"#top","style":"color: #B9B7B0"},"TikTok"),"\n        ",h("a",{"href":"#book","style":"color: #B9B7B0"},"[hello@yourdomain]"),"\n        ",h("span",{},"San Francisco, CA"),"\n      "),"\n    "),"\n  "),"\n\n  ",(L(s,"xhOn") ? ["\n    \n  "] : null),"\n\n"),"\n"];}
+var PROPS = {};
+class App extends preact.Component {
+  constructor() { super(); this.logic = new Component(PROPS); this.logic.__app = this; }
+  componentDidMount() { if (this.logic.componentDidMount) this.logic.componentDidMount(); }
+  componentWillUnmount() { if (this.logic.componentWillUnmount) this.logic.componentWillUnmount(); }
+  render() { return RENDER(this.logic.renderVals ? this.logic.renderVals() : {}); }
+}
+preact.render(h(App, null), document.getElementById('dc-root'));
+
+</script>
+</body>
+</html>

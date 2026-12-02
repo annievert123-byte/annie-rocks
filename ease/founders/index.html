@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meet the stylist — Ease</title>
+<meta name="description" content="The stylist behind Ease, a concept by Annie Vert.">
+<meta property="og:title" content="Meet the stylist — Ease">
+<meta property="og:description" content="The stylist behind Ease, a concept by Annie Vert.">
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=VT323&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F3EF}
+a{color:#2E3F8F}a:hover{color:#1F2C66}
+.ease-founder:focus-visible{outline:3px solid #2E3F8F;outline-offset:4px}
+@keyframes ease-blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+.ease-blink{animation:ease-blink 1.1s steps(1) infinite}
+@media (prefers-reduced-motion: reduce){.ease-blink{animation:none}}
+@media (pointer: fine){.ease-xh,.ease-xh *{cursor:none !important}}
+</style>
+
+</head>
+<body>
+<div id="dc-root"></div>
+<a href="/" style="position:fixed;left:16px;bottom:16px;z-index:9999;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border-radius:999px;background:#111111;color:#F4F3EF;font:500 13px/1 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.04em;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.18)">← A CONCEPT BY ANNIE VERT</a>
+<script src="/vendor/preact.min.js"></script>
+<script>
+
+var h = preact.h;
+function L(s, p) { var parts = p.split('.'); var o = s[parts[0]]; for (var i = 1; i < parts.length && o != null; i++) o = o[parts[i]]; return o; }
+function T(x) { return x == null || x === false ? '' : String(x); }
+function A(x) { return Array.isArray(x) ? x : []; }
+class DCLogic {
+  constructor(props) { this.props = props || {}; this.state = {}; }
+  setState(p, cb) {
+    var n = typeof p === 'function' ? p(this.state, this.props) : p;
+    this.state = Object.assign({}, this.state, n);
+    if (this.__app) this.__app.forceUpdate(cb); else if (cb) cb();
+  }
+  forceUpdate(cb) { if (this.__app) this.__app.forceUpdate(cb); }
+}
+
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { active: null, frame: 0, xhOn: false, xhX: 0, xhY: 0, xhLink: false };
+    this.timer = null;
+    this.xhRaf = null;
+    this.xhMove = (e) => {
+      const tg = e.target;
+      this.xhPos = { x: e.clientX, y: e.clientY, link: !!(tg && tg.closest && tg.closest('a,button,select,input,textarea,label')) };
+      if (this.xhRaf) return;
+      this.xhRaf = requestAnimationFrame(() => {
+        this.xhRaf = null;
+        const p = this.xhPos;
+        this.setState({ xhOn: true, xhX: p.x, xhY: p.y, xhLink: p.link });
+      });
+    };
+    this.xhOut = (e) => { if (!e.relatedTarget) this.setState({ xhOn: false }); };
+  }
+  componentDidMount() {
+    if (window.matchMedia && window.matchMedia('(pointer: fine)').matches) {
+      window.addEventListener('mousemove', this.xhMove, { passive: true });
+      document.addEventListener('mouseout', this.xhOut);
+    }
+  }
+  componentWillUnmount() {
+    if (this.timer) clearInterval(this.timer);
+    window.removeEventListener('mousemove', this.xhMove);
+    document.removeEventListener('mouseout', this.xhOut);
+    if (this.xhRaf) cancelAnimationFrame(this.xhRaf);
+  }
+  start(id) {
+    if (this.state.active === id) return;
+    if (this.timer) clearInterval(this.timer);
+    this.setState({ active: id, frame: 0 });
+    this.timer = setInterval(() => {
+      const next = this.state.frame + 1;
+      if (next >= 36) {
+        clearInterval(this.timer);
+        this.timer = null;
+        this.setState({ frame: 36 });
+      } else {
+        this.setState({ frame: next });
+      }
+    }, 45);
+  }
+  stop(id) {
+    if (this.state.active !== id) return;
+    if (this.timer) clearInterval(this.timer);
+    this.timer = null;
+    this.setState({ active: null, frame: 0 });
+  }
+  renderVals() {
+    const people = [
+      { id: 'annie', name: 'Annie Vert', role: 'STYLING, BUYING & BRAND', bio: 'Trained as a fashion buyer (MA, Istituto Marangoni). Worked in retail and buying at Goodhood and Son of a Stag in London, then ran campaigns for Dr. Martens, Birkenstock and YSL Beauty. Moved to San Francisco and noticed what everyone was wearing.' }
+    ];
+    const founders = people.map((p, i) => {
+      const on = this.state.active === p.id;
+      const frame = on ? this.state.frame : 0;
+      const done = on && frame >= 36;
+      const shown = done ? 36 : frame;
+      return {
+        ...p,
+        index: '0' + (i + 1),
+        label: 'Spin ' + p.name + ' and show the bio',
+        deg: frame * 10,
+        readout: on ? ('FRAME ' + String(Math.min(shown, 36)).padStart(2, '0') + '/36 · ' + String(Math.min(frame * 10, 360)).padStart(3, '0') + '°') : 'HOVER TO SPIN',
+        progress: Math.round((Math.min(frame, 36) / 36) * 100),
+        bioOpacity: done ? 1 : 0,
+        bioShift: done ? 0 : 8,
+        outfit: "VINTAGE LEVI'S · WHITE TEE · CLASSIC SNEAKERS",
+        start: () => this.start(p.id),
+        stop: () => this.stop(p.id)
+      };
+    });
+    const xs = this.state;
+    return {
+      founders,
+      xhOn: xs.xhOn,
+      xhX: xs.xhX,
+      xhY: xs.xhY,
+      xhLink: xs.xhLink,
+      xhCoords: 'X ' + String(Math.round(xs.xhX)).padStart(4, '0') + '  Y ' + String(Math.round(xs.xhY)).padStart(4, '0') + (xs.xhLink ? '  · CLICK' : '')
+    };
+  }
+}
+
+
+function RENDER(v){var s=v;return ["\n","\n",h("div",{"class":"ease-xh","style":"min-height: 100vh; background: #F4F3EF; color: #111111; font-family: 'Inter Tight', system-ui, sans-serif"},"\n\n  ",h("header",{"style":"border-bottom: 1px solid #DAD8D1"},"\n    ",h("nav",{"aria-label":"Main","style":"max-width: 1280px; margin: 0 auto; padding: 18px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px"},"\n      ",h("a",{"href":"/ease/","style":"display: flex; align-items: center; gap: 12px; text-decoration: none; color: #111111"},"\n        ",h("span",{"style":"display: inline-flex; align-items: center; gap: 4px; background: #111111; color: #E9E5D8; border-radius: 8px; padding: 5px 12px 5px 10px; box-shadow: inset 0 0 0 2px #2B2B28"},h("span",{"style":"font-family: 'VT323', monospace; font-size: 30px; line-height: 1"},"> ease"),h("span",{"class":"ease-blink","style":"display: block; width: 11px; height: 22px; background: #E9E5D8"})),"\n        ",h("span",{"style":"font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #5E5D58; letter-spacing: 0.06em"},"SAN FRANCISCO"),"\n      "),"\n      ",h("a",{"href":"/ease/","style":"color: #111111; text-decoration: none; font-size: 15px; min-height: 44px; display: inline-flex; align-items: center"},"← Back home"),"\n    "),"\n  "),"\n\n  ",h("section",{"style":"max-width: 1280px; margin: 0 auto; padding: 80px 32px 40px"},"\n    ",h("p",{"style":"margin: 0 0 20px; font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.08em; color: #5E5D58"},"ABOUT"),"\n    ",h("div",{"style":"display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px"},"\n      ",h("h1",{"style":"margin: 0; font-size: clamp(52px, 8vw, 120px); line-height: 0.92; letter-spacing: -0.055em; font-weight: 600"},"Meet the",h("br",{}),"stylist."),"\n      ",h("p",{"style":"margin: 0; max-width: 380px; font-size: 18px; line-height: 1.45; color: #2A2A28"},"Vintage Levi's, a white tee, classic sneakers. The simplest outfit there is, and still easy to get wrong. "),"\n    "),"\n  "),"\n\n  ",h("section",{"aria-label":"The stylist","style":"max-width: 1280px; margin: 0 auto; padding: 24px 32px 120px"},"\n    ",h("div",{"style":"display: grid; grid-template-columns: minmax(0, 480px); justify-content: center; gap: 20px"},"\n      ",(A(L(s,"founders")).map(function(it){return (function(s){s["f"]=it;return ["\n        ",h("div",{"style":"display: flex; flex-direction: column; gap: 16px"},"\n          ",h("button",{"type":"button","class":"ease-founder","aria-label":L(s,"f.label"),"onmouseenter":L(s,"f.start"),"onmouseleave":L(s,"f.stop"),"onfocus":L(s,"f.start"),"onblur":L(s,"f.stop"),"onclick":L(s,"f.start"),"style":"position: relative; height: 560px; border: 1px solid #DAD8D1; border-radius: 20px; background: #E9E7E1; padding: 0; cursor: pointer; overflow: hidden; perspective: 900px; font-family: inherit; color: #111111"},"\n            ",h("span",{"style":"position: absolute; top: 16px; left: 16px; right: 16px; display: flex; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5E5D58"},"\n              ",h("span",{},T(L(s,"f.index"))),h("span",{},T(L(s,"f.readout"))),"\n            "),"\n            ",h("span",{"style":"position: absolute; inset: 56px 0 72px; display: flex; align-items: center; justify-content: center"},"\n              ",h("svg",{"viewBox":"0 0 120 360","width":"150","height":"430","aria-hidden":"true","style":"transform: rotateY("+T(L(s,"f.deg"))+"deg); transform-style: preserve-3d"},"\n                ",h("circle",{"cx":"60","cy":"34","r":"22","fill":"none","stroke":"#111111","stroke-width":"2"}),"\n                ",h("path",{"d":"M30 70 Q60 60 90 70 L98 170 L84 172 L80 112 L80 190 L40 190 L40 112 L36 172 L22 170 Z","fill":"#FFFFFF","stroke":"#111111","stroke-width":"2"}),"\n                ",h("path",{"d":"M40 190 L80 190 L78 330 L64 330 L60 220 L56 330 L42 330 Z","fill":"#3D5A8F","stroke":"#111111","stroke-width":"2"}),"\n                ",h("rect",{"x":"66","y":"196","width":"9","height":"11","fill":"none","stroke":"#F4F3EF","stroke-width":"1.5"}),"\n                ",h("path",{"d":"M38 330 L64 330 L66 344 L34 344 Z","fill":"#FFFFFF","stroke":"#111111","stroke-width":"2"}),"\n                ",h("path",{"d":"M56 330 L82 330 L86 344 L54 344 Z","fill":"#FFFFFF","stroke":"#111111","stroke-width":"2"}),"\n              "),"\n            "),"\n            ",h("span",{"style":"position: absolute; left: 16px; right: 16px; bottom: 16px; display: flex; justify-content: space-between; align-items: center; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5E5D58"},"\n              ",h("span",{},"PLACEHOLDER · 36-FRAME TURNTABLE"),"\n              ",h("span",{"style":"display: block; width: 72px; height: 4px; background: #D3D1CA; border-radius: 2px; overflow: hidden"},h("span",{"style":"display: block; height: 4px; width: "+T(L(s,"f.progress"))+"%; background: #2E3F8F"})),"\n            "),"\n          "),"\n          ",h("div",{"style":"display: flex; justify-content: space-between; align-items: baseline; gap: 12px"},"\n            ",h("h2",{"style":"margin: 0; font-size: 28px; font-weight: 600; letter-spacing: -0.03em"},T(L(s,"f.name"))),"\n            ",h("span",{"style":"font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5E5D58"},T(L(s,"f.role"))),"\n          "),"\n          ",h("div",{"style":"opacity: "+T(L(s,"f.bioOpacity"))+"; transform: translateY("+T(L(s,"f.bioShift"))+"px); transition: opacity 300ms ease, transform 300ms ease; display: flex; flex-direction: column; gap: 12px"},"\n            ",h("p",{"style":"margin: 0; font-size: 16px; line-height: 1.5; color: #2A2A28"},T(L(s,"f.bio"))),"\n            ",h("p",{"style":"margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5E5D58; border-top: 1px solid #DAD8D1; padding-top: 10px"},"WEARING · "+T(L(s,"f.outfit"))),"\n          "),"\n        "),"\n      "];})(Object.create(s));})),"\n    "),"\n  "),"\n\n  ",(L(s,"xhOn") ? ["\n    ",h("div",{"aria-hidden":"true","style":"position: fixed; left: 0; top: 0; z-index: 200; pointer-events: none; mix-blend-mode: difference; transform: translate("+T(L(s,"xhX"))+"px, "+T(L(s,"xhY"))+"px)"},"\n      ",h("span",{"style":"position: absolute; left: -14px; top: -1px; width: 28px; height: 2px; background: #FFFFFF"}),"\n      ",h("span",{"style":"position: absolute; left: -1px; top: -14px; width: 2px; height: 28px; background: #FFFFFF"}),"\n      ",(L(s,"xhLink") ? ["\n        ",h("span",{"style":"position: absolute; left: -8px; top: -8px; width: 16px; height: 16px; box-sizing: border-box; border: 2px solid #FFFFFF"}),"\n      "] : null),"\n      ",h("span",{"style":"position: absolute; left: 14px; top: 10px; font-family: 'VT323', monospace; font-size: 18px; line-height: 1; white-space: nowrap; color: #FFFFFF"},T(L(s,"xhCoords"))),"\n    "),"\n  "] : null),"\n\n"),"\n"];}
+var PROPS = {};
+class App extends preact.Component {
+  constructor() { super(); this.logic = new Component(PROPS); this.logic.__app = this; }
+  componentDidMount() { if (this.logic.componentDidMount) this.logic.componentDidMount(); }
+  componentWillUnmount() { if (this.logic.componentWillUnmount) this.logic.componentWillUnmount(); }
+  render() { return RENDER(this.logic.renderVals ? this.logic.renderVals() : {}); }
+}
+preact.render(h(App, null), document.getElementById('dc-root'));
+
+</script>
+</body>
+</html>

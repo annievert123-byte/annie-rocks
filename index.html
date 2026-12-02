@@ -2,41 +2,857 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Annie Vert</title>
-<meta name="description" content="Annie Vert — marketing and data analytics, San Francisco. New site coming soon.">
+<title>Annie Vert — marketing & data, San Francisco</title>
+<meta name="description" content="Annie Vert: brand campaigns, cultural research and data analytics. Previously WPP and Exposure in London, now in San Francisco.">
+<meta property="og:title" content="Annie Vert — marketing & data, San Francisco">
+<meta property="og:description" content="Annie Vert: brand campaigns, cultural research and data analytics. Previously WPP and Exposure in London, now in San Francisco.">
+
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=VT323&amp;display=swap" rel="stylesheet">
 <style>
-  * { box-sizing: border-box; }
-  body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; justify-content: space-between; gap: 48px; padding: 32px; background: #F4F3EF; color: #111111; font-family: 'Inter Tight', system-ui, sans-serif; }
-  .chip { position: relative; display: inline-flex; align-items: center; gap: 12px; height: 44px; padding: 0 14px; background: #111111; color: #F4F3EF; border-radius: 6px; font-weight: 600; font-size: 19px; letter-spacing: -0.03em; overflow: hidden; }
-  .holes { position: absolute; left: 6px; right: 6px; height: 4px; background-image: repeating-linear-gradient(90deg, #F4F3EF 0 5px, transparent 5px 11px); opacity: .85; }
-  .holes.t { top: 4px; } .holes.b { bottom: 4px; }
-  .fr { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #FF4F1F; }
-  .mono { font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.08em; color: #5E5D58; }
-  h1 { margin: 20px 0 0; font-size: clamp(64px, 14vw, 200px); line-height: 0.88; letter-spacing: -0.055em; font-weight: 600; }
-  h1 span { color: #FF4F1F; }
-  p.lede { margin: 28px 0 0; max-width: 640px; font-size: clamp(19px, 2vw, 26px); line-height: 1.3; letter-spacing: -0.02em; color: #2A2A28; }
-  nav { display: flex; flex-wrap: wrap; gap: 10px; }
-  nav a { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border: 1px solid #111111; border-radius: 999px; color: #111111; text-decoration: none; font-size: 16px; font-weight: 500; transition: background 250ms, color 250ms, border-color 250ms; }
-  nav a:hover, nav a:focus-visible { background: #FF4F1F; border-color: #FF4F1F; outline: none; }
+body{margin:0;background:#F4F3EF}
+a{color:#111111}a:hover{color:#5E5D58}
+@keyframes av-blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+.av-blink{animation:av-blink 1.1s steps(1) infinite}
+@keyframes av-spin{from{transform:rotateY(0deg)}to{transform:rotateY(-360deg)}}
+.av-spin{animation:av-spin 70s linear infinite;transform-style:preserve-3d}
+.av-ring:hover .av-spin{animation-play-state:paused}
+.av-card img{transition:transform 500ms cubic-bezier(.2,.7,.2,1),filter 500ms}
+.av-card:hover img{transform:scale(1.08);filter:saturate(1.25)}
+.av-card:focus-visible{outline:2px solid #FF4F1F;outline-offset:4px}
+@keyframes av-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.av-track{animation:av-marquee 30s linear infinite}
+@keyframes av-pulse{0%{box-shadow:0 0 0 0 rgba(255,79,31,.6)}70%{box-shadow:0 0 0 10px rgba(255,79,31,0)}100%{box-shadow:0 0 0 0 rgba(255,79,31,0)}}
+.av-dot{animation:av-pulse 2s infinite}
+.av-cta:hover{background:#111111 !important;color:#F4F3EF !important}
+.av-ghost:hover{background:#111111 !important;color:#F4F3EF !important}
+.av-ghost-inv:hover{background:#F4F3EF !important;color:#111111 !important}
+.av-ecard{transition:border-color 250ms,transform 350ms}
+.av-ecard:hover{border-color:#111111 !important}
+.av-door:hover{border-color:#111111 !important;transform:translateY(-4px)}
+.av-door:focus-visible{outline:2px solid #FF4F1F;outline-offset:4px}
+.av-row{transition:background 250ms,color 250ms}
+.av-row:hover{background:#111111 !important;color:#F4F3EF !important}
+.av-row:hover .av-sub{color:#B9B7B0 !important}
+.av-row:hover .av-arrow{background:#FF4F1F !important;color:#111111 !important;border-color:#FF4F1F !important;transform:rotate(-45deg)}
+.av-arrow{transition:transform 300ms,background 250ms}
+.av-chip:hover{border-color:#F4F3EF !important}
+.av-tile img{transition:transform 600ms cubic-bezier(.2,.7,.2,1)}
+.av-tile:hover img{transform:scale(1.04)}
+.av-tile .av-meta{opacity:0;transition:opacity 250ms}
+.av-tile:hover .av-meta,.av-tile:focus-visible .av-meta{opacity:1}
+.av-masonry{column-count:3;column-gap:16px}
+.av-sprockets{background-image:repeating-linear-gradient(90deg,transparent 0 10px,#F4F3EF 10px 22px,transparent 22px 34px);background-size:34px 10px;background-repeat:repeat-x}
+.av-navbtn:hover{border-color:#111111 !important}
+.av-next:hover{background:#111111 !important;color:#F4F3EF !important}
+.av-ease:hover{background:#111111 !important;color:#F4F3EF !important}
+.av-ease:hover .av-ease-sub{color:#B9B7B0 !important}
+.av-holes{background-image:repeating-linear-gradient(90deg,#F4F3EF 0 5px,transparent 5px 11px);opacity:.85;border-radius:1px}
+.av-holes-lg{background-image:repeating-linear-gradient(90deg,#F4F3EF 0 14px,transparent 14px 30px);opacity:.85;border-radius:2px}
+.av-scale{transform:scale(1)}
+@media (max-width:700px){.av-qw{grid-template-columns:1fr !important}}
+.av-3col{grid-template-columns:repeat(3,minmax(0,1fr))}
+.av-work-grid{grid-template-columns:72px minmax(0,1.4fr) minmax(0,1fr) 56px}
+@media (max-width:1100px){.av-scale{transform:scale(.72)}}
+@media (max-width:860px){.av-masonry{column-count:2}.av-3col{grid-template-columns:1fr}.av-work-grid{grid-template-columns:44px minmax(0,1fr) 48px}.av-hide-sm{display:none !important}}
+@media (max-width:640px){.av-scale{transform:scale(.46)}.av-masonry{column-count:1}}
+@media (prefers-reduced-motion: reduce){.av-spin,.av-track,.av-blink,.av-dot{animation:none}}
+@media (pointer: fine){.av-xh,.av-xh *{cursor:none !important}}
 </style>
+
 </head>
 <body>
-  <header style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap">
-    <span class="chip"><span class="holes t"></span><span class="holes b"></span>annie vert<span class="fr">▸01</span></span>
-    <span class="mono">SAN FRANCISCO</span>
-  </header>
-  <main>
-    <span class="mono">MARKETING · DATA — NEW SITE COMING SOON</span>
-    <h1>Annie Vert<span>.</span></h1>
-    <p class="lede">I'm curious about culture: what's catching on, what's fading, and who's talking about it. The full portfolio is nearly ready. In the meantime, say hello.</p>
-  </main>
-  <nav aria-label="Contact">
-    <a href="mailto:annie@vert.org">annie@vert.org</a>
-    <a href="https://www.linkedin.com/in/vert" target="_blank" rel="noopener">LinkedIn ↗</a>
-    <a href="https://github.com/annievert123-byte" target="_blank" rel="noopener">GitHub ↗</a>
-  </nav>
+<div id="dc-root"></div>
+<script src="/vendor/preact.min.js"></script>
+<script>
+
+var h = preact.h;
+function L(s, p) { var parts = p.split('.'); var o = s[parts[0]]; for (var i = 1; i < parts.length && o != null; i++) o = o[parts[i]]; return o; }
+function T(x) { return x == null || x === false ? '' : String(x); }
+function A(x) { return Array.isArray(x) ? x : []; }
+class DCLogic {
+  constructor(props) { this.props = props || {}; this.state = {}; }
+  setState(p, cb) {
+    var n = typeof p === 'function' ? p(this.state, this.props) : p;
+    this.state = Object.assign({}, this.state, n);
+    if (this.__app) this.__app.forceUpdate(cb); else if (cb) cb();
+  }
+  forceUpdate(cb) { if (this.__app) this.__app.forceUpdate(cb); }
+}
+
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    const B = '/assets/';
+    this.P = [
+      { id: '51', src: B + '18319d19985df8a465172a95ef7a5ee3.jpg', place: 'Sunset over the bay', country: 'COSTA RICA', r: 'cr', o: 'H', alt: 'Two silhouettes sitting by a pool looking out over a bay of boats at sunset' },
+      { id: '01', src: B + '880f4de6889c3ada1e4d63f085c635e3.jpg', place: 'Yellow helmet, Whistler', country: 'CANADA', r: 'ca', o: 'H', alt: 'A skier in a yellow helmet and mirrored goggles above snowy peaks' },
+      { id: '02', src: B + '671a6304dbc25e93d55e10c169dbb40e.jpg', place: 'Tsunami sign, Kanagawa coast', country: 'JAPAN', r: 'jp', o: 'H', alt: 'Seafront railing with a tsunami warning sign and calm sea' },
+      { id: '03', src: B + 'd2fba0fec910ac0fda219acb53eea56b.jpg', place: 'Water mill, Hida', country: 'JAPAN', r: 'jp', o: 'V', alt: 'Thatched water mill above a stream lined with irises' },
+      { id: '04', src: B + '1bf30488fe50045b02e5a5bc90dc1f71.jpg', place: 'Temple garden, Kōyasan', country: 'JAPAN', r: 'jp', o: 'V', alt: 'Maple tree over a raked gravel garden beside a temple' },
+      { id: '05', src: B + 'bc85226b6334b87e1ce2caf3f2850bd5.jpg', place: 'Canopy, Yoyogi Park, Tokyo', country: 'JAPAN', r: 'jp', o: 'H', alt: 'Looking up into a canopy of branches and leaves' },
+      { id: '06', src: B + 'd1af60f28f3727a735a32b336989bc11.jpg', place: 'Ocean pool, Sydney', country: 'AUSTRALIA', r: 'au', o: 'V', alt: 'A swimmer walking along the edge of a rock ocean pool' },
+      { id: '07', src: B + '57c85bde0a2f2403e5c0ab2c31773506.jpg', place: 'Eminönü–Kadıköy ferry', country: 'TÜRKİYE', r: 'tr', o: 'H', alt: 'Silhouettes waiting at a ferry terminal under a red Eminönü–Kadıköy sign' },
+      { id: '08', src: B + '2b180610881c684837d5fed59dd9f9ad.jpg', place: 'Harbour cat, Istanbul', country: 'TÜRKİYE', r: 'tr', o: 'H', alt: 'A tabby cat sitting on rocks by the sea' },
+      { id: '09', src: B + 'f91402683d5aa3de60cbca8f12fef70d.jpg', place: 'Whitehaven Beach, Whitsundays', country: 'AUSTRALIA', r: 'au', o: 'H', alt: 'White sand and shallow turquoise water with people wading' },
+      { id: '10', src: B + '25ed86bac0251dc0ce2c2aa449f0c0f1.jpg', place: 'Birds, Queensland coast', country: 'AUSTRALIA', r: 'au', o: 'H', alt: 'A woman in a green dress watching a flock of birds on a beach' },
+      { id: '11', src: B + '34c66f46133cc387c59edcd161e5adb3.jpg', place: 'Granite hill, Queensland', country: 'AUSTRALIA', r: 'au', o: 'H', alt: 'Boulders on a scrub-covered hill' },
+      { id: '12', src: B + '7bd23c9cc7192df9fc3ee4b860e21fa9.jpg', place: 'Open door, Queensland', country: 'AUSTRALIA', r: 'au', o: 'V', alt: 'A concrete doorway opening onto a balcony and a pine tree' },
+      { id: '13', src: B + '67d3b418b641a4731d4f10b9c53459ae.jpg', place: 'Rainforest, Queensland', country: 'AUSTRALIA', r: 'au', o: 'V', alt: 'Looking up a mossy rainforest trunk' },
+      { id: '14', src: B + '606a88fa5078aeb1091c3f203cb3fadf.jpg', place: 'Leaning palm, Queensland', country: 'AUSTRALIA', r: 'au', o: 'V', alt: 'A woman sitting at the base of a leaning palm on a beach' },
+      { id: '15', src: B + '3143ec935b74e3567afa8f9cccf74ed6.jpg', place: 'Palm swing, Queensland', country: 'AUSTRALIA', r: 'au', o: 'H', alt: 'Someone hanging from a rope swing tied to a leaning palm' },
+      { id: '16', src: B + '0307b02d77677c069ecdb3eb95496e53.jpg', place: 'Back street, Sicily', country: 'ITALY', r: 'it', o: 'V', alt: 'A beige Vespa parked in a narrow stone street' },
+      { id: '17', src: B + 'b92ba360dfdd06406bb68e0d74c6a3e4.jpg', place: 'Pottery wall, desert', country: 'MOROCCO', r: 'ma', o: 'H', alt: 'Shelves of clay pots on a mud wall in the desert at dusk' },
+      { id: '18', src: B + 'd31a013bcc145202593acb6b141d5848.jpg', place: 'Treeline, Discovery Park, Seattle', country: 'USA', r: 'us', o: 'V', alt: 'Tall thin trees against a blue sky with water behind' },
+      { id: '19', src: B + 'ab8f65be7c82be9e42dcbe314556e850.jpg', place: 'Temple hall, Hampi', country: 'INDIA', r: 'in', o: 'H', alt: 'A girl in an orange dress walking past carved stone pillars' },
+      { id: '20', src: B + '84890b876384ae957798b127f6eab41a.jpg', place: 'Boatman at sunset, Kerala', country: 'INDIA', r: 'in', o: 'H', alt: 'Silhouette of a man poling a boat at sunset, palms behind' },
+      { id: '21', src: B + '77c46d09e75e56a85e75b998de084abe.jpg', place: 'Virupaksha gopuram, Hampi', country: 'INDIA', r: 'in', o: 'V', alt: 'A temple tower seen down a colonnaded street, a woman in red in the foreground' },
+      { id: '22', src: B + '4227f514bd235ea7356588558f2475c8.jpg', place: '“Olivier”, Saint-Tropez', country: 'FRANCE', r: 'fr', o: 'H', alt: 'A woman sitting in an old wooden boat on the shore of a harbour at dusk' },
+      { id: '23', src: B + 'c5e4aec863658d009d5f48ade3bf0794.jpg', place: 'Pebble beach, Riviera', country: 'FRANCE', r: 'fr', o: 'H', alt: 'A crowded pebble beach and bright blue sea' },
+      { id: '24', src: B + '04b6379167664bccc781808149b13f55.jpg', place: 'Vending machines', country: 'JAPAN', r: 'jp', o: 'H', alt: 'A row of vending machines on a quiet street corner' },
+      { id: '25', src: B + 'a2f3e4c2f33686f12bbe9b1ddcd2c347.jpg', place: 'Platform 10, parasol', country: 'JAPAN', r: 'jp', o: 'H', alt: 'A woman with a parasol waiting on a station platform' },
+      { id: '26', src: B + 'c3b3b9def061ace009831beab95f4692.jpg', place: 'Pontoon, Corfu', country: 'GREECE', r: 'gr', o: 'H', alt: 'People sunbathing on a floating pontoon in clear water, mountains behind' },
+      { id: '27', src: B + 'b161d9ec6e8715bd7d9c1270330ba5c8.jpg', place: 'Beach huts, Athens', country: 'GREECE', r: 'gr', o: 'H', alt: 'Painted beach huts under two Greek flags' },
+      { id: '28', src: B + '938a9adc51a6e7545020cbd016a79922.jpg', place: 'Late sun, Athens', country: 'GREECE', r: 'gr', o: 'V', alt: 'Three women walking down a sunlit street, long shadows' },
+      { id: '29', src: B + '0adb1ffd427eba61f42f1b5bf5cf4049.jpg', place: 'Kabukichō, Tokyo', country: 'JAPAN', r: 'jp', o: 'H', alt: 'Two people in white coats on their phones outside a lit-up shop' },
+      { id: '30', src: B + 'b3833f1f141904d4c3e60ee11bf722d9.jpg', place: 'Mid-Way EAT sign, California', country: 'USA', r: 'us', o: 'H', alt: 'An old EAT sign over a closed roadside diner, mountains behind' },
+      { id: '31', src: B + 'b2ee85efda1f56f07ccc8ac15c45a242.jpg', place: 'Back alley, Kabukichō', country: 'JAPAN', r: 'jp', o: 'H', alt: 'A tiled alley lined with bar signs and paper lanterns' },
+      { id: '32', src: B + '3e94a2503120b826acae6fb3577b8b3b.jpg', place: 'Moss forest, Pacific Northwest', country: 'USA', r: 'us', o: 'H', alt: 'Trees hung with thick green moss' },
+      { id: '33', src: B + 'd47488c3f092e504cbd02f00205398db.jpg', place: 'Drugstore', country: 'JAPAN', r: 'jp', o: 'H', alt: 'A brightly lit drugstore entrance with price signs' },
+      { id: '34', src: B + '44acbe7b3963f63a834156fbeb44033a.jpg', place: 'Station platform', country: 'JAPAN', r: 'jp', o: 'H', alt: 'Commuters waiting on a train platform in morning light' },
+      { id: '35', src: B + '5902b17e051d4eb409b741b869d4dea2.jpg', place: 'Akihabara crossing', country: 'JAPAN', r: 'jp', o: 'H', alt: 'People crossing a street under large billboards' },
+      { id: '36', src: B + '1fb893fc5c3ee71822198c9f89b0cae0.jpg', place: 'Up on the rocks, Joshua Tree', country: 'USA', r: 'us', o: 'H', alt: 'A man standing on top of desert boulders against a deep blue sky' },
+      { id: '37', src: B + '78da64a4fec29f01fdaa4907c9d72034.jpg', place: 'Fruit stand, Seattle', country: 'USA', r: 'us', o: 'H', alt: 'A market stall piled with apples and oranges and hand-written price signs' },
+      { id: '38', src: B + '9fbf432e84607c89f6f4722ef487d8e5.jpg', place: 'Red BMW, Joshua Tree', country: 'USA', r: 'us', o: 'H', alt: 'Friends gathered around a red BMW outside a desert house' },
+      { id: '39', src: B + 'c0dcd12b81c0e9d7dd62829bea52baa1.jpg', place: 'Beach day, California', country: 'USA', r: 'us', o: 'H', alt: 'Three friends on towels on a sunny beach, surfers behind' },
+      { id: '40', src: B + '1f30a57c84d822dbc726ce513c727692.jpg', place: 'Sea stacks, Pacific coast', country: 'USA', r: 'us', o: 'H', alt: 'Rocky islands offshore seen through dry grass and wildflowers' },
+      { id: '41', src: B + '879bfe750bc6cd1b00e7bdc7a16a0b0c.jpg', place: 'Boardwalk from above', country: 'USA', r: 'us', o: 'H', alt: 'Looking straight down on a crowded boardwalk with long shadows' },
+      { id: '42', src: B + 'cc179af2bffbba4cfbe680ec9d6eb293.jpg', place: 'No trespassing', country: 'USA', r: 'us', o: 'H', alt: 'A man in sunglasses sunbathing on a ledge below a wooden beach shack' },
+      { id: '43', src: B + 'd34ad35302cf3e835e1de5f889955489.jpg', place: 'Rooftop, Rome', country: 'ITALY', r: 'it', o: 'H', alt: 'A woman leaning on a rooftop wall above terracotta apartment blocks' },
+      { id: '44', src: B + '49d6b7d1b30341856ea21b5ac151cfc6.jpg', place: 'Bridge, Venice', country: 'ITALY', r: 'it', o: 'H', alt: 'A woman in a headscarf and sunglasses leaning on a bridge railing by a canal' },
+      { id: '45', src: B + '7b3886fc0fcdb78450eb9e5a0b021bd7.jpg', place: 'Low tide, alone', country: 'USA', r: 'us', o: 'H', alt: 'A lone figure walking toward the sea on a bright, wet beach' },
+      { id: '46', src: B + '45e83a556cf02c4892100a29d6cab27d.jpg', place: 'Into the surf', country: 'USA', r: 'us', o: 'H', alt: 'Three silhouettes running into the waves' },
+      { id: '47', src: B + '9cfbd99021fe647028f611ccb468a89c.jpg', place: 'Coast trail, Oregon', country: 'USA', r: 'us', o: 'H', alt: 'Two friends walking a gravel trail through tall coastal pines' },
+      { id: '48', src: B + '1ae469b3fe601470e370617670ad12fa.jpg', place: 'Cannon Beach, Oregon', country: 'USA', r: 'us', o: 'H', alt: 'People and birds on a wide reflective beach, sea stacks in the mist' },
+      { id: '49', src: B + '0f1da0e4ebffc60bc1b105cfd0d73baf.jpg', place: '14 Street, New York', country: 'USA', r: 'us', o: 'H', alt: 'Passengers on a subway platform under a 14 Street sign' },
+      { id: '50', src: B + 'fd01d3cb26c7074a2f560cf08813867c.jpg', place: 'Afternoon, two dogs, Bellevue', country: 'USA', r: 'us', o: 'H', alt: 'A woman lounging on a sofa with two small white dogs, city towers outside' }
+    ];
+    this.ringIds = ['02', '03', '04', '06', '07', '08', '09', '10', '14', '16', '17', '19', '20', '21', '22', '23', '26', '27', '29', '30', '32', '35', '36', '38', '44', '49'];
+    this.R = [
+      { key: 'us', label: 'USA', short: 'US' },
+      { key: 'jp', label: 'JAPAN', short: 'JP' },
+      { key: 'au', label: 'AUSTRALIA', short: 'AU' },
+      { key: 'in', label: 'INDIA', short: 'IN' },
+      { key: 'gr', label: 'GREECE', short: 'GR' },
+      { key: 'it', label: 'ITALY', short: 'IT' },
+      { key: 'fr', label: 'FRANCE', short: 'FR' },
+      { key: 'tr', label: 'TÜRKİYE', short: 'TR' },
+      { key: 'ma', label: 'MOROCCO', short: 'MA' },
+      { key: 'ca', label: 'CANADA', short: 'CA' },
+      { key: 'cr', label: 'COSTA RICA', short: 'CR' },
+      { key: 'etc', label: 'ELSEWHERE', short: '··' }
+    ];
+    this.W = [
+      { n: '01', title: 'Prada Paradigm launch', org: 'WPP — MAIN ACCOUNT LEAD', tags: ['FRAGRANCE LAUNCH', '~35 CREATORS', 'INFLUENCER'], body: 'I was the main account lead on the influencer launch of Prada Paradigm, a men’s fragrance, working with about 35 creators.' },
+      { n: '02', title: 'YSL Beauty & Prada Beauty', org: 'WPP — INFLUENCER TEAM, L’ORÉAL LUXE', tags: ['GIFTING', 'SOCIAL', 'CREATIVE BRIEFS', 'TALENT CONTRACTS'], body: 'On the influencer team for L’Oréal’s luxury brands: gifting and social campaigns, writing creative briefs, and contracting talent from start to finish.' },
+      { n: '03', title: 'Dr. Martens × Wednesday', org: 'EXPOSURE — LAUNCH EVENT', tags: ['EVENTS', 'TALENT', 'GUEST LIST'], body: 'Built the guest list and helped plan touchpoints: webbed shoe charms, a themed nail artist and cocktails, and an original score commissioned for the night. ', link: 'https://www.instagram.com/p/DCBz8antXwC/', credit: '', photos: [ { src: '/assets/950aeb803a012fb51e45ef4ac1e527ff.jpg', cap: 'The boot', alt: 'A guest holding a Dr. Martens Wednesday boot with web stitching' }, { src: '/assets/c61800f07f9cc1186b642e3e13eb954d.jpg', cap: 'Live string trio', alt: 'A string trio in front of the Dr. Martens and Wednesday stained-glass backdrop' }, { src: '/assets/4b887d5ab0b75acdee829a665355436e.jpg', cap: 'Lace packs and capsules', alt: 'Guests holding Dr. Martens lace packs over a bowl of clear capsules' }, { src: '/assets/f8dd8a5d8546291ed40d9442e7e9758c.jpg', cap: 'Framed campaign shot', alt: 'A framed Dr. Martens and Wednesday boot poster against a velvet curtain' }, { src: '/assets/096fa384a64e2d24481605ac6e2fe4dc.jpg', cap: 'Guests outside', alt: 'Two guests in Dr. Martens boots sitting outside with drinks' } ] },
+      { n: '04', title: 'Clarks Originals \u00d7 Goodhood', org: 'EXPOSURE — LAUNCH EVENT', tags: ['EVENTS', 'LAUNCH', 'IN-STORE'], body: 'Launch night for the Clarks Originals × Goodhood Tokyo collection at Goodhood in London: built the guestlist, coordinated Goodhood partnerships and helped create branded touch points. ', credit: '', photos: [ { src: '/assets/1700542749caa175a3b2c0dbaeb5b90c.jpg', cap: 'Painted Desert Boot', alt: 'A Clarks Desert Boot painted with Japanese lettering, displayed on a red crate' }, { src: '/assets/c01215de0e663f1ef7e730e15d2d05a4.jpg', cap: 'The crowd', alt: 'A packed launch party under red and white lanterns' }, { src: '/assets/e0d5f9e6602619555e4e03e1d270011e.jpg', cap: 'Film screening', alt: 'Guests watching a film about Clarks projected on a wall at Goodhood' }, { src: '/assets/4a9cc8fb6ac3517bb8e02c830f25ebaa.jpg', cap: 'Crate display', alt: 'Clarks Wallabees displayed on stacked red crates printed in Japanese' }, { src: '/assets/1bf8aa6c488f6e5f015b0797cef20f34.jpg', cap: 'Unboxing', alt: 'Guests crowding round an open Clarks Originals shoebox' } ] },
+      { n: '05', title: 'Birkenstock, Converse, Fortnum & Mason', org: 'EXPOSURE — PRESS, GIFTING, EVENTS', tags: ['MEDIA PITCHING', 'GIFTING', 'EVENTS'], body: 'Media pitching and press outreach, gifting campaigns and events for footwear and heritage brands at Exposure, a small creative agency in London.' },
+      { n: '06', title: 'Live selling & gamification', org: 'ISTITUTO MARANGONI — MA RESEARCH', tags: ['RESEARCH', 'LIVE COMMERCE', 'ENGAGEMENT'], body: 'Master’s research into live selling. Gamified selling came out as the strongest driver of audience engagement of everything I tested.' }
+    ];
+    this.D = [
+      { code: 'D-01', org: 'LSE · TEAM “OUTLIERS”', title: 'QSR Location Health Index', body: 'A health score for fast-food locations, built from Yelp data, with dashboards to compare sites.', method: 'Snowflake for the data, VADER sentiment analysis in Python, Tableau dashboards', role: 'Scoring method and recency weighting, report lead, presenter', tags: ['SNOWFLAKE', 'PYTHON', 'TABLEAU', 'VADER'] },
+      { code: 'D-02', org: 'LSE · DA301', title: 'Turtle Games customer loyalty', body: 'Analysis of customer loyalty data for a games retailer, written up with a full presentation deck.', method: 'Multiple linear regression, random forest, K-means clustering, sentiment analysis', role: '[Add your role]', tags: ['PYTHON', 'R'] },
+      { code: 'D-03', org: 'LSE', title: 'Seasonal NHS appointments', body: 'Seasonal patterns in NHS appointment data. [Add the one finding you would lead with.]', method: '[Add method]', role: '[Add your role]', tags: ['[ADD TOOLS]'] },
+      { code: 'D-04', org: 'PERSONAL PROJECT', title: 'My listening: genres, decades & vinyl picks', body: 'A dashboard of my own music: the genres and decades I listen to most, and the records I\u2019d pick up on vinyl.', method: '[Add method]', role: 'My own project, from the question to the dashboard', tags: ['DASHBOARD', 'PERSONAL DATA'], link: '/listening/' }
+    ];
+    this.T = ['SQL', 'Python', 'R', 'Snowflake', 'Tableau', 'Power BI'];
+    this.QS = [{"st": "LA", "name": "Louisiana", "region": "South", "score": 63.8, "outlets": 1082, "stars": 3.93, "reviews": 71029, "x": 6, "y": 5}, {"st": "CA", "name": "California", "region": "West", "score": 62.7, "outlets": 345, "stars": 4.05, "reviews": 38496, "x": 1, "y": 3}, {"st": "NV", "name": "Nevada", "region": "West", "score": 58.2, "outlets": 617, "stars": 3.72, "reviews": 53264, "x": 2, "y": 2}, {"st": "TN", "name": "Tennessee", "region": "South", "score": 56.2, "outlets": 1640, "stars": 3.78, "reviews": 70358, "x": 7, "y": 4}, {"st": "FL", "name": "Florida", "region": "South", "score": 54.3, "outlets": 3163, "stars": 3.85, "reviews": 153910, "x": 9, "y": 6}, {"st": "ID", "name": "Idaho", "region": "West", "score": 54.1, "outlets": 534, "stars": 3.78, "reviews": 25178, "x": 3, "y": 1}, {"st": "AZ", "name": "Arizona", "region": "West", "score": 53.7, "outlets": 1106, "stars": 3.72, "reviews": 55011, "x": 3, "y": 4}, {"st": "MO", "name": "Missouri", "region": "Midwest", "score": 52.8, "outlets": 1448, "stars": 3.75, "reviews": 57746, "x": 6, "y": 3}, {"st": "PA", "name": "Pennsylvania", "region": "Northeast", "score": 52.2, "outlets": 4166, "stars": 3.79, "reviews": 155025, "x": 10, "y": 2}, {"st": "IN", "name": "Indiana", "region": "Midwest", "score": 50.4, "outlets": 1694, "stars": 3.76, "reviews": 61577, "x": 8, "y": 2}, {"st": "NJ", "name": "New Jersey", "region": "Northeast", "score": 44.3, "outlets": 1391, "stars": 3.66, "reviews": 31978, "x": 11, "y": 2}, {"st": "DE", "name": "Delaware", "region": "South", "score": 42.4, "outlets": 371, "stars": 3.57, "reviews": 7735, "x": 11, "y": 3}, {"st": "IL", "name": "Illinois", "region": "Midwest", "score": 40.5, "outlets": 443, "stars": 3.42, "reviews": 7267, "x": 7, "y": 2}];
+    this.QC = [{"name": "McDonald's", "regions": [{"r": "West", "score": 40.6, "outlets": 84}, {"r": "Midwest", "score": 37.0, "outlets": 152}, {"r": "South", "score": 37.0, "outlets": 227}, {"r": "Northeast", "score": 34.9, "outlets": 154}]}, {"name": "Dunkin'", "regions": [{"r": "West", "score": 46.5, "outlets": 11}, {"r": "Midwest", "score": 37.3, "outlets": 28}, {"r": "South", "score": 35.7, "outlets": 167}, {"r": "Northeast", "score": 30.7, "outlets": 286}]}, {"name": "Subway", "regions": [{"r": "West", "score": 30.1, "outlets": 80}, {"r": "Midwest", "score": 27.3, "outlets": 110}, {"r": "South", "score": 27.1, "outlets": 143}, {"r": "Northeast", "score": 26.3, "outlets": 25}]}, {"name": "Taco Bell", "regions": [{"r": "West", "score": 39.9, "outlets": 48}, {"r": "Midwest", "score": 35.0, "outlets": 106}, {"r": "South", "score": 33.7, "outlets": 128}, {"r": "Northeast", "score": 33.3, "outlets": 56}]}, {"name": "Wendy's", "regions": [{"r": "West", "score": 33.6, "outlets": 31}, {"r": "Midwest", "score": 33.9, "outlets": 59}, {"r": "South", "score": 32.6, "outlets": 121}, {"r": "Northeast", "score": 33.1, "outlets": 90}]}, {"name": "Burger King", "regions": [{"r": "West", "score": 36.2, "outlets": 39}, {"r": "Midwest", "score": 28.4, "outlets": 63}, {"r": "South", "score": 29.0, "outlets": 125}, {"r": "Northeast", "score": 29.2, "outlets": 71}]}, {"name": "Domino's", "regions": [{"r": "West", "score": 34.8, "outlets": 39}, {"r": "Midwest", "score": 29.3, "outlets": 72}, {"r": "South", "score": 31.1, "outlets": 94}, {"r": "Northeast", "score": 32.0, "outlets": 76}]}, {"name": "Chipotle", "regions": [{"r": "West", "score": 42.4, "outlets": 22}, {"r": "Midwest", "score": 38.7, "outlets": 25}, {"r": "South", "score": 41.7, "outlets": 47}, {"r": "Northeast", "score": 39.3, "outlets": 52}]}, {"name": "Popeyes", "regions": [{"r": "West", "score": 46.7, "outlets": 12}, {"r": "Midwest", "score": 37.9, "outlets": 30}, {"r": "South", "score": 38.8, "outlets": 65}, {"r": "Northeast", "score": 34.9, "outlets": 42}]}, {"name": "KFC", "regions": [{"r": "West", "score": 40.5, "outlets": 17}, {"r": "Midwest", "score": 33.7, "outlets": 37}, {"r": "South", "score": 32.9, "outlets": 52}, {"r": "Northeast", "score": 32.8, "outlets": 31}]}];
+    this.QH = [{"b": "<8h", "rating": 3.71, "n": 3650}, {"b": "8–10h", "rating": 3.91, "n": 2472}, {"b": "10–12h", "rating": 3.58, "n": 4932}, {"b": "12–14h", "rating": 3.24, "n": 3108}, {"b": "14–16h", "rating": 2.76, "n": 1391}, {"b": "16–20h", "rating": 2.31, "n": 1548}, {"b": "24h", "rating": 2.33, "n": 899}];
+    this.QN = {"2018": [20.2, 22.0, 21.4, 21.0, 22.0, 21.9, 21.2, 22.0, 23.4, 22.8, 23.3, 25.2], "2019": [21.6, 23.4, 23.0, 22.5, 23.3, 22.9, 22.3, 22.3, 23.7, 22.6, 24.3, 24.8], "2020": [22.6, 22.7, 21.1, 26.1, 26.0, 24.7, 24.5, 23.9, 23.5, 23.3, 23.3, 22.4], "2021": [21.8, 22.7, 24.6, 25.9, 26.1, 24.0, 24.5, 25.7, 26.4, 25.5, 25.9, 26.7]};
+    this.TP = [{"x": 12.3, "y": 39, "c": 4, "n": 12}, {"x": 12.3, "y": 81, "c": 3, "n": 13}, {"x": 13.12, "y": 6, "c": 4, "n": 13}, {"x": 13.12, "y": 77, "c": 3, "n": 13}, {"x": 13.94, "y": 40, "c": 4, "n": 12}, {"x": 13.94, "y": 76, "c": 3, "n": 12}, {"x": 14.76, "y": 6, "c": 4, "n": 13}, {"x": 14.76, "y": 94, "c": 3, "n": 13}, {"x": 15.58, "y": 3, "c": 4, "n": 13}, {"x": 15.58, "y": 14, "c": 4, "n": 14}, {"x": 15.58, "y": 72, "c": 3, "n": 14}, {"x": 15.58, "y": 99, "c": 3, "n": 14}, {"x": 16.4, "y": 13, "c": 4, "n": 15}, {"x": 16.4, "y": 15, "c": 4, "n": 15}, {"x": 16.4, "y": 77, "c": 3, "n": 15}, {"x": 16.4, "y": 79, "c": 3, "n": 13}, {"x": 17.22, "y": 35, "c": 4, "n": 13}, {"x": 17.22, "y": 66, "c": 3, "n": 13}, {"x": 18.86, "y": 29, "c": 4, "n": 13}, {"x": 18.86, "y": 98, "c": 3, "n": 14}, {"x": 19.68, "y": 35, "c": 4, "n": 14}, {"x": 19.68, "y": 73, "c": 3, "n": 14}, {"x": 20.5, "y": 5, "c": 4, "n": 14}, {"x": 20.5, "y": 73, "c": 3, "n": 13}, {"x": 22.96, "y": 14, "c": 4, "n": 13}, {"x": 22.96, "y": 32, "c": 4, "n": 13}, {"x": 22.96, "y": 61, "c": 3, "n": 13}, {"x": 22.96, "y": 82, "c": 3, "n": 13}, {"x": 23.78, "y": 31, "c": 4, "n": 13}, {"x": 23.78, "y": 87, "c": 3, "n": 13}, {"x": 24.6, "y": 4, "c": 4, "n": 13}, {"x": 24.6, "y": 73, "c": 3, "n": 13}, {"x": 27.06, "y": 4, "c": 4, "n": 11}, {"x": 27.06, "y": 14, "c": 4, "n": 11}, {"x": 27.06, "y": 81, "c": 3, "n": 9}, {"x": 27.06, "y": 92, "c": 3, "n": 11}, {"x": 27.88, "y": 17, "c": 4, "n": 9}, {"x": 27.88, "y": 73, "c": 3, "n": 9}, {"x": 30.34, "y": 26, "c": 4, "n": 9}, {"x": 30.34, "y": 75, "c": 3, "n": 9}, {"x": 31.16, "y": 35, "c": 4, "n": 9}, {"x": 31.16, "y": 92, "c": 3, "n": 8}, {"x": 31.98, "y": 28, "c": 4, "n": 9}, {"x": 31.98, "y": 36, "c": 1, "n": 9}, {"x": 31.98, "y": 61, "c": 1, "n": 8}, {"x": 31.98, "y": 65, "c": 3, "n": 10}, {"x": 32.8, "y": 42, "c": 1, "n": 20}, {"x": 32.8, "y": 47, "c": 1, "n": 10}, {"x": 32.8, "y": 55, "c": 1, "n": 10}, {"x": 34.44, "y": 52, "c": 1, "n": 10}, {"x": 34.44, "y": 60, "c": 1, "n": 10}, {"x": 35.26, "y": 41, "c": 1, "n": 10}, {"x": 35.26, "y": 45, "c": 1, "n": 10}, {"x": 35.26, "y": 54, "c": 1, "n": 10}, {"x": 35.26, "y": 60, "c": 1, "n": 10}, {"x": 36.08, "y": 46, "c": 1, "n": 10}, {"x": 36.08, "y": 50, "c": 1, "n": 10}, {"x": 37.72, "y": 46, "c": 1, "n": 10}, {"x": 37.72, "y": 51, "c": 1, "n": 10}, {"x": 37.72, "y": 55, "c": 1, "n": 10}, {"x": 37.72, "y": 56, "c": 1, "n": 10}, {"x": 38.54, "y": 52, "c": 1, "n": 10}, {"x": 38.54, "y": 59, "c": 1, "n": 10}, {"x": 39.36, "y": 47, "c": 1, "n": 11}, {"x": 39.36, "y": 48, "c": 1, "n": 11}, {"x": 39.36, "y": 50, "c": 1, "n": 10}, {"x": 39.36, "y": 51, "c": 1, "n": 10}, {"x": 39.36, "y": 59, "c": 1, "n": 21}, {"x": 40.18, "y": 42, "c": 1, "n": 11}, {"x": 40.18, "y": 55, "c": 1, "n": 11}, {"x": 41.0, "y": 49, "c": 1, "n": 11}, {"x": 41.0, "y": 56, "c": 1, "n": 11}, {"x": 44.28, "y": 41, "c": 1, "n": 11}, {"x": 44.28, "y": 42, "c": 1, "n": 11}, {"x": 44.28, "y": 44, "c": 1, "n": 11}, {"x": 44.28, "y": 46, "c": 1, "n": 11}, {"x": 44.28, "y": 47, "c": 1, "n": 11}, {"x": 44.28, "y": 48, "c": 1, "n": 11}, {"x": 44.28, "y": 51, "c": 1, "n": 12}, {"x": 44.28, "y": 52, "c": 1, "n": 11}, {"x": 44.28, "y": 53, "c": 1, "n": 11}, {"x": 44.28, "y": 54, "c": 1, "n": 11}, {"x": 44.28, "y": 55, "c": 1, "n": 12}, {"x": 44.28, "y": 57, "c": 1, "n": 11}, {"x": 46.74, "y": 55, "c": 1, "n": 11}, {"x": 46.74, "y": 58, "c": 1, "n": 11}, {"x": 47.56, "y": 46, "c": 1, "n": 11}, {"x": 47.56, "y": 60, "c": 1, "n": 11}, {"x": 48.38, "y": 41, "c": 1, "n": 11}, {"x": 48.38, "y": 55, "c": 1, "n": 11}, {"x": 49.2, "y": 40, "c": 1, "n": 11}, {"x": 49.2, "y": 42, "c": 1, "n": 11}, {"x": 49.2, "y": 47, "c": 1, "n": 9}, {"x": 49.2, "y": 49, "c": 1, "n": 11}, {"x": 49.2, "y": 50, "c": 1, "n": 9}, {"x": 49.2, "y": 52, "c": 1, "n": 11}, {"x": 50.02, "y": 42, "c": 1, "n": 8}, {"x": 50.02, "y": 49, "c": 1, "n": 8}, {"x": 50.84, "y": 41, "c": 1, "n": 8}, {"x": 50.84, "y": 42, "c": 1, "n": 8}, {"x": 50.84, "y": 48, "c": 1, "n": 8}, {"x": 50.84, "y": 55, "c": 1, "n": 8}, {"x": 50.84, "y": 56, "c": 1, "n": 8}, {"x": 50.84, "y": 59, "c": 1, "n": 8}, {"x": 51.66, "y": 43, "c": 1, "n": 8}, {"x": 51.66, "y": 46, "c": 1, "n": 8}, {"x": 51.66, "y": 48, "c": 1, "n": 8}, {"x": 51.66, "y": 50, "c": 1, "n": 8}, {"x": 51.66, "y": 52, "c": 1, "n": 7}, {"x": 51.66, "y": 54, "c": 1, "n": 7}, {"x": 52.48, "y": 42, "c": 1, "n": 7}, {"x": 52.48, "y": 46, "c": 1, "n": 7}, {"x": 53.3, "y": 43, "c": 1, "n": 7}, {"x": 53.3, "y": 48, "c": 1, "n": 7}, {"x": 53.3, "y": 50, "c": 1, "n": 7}, {"x": 53.3, "y": 59, "c": 1, "n": 7}, {"x": 54.94, "y": 40, "c": 1, "n": 7}, {"x": 54.94, "y": 43, "c": 1, "n": 7}, {"x": 54.94, "y": 56, "c": 1, "n": 7}, {"x": 54.94, "y": 57, "c": 1, "n": 7}, {"x": 56.58, "y": 58, "c": 1, "n": 7}, {"x": 56.58, "y": 91, "c": 0, "n": 7}, {"x": 57.4, "y": 29, "c": 2, "n": 7}, {"x": 57.4, "y": 77, "c": 0, "n": 7}, {"x": 58.22, "y": 9, "c": 2, "n": 7}, {"x": 58.22, "y": 11, "c": 2, "n": 7}, {"x": 58.22, "y": 35, "c": 1, "n": 7}, {"x": 58.22, "y": 75, "c": 0, "n": 14}, {"x": 58.22, "y": 95, "c": 0, "n": 7}, {"x": 59.04, "y": 34, "c": 1, "n": 7}, {"x": 59.04, "y": 71, "c": 0, "n": 7}, {"x": 59.86, "y": 5, "c": 2, "n": 7}, {"x": 59.86, "y": 7, "c": 2, "n": 7}, {"x": 59.86, "y": 73, "c": 0, "n": 7}, {"x": 59.86, "y": 88, "c": 0, "n": 7}, {"x": 60.68, "y": 10, "c": 2, "n": 7}, {"x": 60.68, "y": 72, "c": 0, "n": 7}, {"x": 61.5, "y": 5, "c": 2, "n": 7}, {"x": 61.5, "y": 93, "c": 0, "n": 7}, {"x": 62.32, "y": 40, "c": 1, "n": 7}, {"x": 62.32, "y": 87, "c": 0, "n": 7}, {"x": 63.14, "y": 12, "c": 2, "n": 7}, {"x": 63.14, "y": 36, "c": 2, "n": 7}, {"x": 63.14, "y": 74, "c": 0, "n": 8}, {"x": 63.14, "y": 97, "c": 0, "n": 7}, {"x": 63.96, "y": 1, "c": 2, "n": 16}, {"x": 63.96, "y": 16, "c": 2, "n": 8}, {"x": 63.96, "y": 17, "c": 2, "n": 8}, {"x": 63.96, "y": 20, "c": 2, "n": 8}, {"x": 63.96, "y": 22, "c": 2, "n": 8}, {"x": 63.96, "y": 73, "c": 0, "n": 8}, {"x": 63.96, "y": 76, "c": 0, "n": 8}, {"x": 63.96, "y": 78, "c": 0, "n": 8}, {"x": 63.96, "y": 88, "c": 0, "n": 8}, {"x": 63.96, "y": 89, "c": 0, "n": 8}, {"x": 63.96, "y": 90, "c": 0, "n": 8}, {"x": 64.78, "y": 35, "c": 2, "n": 8}, {"x": 64.78, "y": 83, "c": 0, "n": 8}, {"x": 66.42, "y": 5, "c": 2, "n": 9}, {"x": 66.42, "y": 93, "c": 0, "n": 9}, {"x": 69.7, "y": 26, "c": 2, "n": 9}, {"x": 69.7, "y": 75, "c": 0, "n": 9}, {"x": 70.52, "y": 20, "c": 2, "n": 9}, {"x": 70.52, "y": 95, "c": 0, "n": 9}, {"x": 71.34, "y": 10, "c": 2, "n": 10}, {"x": 71.34, "y": 13, "c": 2, "n": 10}, {"x": 71.34, "y": 27, "c": 2, "n": 9}, {"x": 71.34, "y": 63, "c": 0, "n": 10}, {"x": 71.34, "y": 75, "c": 0, "n": 10}, {"x": 71.34, "y": 92, "c": 0, "n": 10}, {"x": 72.16, "y": 13, "c": 2, "n": 10}, {"x": 72.16, "y": 15, "c": 2, "n": 11}, {"x": 72.16, "y": 69, "c": 0, "n": 11}, {"x": 72.16, "y": 86, "c": 0, "n": 11}, {"x": 76.26, "y": 14, "c": 2, "n": 11}, {"x": 76.26, "y": 90, "c": 0, "n": 11}, {"x": 79.54, "y": 32, "c": 2, "n": 11}, {"x": 79.54, "y": 86, "c": 0, "n": 11}, {"x": 80.36, "y": 15, "c": 2, "n": 11}, {"x": 80.36, "y": 88, "c": 0, "n": 11}, {"x": 81.18, "y": 39, "c": 2, "n": 11}, {"x": 81.18, "y": 97, "c": 0, "n": 11}, {"x": 82.82, "y": 24, "c": 2, "n": 11}, {"x": 82.82, "y": 68, "c": 0, "n": 11}, {"x": 84.46, "y": 17, "c": 2, "n": 14}, {"x": 84.46, "y": 23, "c": 2, "n": 15}, {"x": 84.46, "y": 69, "c": 0, "n": 15}, {"x": 84.46, "y": 85, "c": 0, "n": 14}, {"x": 92.66, "y": 8, "c": 2, "n": 16}, {"x": 92.66, "y": 91, "c": 0, "n": 14}, {"x": 98.4, "y": 16, "c": 2, "n": 14}, {"x": 98.4, "y": 79, "c": 0, "n": 11}, {"x": 103.32, "y": 28, "c": 2, "n": 10}, {"x": 103.32, "y": 74, "c": 0, "n": 10}, {"x": 112.34, "y": 18, "c": 2, "n": 10}, {"x": 112.34, "y": 83, "c": 0, "n": 10}];
+    this.TC = [{"c": 0, "name": "High earners, big spenders", "n": 356, "rem": 73.2, "spend": 82.0, "loyal": 3988}, {"c": 1, "name": "The middle", "n": 774, "rem": 44.4, "spend": 49.5, "loyal": 1420}, {"c": 2, "name": "High earners, low spend", "n": 330, "rem": 74.8, "spend": 17.4, "loyal": 912}, {"c": 3, "name": "Low earners, big spenders", "n": 269, "rem": 20.4, "spend": 79.4, "loyal": 972}, {"c": 4, "name": "Budget-conscious", "n": 271, "rem": 20.4, "spend": 19.8, "loyal": 275}];
+    this.TA = [{"b": "<25", "spend": 51.9, "n": 250}, {"b": "25–35", "spend": 62.0, "n": 560}, {"b": "35–45", "spend": 47.6, "n": 560}, {"b": "45–55", "spend": 41.4, "n": 340}, {"b": "55–65", "spend": 34.7, "n": 120}, {"b": "65+", "spend": 43.8, "n": 170}];
+    this.NH = [{"m": "2020-01", "v": 27.2}, {"m": "2020-02", "v": 24.1}, {"m": "2020-03", "v": 24.05}, {"m": "2020-04", "v": 16.01}, {"m": "2020-05", "v": 16.42}, {"m": "2020-06", "v": 20.69}, {"m": "2020-07", "v": 22.49}, {"m": "2020-08", "v": 20.15}, {"m": "2020-09", "v": 26.71}, {"m": "2020-10", "v": 28.3}, {"m": "2020-11", "v": 25.06}, {"m": "2020-12", "v": 23.54}, {"m": "2021-01", "v": 22.49}, {"m": "2021-02", "v": 22.4}, {"m": "2021-03", "v": 27.23}, {"m": "2021-04", "v": 23.88}, {"m": "2021-05", "v": 23.51}, {"m": "2021-06", "v": 26.78}, {"m": "2021-07", "v": 25.74}, {"m": "2021-08", "v": 23.85}, {"m": "2021-09", "v": 28.52}, {"m": "2021-10", "v": 30.3}, {"m": "2021-11", "v": 30.41}, {"m": "2021-12", "v": 25.14}, {"m": "2022-01", "v": 25.64}, {"m": "2022-02", "v": 25.36}, {"m": "2022-03", "v": 29.6}, {"m": "2022-04", "v": 23.91}, {"m": "2022-05", "v": 27.5}, {"m": "2022-06", "v": 25.83}];
+    this.icons = {
+      mkt: { rows: ['...........##.', '.........####.', '.......######.', '#####.########', '#####.########', '#####.########', '#####.########', '..##...######.', '..##.....####.', '..##.......##.'], color: '#FF4F1F' },
+      data: { rows: ['..........##', '..........##', '......##..##', '......##..##', '......##..##', '..##..##..##', '..##..##..##', '..##..##..##', '..##..##..##', '############', '############'], color: '#2E3F8F' },
+      film: { rows: ['....####......', '.############.', '##############', '####....######', '###..##..#####', '###.####.#####', '###..##..#####', '####....######', '##############', '.############.'], color: '#F4F3EF' }
+    };
+    const s0 = props.startSection;
+    this.evRow = -1;
+    this.state = { qWi: 0, qSt: 'LA', qCi: 0, qYr: 'ALL', tCi: 2, nIi: 22, shotI: -1, aOff: 458, evI: -1, lane: (s0 === 'mkt' || s0 === 'data' || s0 === 'film') ? s0 : 'home', filter: 'all', view: 'grid', lb: -1, openWork: 0, tiltX: -8, tiltZ: 0, spin: 0, doorOn: null, doorFrame: 0, frame: 0, settled: false, spawned: 0, leaving: false, gone: true, clock: '', xhOn: false, xhX: 0, xhY: 0, xhLabel: '', xhLink: false };
+    this.go = (lane) => {
+      this.setState({ lane, lb: -1 });
+      try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, 0); }
+    };
+    this.goHome = () => this.go('home');
+    this.goMkt = () => this.go('mkt');
+    this.goData = () => this.go('data');
+    this.goFilm = () => this.go('film');
+    this.startDoor = (key) => {
+      if (this.doorT) clearInterval(this.doorT);
+      this.setState({ doorOn: key, doorFrame: 0 });
+      this.doorT = setInterval(() => {
+        const f = this.state.doorFrame + 1;
+        if (f >= 36) { clearInterval(this.doorT); this.doorT = null; this.setState({ doorFrame: 36 }); return; }
+        this.setState({ doorFrame: f });
+      }, 28);
+    };
+    this.stopDoor = () => { if (this.doorT) clearInterval(this.doorT); this.doorT = null; this.setState({ doorOn: null, doorFrame: 0 }); };
+    this.onHeroMove = (e) => {
+      const r = e.currentTarget.getBoundingClientRect();
+      const nx = (e.clientX - r.left) / r.width - 0.5;
+      const ny = (e.clientY - r.top) / r.height - 0.5;
+      if (this.tRaf) return;
+      this.tRaf = requestAnimationFrame(() => {
+        this.tRaf = null;
+        this.setState({ tiltX: Math.round((-8 - ny * 22) * 10) / 10, tiltZ: Math.round(nx * 10 * 10) / 10 });
+      });
+    };
+    this.onHeroLeave = () => this.setState({ tiltX: -8, tiltZ: 0 });
+    this.xhMove = (e) => {
+      const tg = e.target;
+      const c = tg && tg.closest ? tg.closest('[data-cur]') : null;
+      const link = !!(tg && tg.closest && tg.closest('a,button'));
+      this.xhPos = { x: e.clientX, y: e.clientY, label: c ? c.getAttribute('data-cur') : '', link };
+      if (this.xhRaf) return;
+      this.xhRaf = requestAnimationFrame(() => {
+        this.xhRaf = null;
+        const p = this.xhPos;
+        this.setState({ xhOn: true, xhX: p.x, xhY: p.y, xhLabel: p.label, xhLink: p.link });
+      });
+    };
+    this.xhOut = (e) => { if (!e.relatedTarget) this.setState({ xhOn: false }); };
+    this.ticking = false;
+    this.onScroll = (e) => {
+      if (this.ticking) return;
+      this.ticking = true;
+      requestAnimationFrame(() => {
+        this.ticking = false;
+        const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduce) return;
+        const t = e && e.target;
+        const y = (!t || t === document || t === document.documentElement || t === document.body) ? (window.scrollY || document.documentElement.scrollTop || 0) : (t.scrollTop || 0);
+        this.setState({ spin: Math.round(y * 0.6) % 360, frameNo: String((Math.floor(y / 160) % 36) + 1).padStart(2, '0') });
+      });
+    };
+    this.bodies = [];
+    this.raf = null;
+    this.mouse = null;
+    this.settledOnce = false;
+    this.spawned = 0;
+    this.total = 40;
+    this.Wd = 1440;
+    this.floor = 860;
+    this.loop = (t) => this.tick(t);
+    this.onLeave = () => { this.mouse = null; };
+    this.onMove = (e) => {
+      const x = e.clientX;
+      const y = e.clientY;
+      const now = performance.now();
+      let vx = 0, vy = 0;
+      if (this.mouse) {
+        const dtm = Math.max(8, now - this.mouse.t);
+        vx = ((x - this.mouse.x) / dtm) * 1000;
+        vy = ((y - this.mouse.y) / dtm) * 1000;
+      }
+      this.mouse = { x, y, t: now, vx, vy };
+      if (!this.raf && !this.state.leaving && this.spawned >= this.total && this.bodies.length) {
+        this.calm = 0;
+        this.last = null;
+        this.raf = requestAnimationFrame(this.loop);
+      }
+    };
+    this.skipLoader = () => this.leave();
+    this.replayLoader = () => { try { window.scrollTo(0, 0); } catch (e) {} this.startLoader(true); };
+    this.aOrder = this.P.map((p, i) => i);
+    this.aW = 1216;
+    this.aDown = (e) => {
+      if (this.aRaf) cancelAnimationFrame(this.aRaf);
+      this.aRaf = null;
+      const rect = e.currentTarget.getBoundingClientRect();
+      this.aW = rect.width || 1216;
+      this.aLeft = rect.left;
+      try { e.currentTarget.setPointerCapture(e.pointerId); } catch (err) {}
+      this.aStartX = e.clientX; this.aMoved = 0;
+      this.aLast = { x: e.clientX, t: performance.now() }; this.aVel = 0;
+      this.aDragging = true;
+    };
+    this.aMove = (e) => {
+      if (!this.aDragging) return;
+      const now = performance.now();
+      const dx = e.clientX - this.aLast.x;
+      const dt = Math.max(8, now - this.aLast.t);
+      this.aVel = dx / dt;
+      this.aMoved = Math.max(this.aMoved, Math.abs(e.clientX - this.aStartX));
+      this.aLast = { x: e.clientX, t: now };
+      this.setState({ aOff: this.clampA(this.state.aOff + dx, true) });
+    };
+    this.aUp = (e) => {
+      if (!this.aDragging) return;
+      this.aDragging = false;
+      if (this.aMoved < 6 && e && e.clientX !== undefined) {
+        const x = e.clientX - this.aLeft - this.state.aOff;
+        const k = Math.floor(x / 312);
+        if (k >= 0 && k < this.P.length && (x - k * 312) <= 300) { this.setState({ lb: this.aOrder[k] }); return; }
+      }
+      let v = this.aVel * 16;
+      const step = () => {
+        v *= 0.94;
+        let off = this.state.aOff + v;
+        const c = this.clampA(off, false);
+        if (c !== off) { off = off + (c - off) * 0.25; v *= 0.6; }
+        this.setState({ aOff: off });
+        if (Math.abs(v) > 0.3 || Math.abs(this.clampA(off, false) - off) > 0.5) this.aRaf = requestAnimationFrame(step);
+        else { this.aRaf = null; this.setState({ aOff: this.clampA(off, false) }); }
+      };
+      this.aRaf = requestAnimationFrame(step);
+    };
+    this.aPrev = () => this.tweenA(this.aIndex() - 1, 500);
+    this.aNext = () => this.tweenA(this.aIndex() + 1, 500);
+    this.aShuffle = () => {
+      const a = this.aOrder;
+      for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; }
+      this.tweenA(Math.floor(Math.random() * this.P.length), 1300, -this.aTotal());
+    };
+    this.closeShot = () => this.setState({ shotI: -1 });
+    this.closeLb = () => this.setState({ lb: -1 });
+    this.closeEv = () => this.setState({ evI: -1 });
+    this.stepEv = (d) => { const ps = (this.W[this.evRow] || {}).photos || []; if (!ps.length) return; this.setState({ evI: (this.state.evI + d + ps.length) % ps.length }); };
+    this.prevEv = () => this.stepEv(-1);
+    this.nextEv = () => this.stepEv(1);
+    this.prevLb = () => this.stepLb(-1);
+    this.nextLb = () => this.stepLb(1);
+    this.pickAll = () => this.setState({ filter: 'all' });
+    this.setGrid = () => this.setState({ view: 'grid' });
+    this.setStrip = () => this.setState({ view: 'strip' });
+    this.teePath = this.toPath(['....###..###....', '..############..', '.##############.', '################', '################', '...##########...', '...##########...', '...##########...', '...##########...', '...##########...', '...##########...', '...##########...', '...##########...', '...##########...']);
+    this.jeansPath = this.toPath(['##########', '##########', '##########', '##########', '##########', '####..####', '####..####', '####..####', '####..####', '####..####', '####..####', '####..####', '####..####', '####..####', '####..####', '####..####']);
+  }
+  toPath(rows) {
+    let d = '';
+    rows.forEach((row, y) => {
+      for (let x = 0; x < row.length; x++) {
+        if (row[x] === '#') d += 'M' + x + ' ' + y + 'h1v1h-1z';
+      }
+    });
+    return d;
+  }
+  stepLb(d) {
+    const f = this.state.filter;
+    const list = f === 'all' ? this.P : this.P.filter((p) => p.r === f);
+    const ids = list.map((p) => this.P.indexOf(p));
+    let k = ids.indexOf(this.state.lb);
+    if (k < 0) { this.setState({ lb: (this.state.lb + d + this.P.length) % this.P.length }); return; }
+    k = (k + d + ids.length) % ids.length;
+    this.setState({ lb: ids[k] });
+  }
+  aTotal() { return this.P.length * 312 - 12; }
+  clampA(off, soft) {
+    const max = this.aW / 2 - 150, min = this.aW / 2 - 150 - (this.P.length - 1) * 312;
+    if (off > max) return soft ? max + (off - max) * 0.35 : max;
+    if (off < min) return soft ? min + (off - min) * 0.35 : min;
+    return off;
+  }
+  aIndex() { return Math.max(0, Math.min(this.P.length - 1, Math.round((this.aW / 2 - 150 - this.state.aOff) / 312))); }
+  tweenA(i, ms, from) {
+    if (this.aRaf) cancelAnimationFrame(this.aRaf);
+    i = Math.max(0, Math.min(this.P.length - 1, i));
+    const start = from !== undefined ? this.clampA(from, false) : this.state.aOff;
+    const end = this.aW / 2 - 150 - i * 312;
+    const t0 = performance.now();
+    const step = (t) => {
+      const k = Math.min(1, (t - t0) / ms);
+      const e = 1 - Math.pow(1 - k, 3);
+      this.setState({ aOff: start + (end - start) * e });
+      if (k < 1) this.aRaf = requestAnimationFrame(step); else this.aRaf = null;
+    };
+    this.aRaf = requestAnimationFrame(step);
+  }
+  componentDidMount() {
+    this.risoInit();
+    this.tickClock();
+    this.clockT = setInterval(() => this.tickClock(), 1000);
+    window.addEventListener('scroll', this.onScroll, true);
+    if (window.matchMedia && window.matchMedia('(pointer: fine)').matches) {
+      window.addEventListener('mousemove', this.xhMove, { passive: true });
+      document.addEventListener('mouseout', this.xhOut);
+    }
+  }
+  // About portrait: two-ink risograph halftone that reacts to the cursor
+  risoInit() {
+    this.rW = 400; this.rH = 500; this.rPtr = null; this.rT0 = null;
+    const img = new Image();
+    img.onload = () => {
+      const c = document.createElement('canvas'); c.width = this.rW; c.height = this.rH;
+      const g = c.getContext('2d'); g.drawImage(img, 0, 0, this.rW, this.rH);
+      const d = g.getImageData(0, 0, this.rW, this.rH).data;
+      this.rLum = new Float32Array(this.rW * this.rH);
+      for (let k = 0; k < this.rLum.length; k++) this.rLum[k] = d[k * 4] / 255;
+      this.rK = this.risoGrid(7, 45); this.rO = this.risoGrid(7, 15);
+    };
+    img.src = '/assets/5b33b41786a04208370ec9b6af42e18d.jpg';
+    this.risoLoop = (t) => this.risoFrame(t);
+    this.risoRaf = requestAnimationFrame(this.risoLoop);
+  }
+  risoGrid(cell, deg) {
+    const a = deg * Math.PI / 180, ca = Math.cos(a), sa = Math.sin(a), W = this.rW, H = this.rH;
+    const cx = W / 2, cy = H / 2, n = Math.ceil((Math.hypot(W, H) / 2 + cell) / cell), pts = [];
+    for (let i = -n; i <= n; i++) for (let j = -n; j <= n; j++) {
+      const u = i * cell, v = j * cell, x = cx + u * ca - v * sa, y = cy + u * sa + v * ca;
+      if (x < -cell || y < -cell || x > W + cell || y > H + cell) continue;
+      const xi = Math.max(0, Math.min(W - 1, Math.round(x))), yi = Math.max(0, Math.min(H - 1, Math.round(y)));
+      pts.push({ x, y, l: this.rLum[yi * W + xi] });
+    }
+    return { cell, pts };
+  }
+  risoFrame(ts) {
+    this.risoRaf = requestAnimationFrame(this.risoLoop);
+    const cv = document.getElementById('av-riso');
+    if (!cv || !this.rK) return;
+    if (!cv.dataset.bound) {
+      cv.dataset.bound = '1';
+      const move = (e) => { const b = cv.getBoundingClientRect(); this.rPtr = { x: (e.clientX - b.left) * this.rW / b.width, y: (e.clientY - b.top) * this.rH / b.height }; };
+      cv.addEventListener('pointermove', move); cv.addEventListener('pointerdown', move);
+      cv.addEventListener('pointerleave', () => { this.rPtr = null; });
+    }
+    const box = cv.getBoundingClientRect();
+    if (box.bottom < 0 || box.top > (window.innerHeight || 0) || box.width === 0) return;
+    if (this.rT0 === null) this.rT0 = ts;
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const t = reduce ? 0 : (ts - this.rT0) / 1000, W = this.rW, H = this.rH;
+    const f = this.rPtr || { x: W / 2 + Math.cos(t * 0.45) * 110, y: H * 0.42 + Math.sin(t * 0.7) * 120 };
+    const g = cv.getContext('2d');
+    g.setTransform(cv.width / W, 0, 0, cv.height / H, 0, 0);
+    g.globalCompositeOperation = 'source-over';
+    g.fillStyle = '#F4F3EF'; g.fillRect(0, 0, W, H);
+    g.globalCompositeOperation = 'multiply';
+    const layer = (grid, color, ox, oy, curve, scale, gain) => {
+      g.fillStyle = color; g.beginPath();
+      const rMax = grid.cell * 0.62;
+      for (const p of grid.pts) {
+        const dist = Math.hypot(p.x - f.x, p.y - f.y), near = Math.max(0, 1 - dist / 120);
+        const r = rMax * Math.min(1.25, Math.pow(1 - p.l, curve) * scale * (1 + near * gain));
+        if (r < 0.35) continue;
+        const k = near * 9, ux = dist ? (p.x - f.x) / dist : 0, uy = dist ? (p.y - f.y) / dist : 0;
+        const x = p.x + ox + ux * k, y = p.y + oy + uy * k;
+        g.moveTo(x + r, y); g.arc(x, y, r, 0, Math.PI * 2);
+      }
+      g.fill();
+    };
+    layer(this.rO, '#FF4F1F', 2.5, 1.5, 1.0, 0.78, 0.6);
+    layer(this.rK, '#111111', -1.5, -1, 1.9, 1, 0.35);
+    g.globalCompositeOperation = 'source-over';
+  }
+  tickClock() {
+    let s = '';
+    try { s = new Date().toLocaleTimeString('en-GB', { timeZone: 'America/Los_Angeles', hour12: false }); } catch (e) { s = new Date().toLocaleTimeString(); }
+    this.setState({ clock: s });
+  }
+  buildShapes(px) {
+    const ic = this.icons;
+    const mk = (rows, colors) => ({ d: this.toPath(rows), cols: rows[0].length, rows: rows.length, px, colors });
+    return [
+      mk(ic.mkt.rows, ['#FF4F1F', '#FF4F1F', '#FFFFFF', '#111111']),
+      mk(ic.data.rows, ['#2E3F8F', '#9DB2D8', '#FFFFFF', '#111111']),
+      mk(ic.film.rows, ['#FFFFFF', '#111111', '#FF4F1F', '#DAD8D1'])
+    ];
+  }
+  makeBody(i) {
+    const s = this.shapes[i % 3];
+    const w = s.cols * s.px;
+    const h = s.rows * s.px;
+    const margin = Math.min(120, this.Wd * 0.08);
+    const x = margin + Math.random() * Math.max(10, this.Wd - 2 * margin - w);
+    return {
+      w, h, x, y: -h - 40,
+      vx: (Math.random() - 0.5) * 260,
+      vy: 450 + Math.random() * 250,
+      r: (Math.random() - 0.5) * 40,
+      tilt: (Math.random() - 0.5) * 18,
+      d: s.d, vb: '0 0 ' + s.cols + ' ' + s.rows,
+      color: s.colors[Math.floor(Math.random() * s.colors.length)]
+    };
+  }
+  step(dt) {
+    const g = 3300;
+    const bs = this.bodies;
+    const m = this.mouse;
+    if (m && performance.now() - m.t < 140) {
+      const R = 180;
+      const speed = Math.min(2500, Math.hypot(m.vx, m.vy));
+      for (const b of bs) {
+        const dx = b.x + b.w / 2 - m.x;
+        const dy = b.y + b.h / 2 - m.y;
+        const dist = Math.hypot(dx, dy);
+        if (dist >= R) continue;
+        const f = 1 - dist / R;
+        const nx = dist > 0 ? dx / dist : 0;
+        const ny = dist > 0 ? dy / dist : -1;
+        const push = (500 + speed * 0.9) * f * dt * 7;
+        b.vx += nx * push + m.vx * 0.35 * f * dt * 7;
+        b.vy += ny * push + m.vy * 0.35 * f * dt * 7 - 700 * f * dt * 7;
+      }
+    }
+    for (const b of bs) {
+      b.vy += g * dt;
+      b.x += b.vx * dt;
+      b.y += b.vy * dt;
+      b.vx *= 1 - 0.8 * dt;
+      if (b.x < 0) { b.x = 0; b.vx = -b.vx * 0.4; }
+      if (b.x + b.w > this.Wd) { b.x = this.Wd - b.w; b.vx = -b.vx * 0.4; }
+      if (b.y + b.h > this.floor) {
+        b.y = this.floor - b.h;
+        if (b.vy > 0) b.vy = -b.vy * 0.35;
+        if (Math.abs(b.vy) < 90) b.vy = 0;
+        b.vx *= 0.82;
+      }
+    }
+    for (let k = 0; k < 4; k++) {
+      for (let i = 0; i < bs.length; i++) {
+        for (let j = i + 1; j < bs.length; j++) {
+          const a = bs[i], c = bs[j];
+          const ox = Math.min(a.x + a.w, c.x + c.w) - Math.max(a.x, c.x);
+          const oy = Math.min(a.y + a.h, c.y + c.h) - Math.max(a.y, c.y);
+          if (ox <= 0 || oy <= 0) continue;
+          if (oy < ox) {
+            const top = a.y < c.y ? a : c;
+            const bot = top === a ? c : a;
+            top.y -= oy;
+            if (top.vy > bot.vy) {
+              const rel = top.vy - bot.vy;
+              top.vy = bot.vy - rel * 0.35;
+              if (rel < 120) top.vy = bot.vy;
+            }
+            const dir = (top.x + top.w / 2) - (bot.x + bot.w / 2);
+            const overhang = Math.abs(dir) / ((top.w + bot.w) / 2);
+            if (overhang > 0.45) top.vx += (dir >= 0 ? 1 : -1) * 900 * dt * overhang;
+            top.vx *= 0.92;
+          } else {
+            const left = a.x < c.x ? a : c;
+            const right = left === a ? c : a;
+            left.x -= ox / 2;
+            right.x += ox / 2;
+            const v = left.vx - right.vx;
+            if (v > 0) { left.vx -= v * 0.6; right.vx += v * 0.6; }
+          }
+        }
+      }
+    }
+    for (const b of bs) {
+      const target = Math.max(-30, Math.min(30, b.vx * 0.06)) + b.tilt;
+      b.r += (target - b.r) * 0.12;
+    }
+  }
+  startLoader(force) {
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce && !force) { this.setState({ gone: true }); return; }
+    if (this.raf) cancelAnimationFrame(this.raf);
+    this.raf = null;
+    if (this.goneTimer) clearTimeout(this.goneTimer);
+    this.Wd = window.innerWidth || 1440;
+    const H = Math.min(window.innerHeight || 900, 1100);
+    this.floor = H - 40;
+    if (this.autoLeave) clearTimeout(this.autoLeave);
+    this.autoLeave = null;
+    const small = this.Wd < 700;
+    this.total = small ? 24 : 40;
+    this.shapes = this.buildShapes(small ? 5 : 8);
+    this.bodies = [];
+    this.spawned = 0;
+    this.calm = 0;
+    this.settledOnce = false;
+    this.last = null;
+    this.startedAt = null;
+    this.setState({ leaving: false, gone: false, settled: false, spawned: 0 });
+    this.raf = requestAnimationFrame(this.loop);
+  }
+  tick(t) {
+    if (this.state.leaving) { this.raf = null; return; }
+    if (this.last === null) { this.last = t; if (this.startedAt === null || this.spawned >= this.total) this.startedAt = t; this.lastSpawn = t - 1000; }
+    const dt = Math.min(0.033, (t - this.last) / 1000);
+    this.last = t;
+    if (this.spawned < this.total && t - this.lastSpawn > 55) {
+      this.bodies.push(this.makeBody(this.spawned));
+      this.spawned += 1;
+      this.lastSpawn = t;
+    }
+    this.step(dt / 2);
+    this.step(dt / 2);
+    let moving = false;
+    for (const b of this.bodies) {
+      if (Math.abs(b.vx) > 12 || Math.abs(b.vy) > 12) { moving = true; break; }
+    }
+    if (this.spawned >= this.total && !moving) this.calm += 1; else this.calm = 0;
+    const timeout = t - this.startedAt > 18000;
+    const done = this.spawned >= this.total && (this.calm > 40 || timeout);
+    if (done) this.settledOnce = true;
+    if (done && !this.autoLeave) this.autoLeave = setTimeout(() => this.leave(), 2500);
+    this.setState({ frame: this.state.frame + 1, spawned: this.spawned, settled: this.settledOnce });
+    if (!done) this.raf = requestAnimationFrame(this.loop);
+    else this.raf = null;
+  }
+  leave() {
+    if (this.state.leaving) return;
+    if (this.raf) cancelAnimationFrame(this.raf);
+    this.raf = null;
+    this.setState({ leaving: true });
+    this.goneTimer = setTimeout(() => this.setState({ gone: true }), 1100);
+  }
+  componentWillUnmount() {
+    if (this.risoRaf) cancelAnimationFrame(this.risoRaf);
+    if (this.aRaf) cancelAnimationFrame(this.aRaf);
+    window.removeEventListener('scroll', this.onScroll, true);
+    window.removeEventListener('mousemove', this.xhMove);
+    document.removeEventListener('mouseout', this.xhOut);
+    if (this.xhRaf) cancelAnimationFrame(this.xhRaf);
+    if (this.tRaf) cancelAnimationFrame(this.tRaf);
+    if (this.raf) cancelAnimationFrame(this.raf);
+    clearInterval(this.clockT);
+    if (this.doorT) clearInterval(this.doorT);
+    if (this.goneTimer) clearTimeout(this.goneTimer);
+    if (this.autoLeave) clearTimeout(this.autoLeave);
+  }
+  renderVals() {
+    const lane = this.state.lane;
+    const n = this.P.length;
+    const photos = this.P.map((p, i) => ({
+      ...p,
+      orient: p.o === 'H' ? 'LANDSCAPE' : 'PORTRAIT',
+      open: () => this.setState({ lb: i })
+    }));
+    const ringList = photos.filter((p) => this.ringIds.indexOf(p.id) >= 0);
+    const step = 360 / ringList.length;
+    const radius = 728;
+    const ring = ringList.map((p, k) => ({ ...p, ringT: 'rotateY(' + (k * step) + 'deg) translateZ(' + radius + 'px)' }));
+    const f = this.state.filter;
+    const counts = {};
+    this.P.forEach((p) => { counts[p.r] = (counts[p.r] || 0) + 1; });
+    const max = Math.max.apply(null, Object.values(counts));
+    const regions = this.R.map((r) => {
+      const on = f === r.key;
+      const c = counts[r.key] || 0;
+      return {
+        ...r, count: c,
+        h: Math.max(6, Math.round((c / max) * 88)),
+        bar: on ? '#FF4F1F' : (f === 'all' ? '#F4F3EF' : '#5E5D58'),
+        numFg: on ? '#FF4F1F' : '#B9B7B0',
+        chipBg: on ? '#F4F3EF' : 'transparent',
+        chipFg: on ? '#111111' : '#F4F3EF',
+        cur: 'FILTER ' + r.label,
+        pick: () => this.setState({ filter: on ? 'all' : r.key })
+      };
+    });
+    const countryCount = this.R.filter((r) => r.key !== 'etc' && counts[r.key]).length;
+    const shown = photos.filter((p) => f === 'all' || p.r === f);
+    const openWork = this.state.openWork;
+    const work = this.W.map((w, i) => {
+      const open = openWork === i;
+      return {
+        ...w, open, expanded: open ? 'true' : 'false',
+        icon: open ? '−' : '+',
+        rowBg: open ? '#111111' : 'transparent',
+        rowFg: open ? '#F4F3EF' : '#111111',
+        subFg: open ? '#B9B7B0' : '#5E5D58',
+        cur: open ? 'CLOSE' : 'OPEN ' + w.n,
+        toggle: () => this.setState({ openWork: open ? -1 : i }),
+        hasPhotos: !!(w.photos && w.photos.length),
+        pics: (w.photos || []).map((ph, k) => ({ ...ph, open: () => { this.evRow = i; this.setState({ evI: k }); } })),
+        credit: w.credit || '', link: w.link || '#', hasLink: !!w.link
+      };
+    });
+    const evPs = (this.W[this.evRow] || {}).photos || [];
+    const evI = this.state.evI;
+    const tools = this.T.map((name, i) => {
+      const used = this.D.filter((d) => d.tags.indexOf(name.toUpperCase()) >= 0).map((d) => d.code);
+      return { name, n: String(i + 1).padStart(2, '0'), usedLabel: used.length ? 'USED IN ' + used.join(', ') : ' ' };
+    });
+    const dataProjects = this.D.map((d, i) => {
+      const dark = i === 0;
+      return { ...d, bg: dark ? '#111111' : '#FFFFFF', fg: dark ? '#F4F3EF' : '#111111', border: dark ? '#111111' : '#DAD8D1', muted: dark ? '#B9B7B0' : '#5E5D58', body2: dark ? '#DAD8D1' : '#2A2A28', line: dark ? '#33332F' : '#ECEAE4', hasLink: !!d.link, link: d.link || '#' };
+    });
+    const doorDefs = [
+      { key: 'mkt', n: '01', title: 'Marketing', tags: 'INFLUENCER · EVENTS · PRESS', blurb: 'WPP and Exposure: YSL Beauty, Prada Beauty, Dr. Martens and more', go: this.goMkt, dark: false },
+      { key: 'data', n: '02', title: 'Data analytics', tags: 'SQL · PYTHON · R · SNOWFLAKE · TABLEAU', blurb: 'A health score for 18,000 restaurants, five customer segments and NHS capacity, plus my own listening data', go: this.goData, dark: true }
+    ];
+    const doors = doorDefs.map((d) => {
+      const on = this.state.doorOn === d.key;
+      const fr = on ? this.state.doorFrame : 0;
+      const done = on && fr >= 36;
+      const ic = this.icons[d.key];
+      const cols = ic.rows[0].length, rows = ic.rows.length;
+      return {
+        ...d,
+        cur: 'ENTER ' + d.n,
+        aria: 'Open the ' + d.title + ' section',
+        bg: d.dark ? '#111111' : '#FFFFFF', fg: d.dark ? '#F4F3EF' : '#111111',
+        border: d.dark ? '#111111' : '#DAD8D1', muted: d.dark ? '#B9B7B0' : '#5E5D58',
+        stage: d.dark ? '#1F1F1D' : '#ECEAE4', track: d.dark ? '#33332F' : '#DAD8D1',
+        path: this.toPath(ic.rows), vb: '0 0 ' + cols + ' ' + rows, iw: cols * 9, ih: rows * 9, color: ic.color,
+        deg: fr * 10,
+        readout: on ? ('FRAME ' + String(Math.min(fr, 36)).padStart(2, '0') + '/36 · ' + String(Math.min(fr * 10, 360)).padStart(3, '0') + '°') : 'HOVER TO SPIN',
+        progress: Math.round((Math.min(fr, 36) / 36) * 100),
+        bioOpacity: done ? 1 : 0.35, bioShift: done ? 0 : 6,
+        start: () => this.startDoor(d.key), stop: this.stopDoor
+      };
+    });
+    const navDefs = [{ key: 'mkt', label: 'Marketing', go: this.goMkt }, { key: 'data', label: 'Data', go: this.goData }, { key: 'film', label: 'Creative', go: this.goFilm }];
+    const nav = navDefs.map((t) => {
+      const on = lane === t.key;
+      return { ...t, pressed: on ? 'true' : 'false', bg: on ? '#111111' : 'transparent', fg: on ? '#F4F3EF' : '#111111', border: on ? '#111111' : '#C9C7C0' };
+    });
+    const mix = (a, b, t) => { const p = (h) => [1, 3, 5].map((k) => parseInt(h.slice(k, k + 2), 16)); const A = p(a), Bc = p(b); return '#' + A.map((v, k) => Math.round(v + (Bc[k] - v) * t).toString(16).padStart(2, '0')).join(''); };
+    const scoreColor = (v) => { const t = Math.max(0, Math.min(1, (v - 40) / 24)); return t < 0.5 ? mix('#FF4F1F', '#E4E2DB', t * 2) : mix('#E4E2DB', '#2E3F8F', (t - 0.5) * 2); };
+    const fmt = (n) => Number(n).toLocaleString('en-US');
+    const mxCols = ['QSR', 'TURTLE', 'NHS', 'LISTENING'];
+    const mxDefs = [['SQL', [1, 0, 0, 0]], ['Python', [1, 1, 1, 0]], ['R', [0, 1, 0, 0]], ['Snowflake', [1, 0, 0, 0]], ['Tableau', [1, 0, 0, 0]], ['NLP / sentiment', [1, 1, 1, 0]], ['Machine learning', [1, 1, 0, 0]], ['Spotify data', [0, 0, 0, 1]]];
+    const mxRows = mxDefs.map(([tool, v]) => ({ tool, cells: v.map((on) => ({ bg: on ? '#2E3F8F' : 'transparent', bd: on ? '#2E3F8F' : '#DAD8D1' })) }));
+    const WD = [
+      { k: 'Recency-weighted risk', w: 25, sub: 'Negative spike detection (10%) + recency-weighted average rating (15%). A sudden run of bad reviews counts for more than an old one.' },
+      { k: 'Root-cause themes (NLP)', w: 25, sub: 'What the bad reviews are about: speed 4%, order accuracy 5%, staff friendliness 4%, cleanliness 2%, value 5%, food quality 5%. Scored with VADER sentiment on 200,000 reviews.' },
+      { k: 'Reputation level', w: 20, sub: 'Average star rating (10%) + the spread of ratings (10%), log-transformed so huge outlets don’t drown out small ones.' },
+      { k: 'Review engagement', w: 15, sub: 'Review volume (7.5%) + skew of the rating curve (7.5%), to catch outlets whose average hides lots of 1★ reviews.' },
+      { k: 'Operational profile', w: 15, sub: 'Opening-hours consistency (7.5%) + operational attributes like drive-thru or delivery (7.5%).' }
+    ];
+    const wCols = [['#111111', '#FFFFFF'], ['#2E3F8F', '#FFFFFF'], ['#5D79B8', '#FFFFFF'], ['#9DB2D8', '#111111'], ['#C9D3EA', '#111111']];
+    const qWeights = WD.map((w, i) => ({ ...w, bg: wCols[i][0], fg: wCols[i][1], ring: this.state.qWi === i ? '3px solid #FF4F1F' : 'none', pick: () => this.setState({ qWi: i }) }));
+    const qW = WD[this.state.qWi];
+    const qStates = this.QS.map((s) => {
+      const t = Math.max(0, Math.min(1, (s.score - 40) / 24));
+      return { ...s, col: s.x + 1, row: s.y, scoreR: Math.round(s.score), bg: scoreColor(s.score), fg: t > 0.62 ? '#FFFFFF' : '#111111', ring: this.state.qSt === s.st ? '2px solid #111111' : 'none', pick: () => this.setState({ qSt: s.st }) };
+    });
+    const qS0 = this.QS.find((s) => s.st === this.state.qSt) || this.QS[0];
+    const qS = { ...qS0, outletsF: fmt(qS0.outlets), region: qS0.region.toUpperCase() };
+    const qChains = this.QC.map((c, i) => { const on = this.state.qCi === i; return { name: c.name, pressed: on ? 'true' : 'false', bg: on ? '#111111' : 'transparent', fg: on ? '#F4F3EF' : '#111111', bd: on ? '#111111' : '#DAD8D1', pick: () => this.setState({ qCi: i }) }; });
+    const ch = this.QC[this.state.qCi];
+    const lo = ch.regions.reduce((a, b) => (b.score < a.score ? b : a));
+    const hi = ch.regions.reduce((a, b) => (b.score > a.score ? b : a));
+    const qRegions = ch.regions.map((r) => ({ r: r.r, score: r.score, outlets: r.outlets + ' outlets', pct: Math.round(r.score / 50 * 100), bg: r === lo ? '#FF4F1F' : '#2E3F8F' }));
+    const qChainNote = ch.name + ' scores best in the ' + hi.r + ' (' + hi.score + ') and worst in the ' + lo.r + ' (' + lo.score + ').' + (ch.name === "McDonald's" ? ' This is the case the report focuses on: in the Northeast, order accuracy, customer service and cleanliness drive the complaints.' : '');
+    const qHours = this.QH.map((h) => ({ ...h, h: Math.round(h.rating / 4.2 * 100), bg: h.rating < 2.6 ? '#FF4F1F' : '#111111' }));
+    const yCols = { 2018: '#9DB2D8', 2019: '#5D79B8', 2020: '#9C9A93', 2021: '#2E3F8F' };
+    const sel = this.state.qYr;
+    const nx = (i) => Math.round((34 + i * (480 / 11)) * 10) / 10;
+    const ny = (v) => Math.round((200 - (v - 19) / 9 * 190) * 10) / 10;
+    const qYears = ['ALL', '2018', '2019', '2020', '2021'].map((y) => { const on = sel === y; return { y, pressed: on ? 'true' : 'false', bg: on ? '#111111' : 'transparent', fg: on ? '#F4F3EF' : '#111111', bd: on ? '#111111' : '#DAD8D1', pick: () => this.setState({ qYr: y }) }; });
+    const qNegLines = Object.keys(this.QN).map((y) => ({ pts: this.QN[y].map((v, i) => nx(i) + ',' + ny(v)).join(' '), color: yCols[y], sw: sel === 'ALL' ? 2 : (sel === y ? 3 : 1.5), op: sel === 'ALL' || sel === y ? 1 : 0.3 }));
+    const selVals = sel === 'ALL' ? [] : this.QN[sel];
+    const selMax = selVals.length ? Math.max.apply(null, selVals) : 0;
+    const qNegDots = selVals.map((v, i) => ({ x: nx(i), y: ny(v), fill: v === selMax ? '#FF4F1F' : yCols[sel] }));
+    const mNames = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    const qNegGrid = [20, 22, 24, 26, 28].map((v) => ({ y: ny(v), ty: ny(v) + 3, label: v + '%' }));
+    const qMonths = 'JFMAMJJASOND'.split('').map((l, i) => ({ l, x: nx(i) }));
+    const qNegNote = sel === 'ALL' ? 'Each line is a year. In 2018, 2019 and 2021 the share of 1–2★ reviews climbs through autumn and peaks in December. 2020 is the odd one out: it peaked in April, when Covid emptied restaurants.' : 'In ' + sel + ', the worst month was ' + mNames[selVals.indexOf(selMax)] + ', when ' + selMax + '% of reviews were 1–2★.';
+    const SH = [
+      { src: '/assets/64f5bd2596678e4fc4fab3db5a8fcdf2.jpg', cap: 'EXECUTIVE OVERVIEW', alt: 'Tableau executive dashboard with KPIs, a health map, top complaints and monthly review volume' },
+      { src: '/assets/006baf5dd07e10c9e7787a532ce91fb8.jpg', cap: 'OUTLET EXPLORER', alt: 'Tableau outlet explorer dashboard with an outlet table, location map and service issues' },
+      { src: '/assets/b41919094e8b08e2f938aef0e5b1140b.jpg', cap: 'COMPETITIVE LANDSCAPE', alt: 'Tableau competitor dashboard comparing an outlet with nearby competitors' }
+    ];
+    const qShots = SH.map((x, i) => ({ ...x, open: () => this.setState({ shotI: i }) }));
+    const tColors = ['#FF4F1F', '#9C9A93', '#2E3F8F', '#E8A33D', '#111111'];
+    const tx = (v) => Math.round((50 + (v - 10) / 105 * 490) * 10) / 10;
+    const ty = (v) => Math.round((350 - v / 100 * 320) * 10) / 10;
+    const tGrid = [20, 40, 60, 80, 100].map((v) => ({ x1: tx(v), x2: tx(v), y1: 30, y2: 350, tx: tx(v), ty: 364, anchor: 'middle', label: '' + v })).concat([0, 25, 50, 75, 100].map((v) => ({ x1: 50, x2: 540, y1: ty(v), y2: ty(v), tx: 44, ty: ty(v) + 3, anchor: 'end', label: '' + v })));
+    const tPts = this.TP.map((p) => ({ cx: tx(p.x), cy: ty(p.y), r: Math.round((3 + Math.sqrt(p.n) * 1.3) * 10) / 10, fill: tColors[p.c], op: p.c === this.state.tCi ? 0.9 : 0.18 }));
+    const tNotes = ['The most valuable group: high income, high spend, and nearly 4,000 loyalty points on average.', 'The biggest group by far. Middle income and middle spend: steady, but not where the growth is.', 'High income, low spend. They can afford more, so this is the group to win over with premium products.', 'Spend a lot on a lower income. Loyal, but with less room to grow.', 'Low income, low spend, and the fewest loyalty points of any group.'];
+    const tClusters = this.TC.map((c) => { const on = c.c === this.state.tCi; return { ...c, color: tColors[c.c], n: fmt(c.n), pressed: on ? 'true' : 'false', bg: on ? '#F4F3EF' : '#FFFFFF', bd: on ? '#111111' : '#DAD8D1', pick: () => this.setState({ tCi: c.c }) }; });
+    const tc = this.TC[this.state.tCi];
+    const tSel = { rem: tc.rem, spend: tc.spend, loyalF: fmt(tc.loyal), note: tNotes[tc.c] };
+    const tAges = this.TA.map((a) => ({ ...a, pct: Math.round(a.spend / 70 * 100), bg: a.b === '25–35' ? '#FF4F1F' : '#2E3F8F' }));
+    const NB = 24.2;
+    const stepN = 846 / (this.NH.length - 1);
+    const nX = (i) => Math.round((50 + i * stepN) * 10) / 10;
+    const nY = (v) => Math.round((260 - (v - 14) / 18 * 250) * 10) / 10;
+    const mShort = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const nPts = this.NH.map((d, i) => { const mo = +d.m.slice(5); const aut = mo >= 9 && mo <= 11; const on = i === this.state.nIi; return { x: nX(i), y: nY(d.v), r: on ? 7 : (aut ? 4.5 : 3), fill: on ? '#111111' : (aut ? '#FF4F1F' : '#2E3F8F'), hx: Math.round((nX(i) - stepN / 2) * 10) / 10, hw: Math.round(stepN * 10) / 10, pick: () => this.setState({ nIi: i }) }; });
+    const nLine = this.NH.map((d, i) => nX(i) + ',' + nY(d.v)).join(' ');
+    const nGrid = [15, 20, 25, 30].map((v) => ({ y: nY(v), ty: nY(v) + 3, label: v + 'M' }));
+    const nYears = [{ l: '2020', x: nX(0) }, { l: '2021', x: nX(12) }, { l: '2022', x: nX(24) }];
+    const nd = this.NH[this.state.nIi];
+    const nPct = Math.floor(nd.v / NB * 100);
+    const nSel = { label: mShort[+nd.m.slice(5) - 1] + ' ' + nd.m.slice(0, 4), v: nd.v, pct: nPct, color: nPct >= 100 ? '#B23A12' : '#5E5D58' };
+    const shotOpen = this.state.shotI >= 0;
+    const shot = SH[Math.max(0, this.state.shotI)];
+    const lbI = this.state.lb;
+    const lb = lbI >= 0 ? photos[lbI] : photos[0];
+    const isGrid = this.state.view === 'grid';
+    const fl = this.R.find((r) => r.key === f);
+    const notes = { home: 'SAN FRANCISCO, CA', mkt: '01 / MARKETING & BRAND', data: '02 / DATA ANALYTICS', film: '03 / CREATIVE · SHOT ON FILM' };
+    const dropItems = this.bodies.map((b) => ({
+      w: b.w, h: b.h,
+      x: Math.round(b.x), y: Math.round(b.y),
+      r: Math.round(b.r * 10) / 10,
+      d: b.d, vb: b.vb, color: b.color
+    }));
+    const settled = this.state.settled;
+    const pct = settled ? 100 : Math.min(99, Math.round((this.state.spawned / (this.total || 1)) * 95));
+    return {
+      isHome: lane === 'home', isMkt: lane === 'mkt', isData: lane === 'data', isFilm: lane === 'film',
+      goHome: this.goHome, goMkt: this.goMkt, goData: this.goData, goFilm: this.goFilm,
+      nav, doors, footNote: notes[lane], spin: this.state.spin, frameNo: this.state.frameNo || '01',
+      teePath: this.teePath, jeansPath: this.jeansPath,
+      photos, ring, shown, regions, work, tools, dataProjects,
+      mktCount: String(this.W.length).padStart(2, '0'),
+      frameCount: n, countryCount,
+      shownCount: shown.length,
+      filterLabel: fl ? fl.label : 'ALL COUNTRIES',
+      allBg: f === 'all' ? '#F4F3EF' : 'transparent',
+      allFg: f === 'all' ? '#111111' : '#F4F3EF',
+      pickAll: this.pickAll,
+      isGrid, isStrip: !isGrid,
+      gridBg: isGrid ? '#F4F3EF' : 'transparent', gridFg: isGrid ? '#111111' : '#F4F3EF',
+      stripBg: !isGrid ? '#F4F3EF' : 'transparent', stripFg: !isGrid ? '#111111' : '#F4F3EF',
+      setGrid: this.setGrid, setStrip: this.setStrip,
+      tiltX: this.state.tiltX, tiltZ: this.state.tiltZ,
+      onHeroMove: this.onHeroMove, onHeroLeave: this.onHeroLeave,
+      showLoader: !this.state.gone,
+      loaderShift: this.state.leaving ? -100 : 0,
+      dropItems,
+      floorLine: this.floor + 2,
+      loadStatus: settled ? 'PORTFOLIO LOADED · 100%' : 'LOADING PORTFOLIO · ' + pct + '%',
+      loadButton: settled ? '[ enter site ]' : '[ skip ]',
+      skipLoader: this.skipLoader, replayLoader: this.replayLoader,
+      onMove: this.onMove, onLeave: this.onLeave,
+      clock: this.state.clock,
+      aOff: Math.round(this.state.aOff * 10) / 10, aTotal: this.aTotal() + 200,
+      aFrames: this.aOrder.map((pi, k) => ({ ...photos[pi], op: k === this.aIndex() ? 1 : 0.5, sc: k === this.aIndex() ? 1.04 : 1 })),
+      aCur: photos[this.aOrder[this.aIndex()]],
+      aCurLabel: 'DRAG \u00b7 CLICK TO OPEN',
+      aPos: String(this.aIndex() + 1).padStart(2, '0') + ' / ' + n,
+      aDown: this.aDown, aMove: this.aMove, aUp: this.aUp, aPrev: this.aPrev, aNext: this.aNext, aShuffle: this.aShuffle,
+      mxCols, mxRows, qWeights, qW, qStates, qS, qChains, qRegions, qChainNote, qHours, qYears, qNegLines, qNegDots, qNegGrid, qMonths, qNegNote, qShots,
+      tGrid, tPts, tClusters, tSel, tAges, nPts, nLine, nGrid, nYears, nSel, nBaseY: nY(NB), nBaseTy: nY(NB) - 6,
+      shotOpen, shot, closeShot: this.closeShot,
+      lbOpen: lbI >= 0, lb,
+      evOpen: evI >= 0 && evPs.length > 0, ev: evPs[Math.max(0, evI)] || { src: '', alt: '', cap: '' },
+      evCount: String(Math.max(0, evI) + 1).padStart(2, '0') + ' / ' + String(evPs.length).padStart(2, '0'),
+      evTitle: ((this.W[this.evRow] || {}).title || '').toUpperCase(),
+      closeEv: this.closeEv, prevEv: this.prevEv, nextEv: this.nextEv,
+      closeLb: this.closeLb, prevLb: this.prevLb, nextLb: this.nextLb,
+      xhOn: this.state.xhOn, xhX: this.state.xhX, xhY: this.state.xhY,
+      xhRing: this.state.xhLink ? 3.5 : 1,
+      xhLabel: this.state.xhLabel || ('X ' + String(Math.round(this.state.xhX)).padStart(4, '0') + '  Y ' + String(Math.round(this.state.xhY)).padStart(4, '0'))
+    };
+  }
+}
+
+
+function RENDER(v){var s=v;return ["\n","\n",h("div",{"class":"av-xh","style":"min-height: 100vh; background: #F4F3EF; color: #111111; font-family: 'Inter Tight', system-ui, sans-serif; overflow-x: hidden"},"\n\n\n  ",(L(s,"showLoader") ? ["\n    ",h("div",{"onmousemove":L(s,"onMove"),"onmouseleave":L(s,"onLeave"),"role":"status","aria-label":"Loading the site","style":"position: fixed; inset: 0; z-index: 200; overflow: hidden; background: #F4F3EF; color: #111111; font-family: 'VT323', monospace; transform: translateY("+T(L(s,"loaderShift"))+"%); transition: transform 1000ms cubic-bezier(0.7, 0, 0.2, 1)"},"\n      ",h("div",{"style":"position: absolute; top: min(10vh, 110px); left: 0; right: 0; display: flex; flex-direction: column; align-items: center; gap: 14px; z-index: 2; pointer-events: none; padding: 0 16px"},"\n        ",h("div",{"style":"display: flex; align-items: center; gap: 0.08em; font-size: clamp(56px, 9vw, 140px)"},"\n          ",h("span",{"style":"line-height: 0.8"},"> annie vert"),"\n          ",h("span",{"class":"av-blink","style":"display: block; width: 0.34em; height: 0.68em; background: #FF4F1F"}),"\n        "),"\n        ",h("span",{"style":"font-size: clamp(22px, 2.2vw, 30px); color: #5E5D58"},T(L(s,"loadStatus"))),"\n      "),"\n      ",h("div",{"style":"position: absolute; top: 24px; right: 24px; z-index: 3"},"\n        ",h("button",{"type":"button","class":"av-ghost","onclick":L(s,"skipLoader"),"style":"min-height: 44px; padding: 0 16px; border: 2px solid #111111; background: #F4F3EF; font-family: 'VT323', monospace; font-size: 24px; cursor: pointer; color: #111111"},T(L(s,"loadButton"))),"\n      "),"\n      ",h("div",{"aria-hidden":"true","style":"position: absolute; left: 0; right: 0; top: "+T(L(s,"floorLine"))+"px; height: 2px; background: #111111"}),"\n      ",(A(L(s,"dropItems")).map(function(it){return (function(s){s["b"]=it;return ["\n        ",h("div",{"aria-hidden":"true","style":"position: absolute; left: 0; top: 0; width: "+T(L(s,"b.w"))+"px; height: "+T(L(s,"b.h"))+"px; transform: translate("+T(L(s,"b.x"))+"px, "+T(L(s,"b.y"))+"px) rotate("+T(L(s,"b.r"))+"deg); will-change: transform"},"\n          ",h("svg",{"viewBox":L(s,"b.vb"),"width":"100%","height":"100%","preserveAspectRatio":"none","shape-rendering":"crispEdges","style":"display: block; overflow: visible; filter: drop-shadow(3px 0 0 #111111) drop-shadow(-3px 0 0 #111111) drop-shadow(0 3px 0 #111111) drop-shadow(0 -3px 0 #111111)"},h("path",{"d":L(s,"b.d"),"fill":L(s,"b.color")})),"\n        "),"\n      "];})(Object.create(s));})),"\n    "),"\n  "] : null),"\n\n  ",h("header",{"style":"position: sticky; top: 0; z-index: 50; background: rgba(244,243,239,0.92); backdrop-filter: blur(10px); border-bottom: 1px solid #DAD8D1"},"\n    ",h("nav",{"aria-label":"Main","style":"max-width: 1280px; margin: 0 auto; padding: 14px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px"},"\n      ",h("button",{"type":"button","onclick":L(s,"goHome"),"data-cur":"INDEX","style":"display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0; border: 0; background: transparent; color: #111111; cursor: pointer"},"\n        ",h("span",{"style":"position: relative; display: inline-flex; align-items: center; gap: 12px; height: 44px; box-sizing: border-box; padding: 0 14px; background: #111111; color: #F4F3EF; border-radius: 6px; overflow: hidden"},"\n          ",h("span",{"class":"av-holes","aria-hidden":"true","style":"position: absolute; left: 6px; right: 6px; top: 4px; height: 4px"}),"\n          ",h("span",{"class":"av-holes","aria-hidden":"true","style":"position: absolute; left: 6px; right: 6px; bottom: 4px; height: 4px"}),"\n          ",h("span",{"style":"font-size: 19px; font-weight: 600; letter-spacing: -0.03em; line-height: 1"},"annie vert"),"\n          ",h("span",{"style":"font-family: 'JetBrains Mono', monospace; font-size: 11px; line-height: 1; color: #FF4F1F; min-width: 24px"},"▸"+T(L(s,"frameNo"))),"\n        "),"\n        ",h("span",{"class":"av-hide-sm","style":"font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #5E5D58; letter-spacing: 0.06em"},"SF "+T(L(s,"clock"))),"\n      "),"\n      ",h("div",{"role":"group","aria-label":"Sections","style":"display: flex; flex-wrap: wrap; align-items: center; gap: 6px"},"\n        ",(A(L(s,"nav")).map(function(it){return (function(s){s["t"]=it;return ["\n          ",h("button",{"type":"button","class":"av-navbtn","onclick":L(s,"t.go"),"aria-pressed":L(s,"t.pressed"),"style":"min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid "+T(L(s,"t.border"))+"; background: "+T(L(s,"t.bg"))+"; color: "+T(L(s,"t.fg"))+"; font-family: inherit; font-size: 15px; cursor: pointer"},T(L(s,"t.label"))),"\n        "];})(Object.create(s));})),"\n        ",h("a",{"href":"#contact","class":"av-cta","style":"margin-left: 8px; display: inline-flex; align-items: center; gap: 10px; min-height: 44px; box-sizing: border-box; padding: 0 20px; background: #FF4F1F; color: #111111; border-radius: 999px; text-decoration: none; font-size: 15px; font-weight: 500"},h("span",{"class":"av-dot","style":"display: block; width: 8px; height: 8px; border-radius: 50%; background: #111111"}),"Get in touch"),"\n      "),"\n    "),"\n  "),"\n\n  ","\n  ",(L(s,"isHome") ? ["\n    ",h("section",{"id":"top","aria-label":"Intro","style":"max-width: 1280px; margin: 0 auto; padding: 96px 32px 56px"},"\n      ",h("p",{"style":"margin: 0 0 28px; font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.08em; color: #5E5D58"},"MARKETING · DATA — SAN FRANCISCO, PREVIOUSLY LONDON"),"\n      ",h("h1",{"style":"margin: 0; font-size: clamp(72px, 13vw, 200px); line-height: 0.88; letter-spacing: -0.055em; font-weight: 600"},"Annie Vert."),"\n      ",h("p",{"style":"margin: 36px 0 0; max-width: 760px; font-size: clamp(22px, 2.2vw, 30px); line-height: 1.3; letter-spacing: -0.02em"},h("br",{})),"\n    "),"\n\n    ",h("section",{"aria-label":"Sections","style":"max-width: 1280px; margin: 0 auto; padding: 0 32px 96px"},"\n      ",h("div",{"style":"display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 20px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #5E5D58"},"\n        ",h("span",{},"PICK A SECTION"),h("span",{},"HOVER TO SPIN · CLICK TO ENTER"),"\n      "),"\n      ",h("div",{"style":"display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px"},"\n        ",(A(L(s,"doors")).map(function(it){return (function(s){s["d"]=it;return ["\n          ",h("button",{"type":"button","class":"av-door av-ecard","onclick":L(s,"d.go"),"onmouseenter":L(s,"d.start"),"onmouseleave":L(s,"d.stop"),"onfocus":L(s,"d.start"),"onblur":L(s,"d.stop"),"data-cur":L(s,"d.cur"),"aria-label":L(s,"d.aria"),"style":"display: flex; flex-direction: column; gap: 20px; padding: 28px; border-radius: 20px; border: 1px solid "+T(L(s,"d.border"))+"; background: "+T(L(s,"d.bg"))+"; color: "+T(L(s,"d.fg"))+"; text-align: left; font-family: inherit; cursor: pointer"},"\n            ",h("span",{"style":"display: flex; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: "+T(L(s,"d.muted"))},h("span",{},T(L(s,"d.n"))),h("span",{},T(L(s,"d.readout")))),"\n            ",h("span",{"style":"height: 200px; border-radius: 14px; background: "+T(L(s,"d.stage"))+"; display: flex; align-items: center; justify-content: center; perspective: 700px"},"\n              ",h("svg",{"viewBox":L(s,"d.vb"),"width":L(s,"d.iw"),"height":L(s,"d.ih"),"shape-rendering":"crispEdges","aria-hidden":"true","style":"display: block; overflow: visible; transform: rotateY("+T(L(s,"d.deg"))+"deg); filter: drop-shadow(3px 0 0 #111111) drop-shadow(-3px 0 0 #111111) drop-shadow(0 3px 0 #111111) drop-shadow(0 -3px 0 #111111)"},h("path",{"d":L(s,"d.path"),"fill":L(s,"d.color")})),"\n            "),"\n            ",h("span",{"style":"display: block; height: 4px; border-radius: 2px; background: "+T(L(s,"d.track"))+"; overflow: hidden"},h("span",{"style":"display: block; height: 100%; width: "+T(L(s,"d.progress"))+"%; background: #FF4F1F"})),"\n            ",h("span",{"style":"font-size: 40px; font-weight: 600; letter-spacing: -0.035em; line-height: 1"},T(L(s,"d.title"))),"\n            ",h("span",{"style":"font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.04em; color: "+T(L(s,"d.muted"))+"; position: relative"},T(L(s,"d.tags"))),"\n            ",h("span",{"style":"font-size: 16px; line-height: 1.45; opacity: "+T(L(s,"d.bioOpacity"))+"; transform: translateY("+T(L(s,"d.bioShift"))+"px); transition: opacity 300ms, transform 300ms"},T(L(s,"d.blurb"))+" →"),"\n          "),"\n        "];})(Object.create(s));})),"\n      "),"\n      ",h("button",{"type":"button","class":"av-ease","onclick":L(s,"goFilm"),"data-cur":"ENTER 03","style":"margin-top: 20px; width: 100%; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px; padding: 24px 28px; border: 1px solid #DAD8D1; border-radius: 20px; background: transparent; color: #111111; font-family: inherit; text-align: left; cursor: pointer; transition: background 300ms, color 300ms"},"\n        ",h("span",{"style":"display: flex; flex-direction: column; gap: 8px"},"\n          ",h("span",{"class":"av-ease-sub","style":"font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #5E5D58"},"03 / OFF THE CLOCK"),"\n          ",h("span",{"style":"font-size: 32px; font-weight: 600; letter-spacing: -0.03em; line-height: 1"},"Creative"),"\n          ",h("span",{"class":"av-ease-sub","style":"font-size: 16px; color: #2A2A28"},T(L(s,"frameCount"))+" frames of film from "+T(L(s,"countryCount"))+" countries."),"\n        "),"\n        ",h("span",{"aria-hidden":"true","style":"display: flex; align-items: center; gap: 8px"},"\n          ",h("img",{"src":"/assets/4227f514bd235ea7356588558f2475c8.jpg","alt":"","style":"width: 96px; height: 68px; object-fit: cover; border-radius: 8px; display: block"}),"\n          ",h("img",{"src":"/assets/0adb1ffd427eba61f42f1b5bf5cf4049.jpg","alt":"","style":"width: 96px; height: 68px; object-fit: cover; border-radius: 8px; display: block"}),"\n          ",h("img",{"src":"/assets/1ae469b3fe601470e370617670ad12fa.jpg","alt":"","style":"width: 96px; height: 68px; object-fit: cover; border-radius: 8px; display: block"}),"\n          ",h("span",{"style":"margin-left: 8px; width: 44px; height: 44px; border-radius: 50%; border: 1px solid currentColor; display: flex; align-items: center; justify-content: center; font-size: 18px"},"→"),"\n        "),"\n      "),"\n    "),"\n\n    ",h("div",{"aria-hidden":"true","style":"overflow: hidden; border-top: 1px solid #111111; border-bottom: 1px solid #111111; background: #111111; color: #F4F3EF"},"\n      ",h("div",{"class":"av-track","style":"display: flex; width: max-content; gap: 48px; padding: 18px 0; font-size: 28px; font-weight: 500; letter-spacing: -0.02em; white-space: nowrap"},"\n        ",h("span",{},"Brand campaigns"),h("span",{"style":"color: #FF4F1F"},"✕"),h("span",{},"Cultural research"),h("span",{"style":"color: #FF4F1F"},"✕"),h("span",{},"SQL & Python"),h("span",{"style":"color: #FF4F1F"},"✕"),h("span",{},"Tableau dashboards"),h("span",{"style":"color: #FF4F1F"},"✕"),h("span",{},"Brand campaigns"),h("span",{"style":"color: #FF4F1F"},"✕"),h("span",{},"Cultural research"),h("span",{"style":"color: #FF4F1F"},"✕"),h("span",{},"SQL & Python"),h("span",{"style":"color: #FF4F1F"},"✕"),h("span",{},"Tableau dashboards"),h("span",{"style":"color: #FF4F1F"},"✕"),"\n        ",h("span",{},"Brand campaigns"),h("span",{"style":"color: #FF4F1F"},"✕"),h("span",{},"Cultural research"),h("span",{"style":"color: #FF4F1F"},"✕"),h("span",{},"SQL & Python"),h("span",{"style":"color: #FF4F1F"},"✕"),h("span",{},"Tableau dashboards"),h("span",{"style":"color: #FF4F1F"},"✕"),h("span",{},"Brand campaigns"),h("span",{"style":"color: #FF4F1F"},"✕"),h("span",{},"Cultural research"),h("span",{"style":"color: #FF4F1F"},"✕"),h("span",{},"SQL & Python"),h("span",{"style":"color: #FF4F1F"},"✕"),h("span",{},"Tableau dashboards"),h("span",{"style":"color: #FF4F1F"},"✕"),"\n      "),"\n    "),"\n\n    ",h("section",{"id":"about","style":"max-width: 1280px; margin: 0 auto; padding: 120px 32px"},"\n      ",h("div",{"style":"display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 64px; align-items: start"},"\n        ",h("div",{"style":"display: flex; flex-direction: column; gap: 32px"},"\n          ",h("h2",{"style":"margin: 0; font-size: clamp(40px, 6vw, 80px); line-height: 0.95; letter-spacing: -0.045em; font-weight: 600"},"About"),"\n          ",h("figure",{"style":"margin: 0; max-width: 440px; display: flex; flex-direction: column; gap: 10px"},"\n            ",h("div",{"style":"padding: 12px; border: 1px solid #111111; border-radius: 22px; background: #FFFFFF"},"\n              ",h("canvas",{"id":"av-riso","width":"800","height":"1000","role":"img","aria-label":"Risograph-style portrait of Annie in red-tinted sunglasses, printed in orange and black dots","style":"display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; border-radius: 14px; touch-action: none"}),"\n            "),"\n            ",h("figcaption",{"style":"font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.06em; color: #5E5D58"},"TWO-INK RISO",h("br",{})),"\n          "),"\n        "),"\n        ",h("div",{"style":"display: flex; flex-direction: column; gap: 40px; position: relative"},"\n          ",h("p",{"style":"margin: 0; font-size: clamp(24px, 2.4vw, 32px); line-height: 1.3; letter-spacing: -0.02em"},"I'm Annie. I'm curious about culture: what's catching on, what's fading, and who's talking about it. I'm happiest where creativity and technology intersect."),"\n          ",h("div",{"style":"border: 1px solid #111111; border-radius: 20px; padding: 28px; background: #FFFFFF; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px"},"\n            ",h("div",{},"\n              ",h("p",{"style":"margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #5E5D58"},"EDUCATION"),"\n              ",h("p",{"style":"margin: 10px 0 0; font-size: 16px; line-height: 1.5"},"BSc Marketing, Newcastle University",h("br",{}),"MA Fashion Buying & Merchandising, Istituto Marangoni",h("br",{}),"Data Analytics Career Accelerator, LSE"),"\n            "),"\n            ",h("div",{},"\n              ",h("p",{"style":"margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #5E5D58"},"BASED"),"\n              ",h("p",{"style":"margin: 10px 0 0; font-size: 16px; line-height: 1.5"},"San Francisco, CA",h("br",{}),"Previously London"),"\n            "),"\n          "),"\n        "),"\n      "),"\n    "),"\n  "] : null),"\n\n  ","\n  ",(L(s,"isMkt") ? ["\n    ",h("section",{"aria-label":"Marketing","style":"max-width: 1280px; margin: 0 auto; padding: 72px 32px 56px"},"\n      ",h("div",{"style":"display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.08em; color: #5E5D58"},"\n        ",h("span",{},"01 / MARKETING & BRAND"),"\n        ",h("button",{"type":"button","onclick":L(s,"goHome"),"style":"min-height: 32px; padding: 0; border: 0; background: transparent; font-family: inherit; font-size: inherit; letter-spacing: inherit; color: #111111; cursor: pointer"},"← BACK TO INDEX"),"\n      "),"\n      ",h("h1",{"style":"margin: 32px 0 0; font-size: clamp(56px, 9vw, 144px); line-height: 0.9; letter-spacing: -0.055em; font-weight: 600"},"Campaigns,",h("br",{}),"launches,",h("br",{}),"influencers."),"\n    "),"\n\n    ",h("section",{"aria-label":"Summary","style":"max-width: 1280px; margin: 0 auto; padding: 0 32px 72px"},"\n      ",h("div",{"style":"border: 1px solid #111111; border-radius: 20px; padding: 32px; background: #FFFFFF; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 32px"},"\n        ",h("div",{},"\n          ",h("p",{"style":"margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #5E5D58"},"AGENCY"),"\n          ",h("p",{"style":"margin: 12px 0 0; font-size: 19px; line-height: 1.4"},"Partnerships team at WPP for L'Oréal's luxury brands. Press, cultural intelligence and events at Exposure, a small creative agency in London."),"\n        "),"\n        ",h("div",{},"\n          ",h("p",{"style":"margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #5E5D58"},"DAY TO DAY"),"\n          ",h("p",{"style":"margin: 12px 0 0; font-size: 19px; line-height: 1.4"},"Trend research, creative briefs, talent contracts, media pitching, gifting and affiliate programs and launch events."),"\n        "),"\n        ",h("div",{},"\n          ",h("p",{"style":"margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #5E5D58"},"NOW"),"\n          ",h("p",{"style":"margin: 12px 0 0; font-size: 19px; line-height: 1.4"},"Freelance content and social for a B2B tech company, alongside two other part-time roles."),"\n        "),"\n      "),"\n    "),"\n\n    ",h("div",{"aria-hidden":"true","style":"overflow: hidden; border-top: 1px solid #111111; border-bottom: 1px solid #111111; background: #111111; color: #F4F3EF"},"\n      ",h("div",{"class":"av-track","style":"display: flex; width: max-content; gap: 48px; padding: 18px 0; font-size: 28px; font-weight: 500; letter-spacing: -0.02em; white-space: nowrap"},"\n        ",h("span",{},"YSL Beauty"),h("span",{"style":"color: #FF4F1F"},"✕"),h("span",{},"Prada Beauty"),h("span",{"style":"color: #FF4F1F"},"✕"),h("span",{},"Dr. Martens"),h("span",{"style":"color: #FF4F1F"},"✕"),h("span",{},"Birkenstock"),h("span",{"style":"color: #FF4F1F"},"✕"),h("span",{},"Clarks"),h("span",{"style":"color: #FF4F1F"},"✕"),h("span",{},"Converse"),h("span",{"style":"color: #FF4F1F"},"✕"),h("span",{},"Fortnum & Mason"),h("span",{"style":"color: #FF4F1F"},"✕"),"\n        ",h("span",{},"YSL Beauty"),h("span",{"style":"color: #FF4F1F"},"✕"),h("span",{},"Prada Beauty"),h("span",{"style":"color: #FF4F1F"},"✕"),h("span",{},"Dr. Martens"),h("span",{"style":"color: #FF4F1F"},"✕"),h("span",{},"Birkenstock"),h("span",{"style":"color: #FF4F1F"},"✕"),h("span",{},"Clarks"),h("span",{"style":"color: #FF4F1F"},"✕"),h("span",{},"Converse"),h("span",{"style":"color: #FF4F1F"},"✕"),h("span",{},"Fortnum & Mason"),h("span",{"style":"color: #FF4F1F"},"✕"),"\n      "),"\n    "),"\n\n    ",h("section",{"aria-label":"Marketing work","style":"max-width: 1280px; margin: 0 auto; padding: 120px 32px 72px"},"\n      ",h("div",{"style":"display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 40px"},"\n        ",h("h2",{"style":"margin: 0; font-size: clamp(40px, 6vw, 80px); line-height: 0.95; letter-spacing: -0.045em; font-weight: 600"},"Selected work."),"\n        ",h("span",{"style":"font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #5E5D58"},"INDEX ("+T(L(s,"mktCount"))+") — CLICK A ROW TO OPEN"),"\n      "),"\n      ",h("div",{"style":"border-top: 1px solid #111111"},"\n        ",(A(L(s,"work")).map(function(it){return (function(s){s["w"]=it;return ["\n          ",h("div",{"style":"border-bottom: 1px solid #111111"},"\n            ",h("button",{"type":"button","class":"av-row av-work-grid","onclick":L(s,"w.toggle"),"aria-expanded":L(s,"w.expanded"),"data-cur":L(s,"w.cur"),"style":"width: 100%; display: grid; gap: 20px; align-items: center; padding: 26px 12px; background: "+T(L(s,"w.rowBg"))+"; color: "+T(L(s,"w.rowFg"))+"; border: 0; text-align: left; font-family: inherit; cursor: pointer"},"\n              ",h("span",{"style":"font-family: 'JetBrains Mono', monospace; font-size: 13px"},T(L(s,"w.n"))),"\n              ",h("span",{"style":"font-size: clamp(22px, 2.4vw, 32px); font-weight: 600; letter-spacing: -0.025em; line-height: 1.1"},T(L(s,"w.title"))),"\n              ",h("span",{"class":"av-sub av-hide-sm","style":"font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.04em; color: "+T(L(s,"w.subFg"))},T(L(s,"w.org"))),"\n              ",h("span",{"class":"av-arrow","aria-hidden":"true","style":"width: 44px; height: 44px; border-radius: 50%; border: 1px solid currentColor; display: flex; align-items: center; justify-content: center; font-size: 18px; justify-self: end"},T(L(s,"w.icon"))),"\n            "),"\n            ",(L(s,"w.open") ? ["\n              ",h("div",{"class":"av-work-grid","style":"display: grid; gap: 20px; padding: 8px 12px 40px; background: #111111; color: #F4F3EF"},"\n                ",h("span",{}),"\n                ",h("p",{"style":"margin: 0; font-size: 18px; line-height: 1.5; color: #DAD8D1; max-width: 620px"},T(L(s,"w.body"))),"\n                ",h("div",{"style":"display: flex; flex-wrap: wrap; gap: 8px; align-content: flex-start"},"\n                  ",(A(L(s,"w.tags")).map(function(it){return (function(s){s["t"]=it;return ["\n                    ",h("span",{"style":"font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.06em; padding: 6px 10px; border: 1px solid #5E5D58; border-radius: 999px; color: #F4F3EF"},T(L(s,"t"))),"\n                  "];})(Object.create(s));})),"\n                "),"\n                ",h("span",{}),"\n              "),"\n              ",(L(s,"w.hasPhotos") ? ["\n                ",h("div",{"style":"background: #111111; color: #F4F3EF; padding: 0 12px 40px; display: flex; flex-direction: column; gap: 14px"},"\n                  ",h("div",{"style":"display: flex; gap: 12px; overflow-x: auto; padding-bottom: 6px"},"\n                    ",(A(L(s,"w.pics")).map(function(it){return (function(s){s["ph"]=it;return ["\n                      ",h("button",{"type":"button","class":"av-tile","onclick":L(s,"ph.open"),"aria-label":"Open photo: "+T(L(s,"ph.cap")),"data-cur":"VIEW","style":"flex: none; height: 260px; padding: 0; border: 0; border-radius: 12px; overflow: hidden; background: #1C1C1A; cursor: pointer"},"\n                        ",h("img",{"src":L(s,"ph.src"),"alt":L(s,"ph.alt"),"style":"height: 100%; width: auto; display: block"}),"\n                      "),"\n                    "];})(Object.create(s));})),"\n                  "),"\n                  ",h("div",{"style":"display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.04em; color: #B9B7B0"},"\n                    ",h("span",{},T(L(s,"w.credit"))),"\n                    ",(L(s,"w.hasLink") ? [h("a",{"href":L(s,"w.link"),"target":"_blank","rel":"noopener","style":"color: #F4F3EF"},"SEE IT ON INSTAGRAM ↗")] : null),"\n                  "),"\n                "),"\n              "] : null),"\n            "] : null),"\n          "),"\n        "];})(Object.create(s));})),"\n      "),"\n    "),"\n\n    ",h("section",{"aria-label":"Side project","style":"max-width: 1280px; margin: 0 auto; padding: 24px 32px 120px"},"\n      ",h("p",{"style":"margin: 0 0 20px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #5E5D58"},"SIDE PROJECT · BRAND & WEBSITE CONCEPT"),"\n      ",h("a",{"href":"/ease/","class":"av-ease","data-cur":"OPEN EASE ↗","style":"display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; align-items: center; border: 1px solid #111111; border-radius: 20px; padding: 40px; background: #FFFFFF; color: #111111; text-decoration: none; transition: background 300ms, color 300ms"},"\n        ",h("span",{"style":"display: flex; flex-direction: column; gap: 20px"},"\n          ",h("span",{"style":"display: inline-flex; align-self: flex-start; perspective: 600px"},h("span",{"style":"display: inline-flex; align-items: center; gap: 4px; background: #111111; color: #E9E5D8; border-radius: 8px; padding: 6px 14px 6px 12px; box-shadow: inset 0 0 0 2px #2B2B28; transform: rotateY("+T(L(s,"spin"))+"deg)"},h("span",{"style":"font-family: 'VT323', monospace; font-size: 40px; line-height: 1"},"> ease"),h("span",{"class":"av-blink","style":"display: block; width: 14px; height: 28px; background: #E9E5D8"}))),"\n          ",h("span",{"style":"font-size: clamp(32px, 4.5vw, 56px); font-weight: 600; letter-spacing: -0.04em; line-height: 1"},"A personal styling business for men."),"\n          ",h("span",{"class":"av-ease-sub","style":"font-size: 18px; line-height: 1.45; color: #2A2A28"},"A mock-up I made for a personal styling business in San Francisco: the name, the positioning, three service packages, and the website, including the falling-clothes intro and the spinning founders page."),"\n          ",h("span",{"style":"font-family: 'JetBrains Mono', monospace; font-size: 14px"},"VIEW THE MOCK-UP ↗"),"\n        "),"\n        ",h("span",{"aria-hidden":"true","style":"height: 280px; border-radius: 14px; background: #2E3F8F; display: flex; align-items: flex-end; justify-content: center; gap: 24px; padding-bottom: 36px; box-sizing: border-box"},"\n          ",h("svg",{"viewBox":"0 0 16 14","width":"128","height":"112","shape-rendering":"crispEdges","style":"display: block; overflow: visible; transform: rotate(-8deg); filter: drop-shadow(3px 0 0 #111111) drop-shadow(-3px 0 0 #111111) drop-shadow(0 3px 0 #111111) drop-shadow(0 -3px 0 #111111)"},h("path",{"d":L(s,"teePath"),"fill":"#FFFFFF"})),"\n          ",h("svg",{"viewBox":"0 0 10 16","width":"80","height":"128","shape-rendering":"crispEdges","style":"display: block; overflow: visible; transform: rotate(6deg); filter: drop-shadow(3px 0 0 #111111) drop-shadow(-3px 0 0 #111111) drop-shadow(0 3px 0 #111111) drop-shadow(0 -3px 0 #111111)"},h("path",{"d":L(s,"jeansPath"),"fill":"#9DB2D8"})),"\n        "),"\n      "),"\n    "),"\n\n    ",h("button",{"type":"button","class":"av-next","onclick":L(s,"goData"),"data-cur":"NEXT","style":"width: 100%; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; padding: 48px 32px; border: 0; border-top: 1px solid #111111; background: #F4F3EF; color: #111111; font-family: inherit; text-align: left; cursor: pointer"},"\n      ",h("span",{"style":"font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.08em"},"NEXT SECTION"),"\n      ",h("span",{"style":"font-size: clamp(36px, 5vw, 72px); font-weight: 600; letter-spacing: -0.045em"},"02 Data analytics →"),"\n    "),"\n  "] : null),"\n\n  ","\n  ",(L(s,"isData") ? ["\n    ",h("section",{"aria-label":"Data analytics","style":"max-width: 1280px; margin: 0 auto; padding: 72px 32px 56px"},"\n      ",h("div",{"style":"display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.08em; color: #5E5D58"},"\n        ",h("span",{},"02 / DATA ANALYTICS"),"\n        ",h("button",{"type":"button","onclick":L(s,"goHome"),"style":"min-height: 32px; padding: 0; border: 0; background: transparent; font-family: inherit; font-size: inherit; letter-spacing: inherit; color: #111111; cursor: pointer"},"← BACK TO INDEX"),"\n      "),"\n      ",h("h1",{"style":"margin: 32px 0 0; font-size: clamp(56px, 9vw, 144px); line-height: 0.9; letter-spacing: -0.055em; font-weight: 600"},"Questions,",h("br",{}),"answered with data."),"\n      ",h("p",{"style":"margin: 40px 0 0; max-width: 680px; font-size: 22px; line-height: 1.4; color: #2A2A28"},"Trained on the LSE Data Analytics Career Accelerator. Below: a health score for 18,000 restaurants, five customer segments for a games retailer, and the months the NHS runs over capacity. Every chart is built from the real project data."),"\n    "),"\n\n    ",h("section",{"aria-label":"Tools by project","style":"max-width: 1280px; margin: 0 auto; padding: 0 32px 72px"},"\n      ",h("div",{"style":"border: 1px solid #111111; border-radius: 20px; padding: 28px 32px; background: #FFFFFF; overflow-x: auto"},"\n        ",h("div",{"style":"display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 18px"},"\n          ",h("span",{"style":"font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #5E5D58"},"stack × projects"),"\n          ",h("span",{"style":"font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5E5D58"},"● USED IN THE PROJECT"),"\n        "),"\n        ",h("div",{"style":"display: grid; grid-template-columns: minmax(120px, 1.2fr) repeat(4, minmax(90px, 1fr)); min-width: 560px; font-family: 'JetBrains Mono', monospace; font-size: 12px"},"\n          ",h("span",{"style":"padding: 8px 0; border-bottom: 1px solid #111111"}),"\n          ",(A(L(s,"mxCols")).map(function(it){return (function(s){s["c"]=it;return ["\n            ",h("span",{"style":"padding: 8px 4px; border-bottom: 1px solid #111111; text-align: center; color: #5E5D58"},T(L(s,"c"))),"\n          "];})(Object.create(s));})),"\n          ",(A(L(s,"mxRows")).map(function(it){return (function(s){s["r"]=it;return ["\n            ",h("span",{"style":"padding: 10px 0; border-bottom: 1px solid #ECEAE4; font-size: 14px; color: #111111"},T(L(s,"r.tool"))),"\n            ",(A(L(s,"r.cells")).map(function(it){return (function(s){s["cl"]=it;return ["\n              ",h("span",{"style":"padding: 10px 4px; border-bottom: 1px solid #ECEAE4; display: flex; justify-content: center; align-items: center"},h("span",{"style":"width: 12px; height: 12px; border-radius: 50%; background: "+T(L(s,"cl.bg"))+"; border: 1px solid "+T(L(s,"cl.bd"))})),"\n            "];})(Object.create(s));})),"\n          "];})(Object.create(s));})),"\n        "),"\n      "),"\n    "),"\n\n    ","\n    ",h("section",{"aria-label":"QSR Location Health Index","style":"max-width: 1280px; margin: 0 auto; padding: 0 32px 48px"},"\n      ",h("article",{"style":"border: 1px solid #111111; border-radius: 20px; overflow: hidden; background: #FFFFFF"},"\n        ",h("div",{"style":"background: #111111; color: #F4F3EF; padding: 40px; display: flex; flex-direction: column; gap: 24px"},"\n          ",h("div",{"style":"display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #B9B7B0"},h("span",{},h("span",{"style":"color: #FF4F1F"},"D-01")," · FEATURED"),h("span",{},"LSE · TEAM OF 6 · 2026")),"\n          ",h("h2",{"style":"margin: 0; font-size: clamp(40px, 5.5vw, 76px); line-height: 0.95; letter-spacing: -0.045em; font-weight: 600"},"QSR Location Health Index"),"\n          ",h("p",{"style":"margin: 0; max-width: 760px; font-size: 21px; line-height: 1.4; color: #DAD8D1"},"Which fast-food locations are healthy, and which are quietly slipping? We scored every outlet from 0 to 100 so a regional manager can see who needs help before it shows up in sales."),"\n          ",h("div",{"style":"display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 1px; background: #33332F; border: 1px solid #33332F; border-radius: 14px; overflow: hidden"},"\n            ",h("div",{"style":"background: #111111; padding: 18px 20px"},h("span",{"style":"display: block; font-size: 34px; font-weight: 600; letter-spacing: -0.03em"},"18,000"),h("span",{"style":"font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #B9B7B0"},"OUTLETS SCORED")),"\n            ",h("div",{"style":"background: #111111; padding: 18px 20px"},h("span",{"style":"display: block; font-size: 34px; font-weight: 600; letter-spacing: -0.03em"},"788,574"),h("span",{"style":"font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #B9B7B0"},"YELP REVIEWS, 2018–22")),"\n            ",h("div",{"style":"background: #111111; padding: 18px 20px"},h("span",{"style":"display: block; font-size: 34px; font-weight: 600; letter-spacing: -0.03em"},"13"),h("span",{"style":"font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #B9B7B0"},"US STATES")),"\n            ",h("div",{"style":"background: #111111; padding: 18px 20px"},h("span",{"style":"display: block; font-size: 34px; font-weight: 600; letter-spacing: -0.03em; color: #FF4F1F"},"1,716"),h("span",{"style":"font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #B9B7B0"},"CHAIN OUTLETS FLAGGED HIGH-RISK")),"\n          "),"\n          ",h("div",{"style":"display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 12px"},"\n            ",h("span",{"style":"padding: 7px 12px; border: 1px solid #5E5D58; border-radius: 999px"},"Yelp open data"),h("span",{"style":"color: #5E5D58"},"→"),"\n            ",h("span",{"style":"padding: 7px 12px; border: 1px solid #5E5D58; border-radius: 999px"},"Snowflake + SQL"),h("span",{"style":"color: #5E5D58"},"→"),"\n            ",h("span",{"style":"padding: 7px 12px; border: 1px solid #5E5D58; border-radius: 999px"},"Python: VADER, regression, z-scores"),h("span",{"style":"color: #5E5D58"},"→"),"\n            ",h("span",{"style":"padding: 7px 12px; border: 1px solid #FF4F1F; color: #FF4F1F; border-radius: 999px"},"Tableau dashboards"),"\n          "),"\n        "),"\n\n        ",h("div",{"style":"padding: 40px; display: flex; flex-direction: column; gap: 48px"},"\n          ",h("div",{"style":"display: flex; flex-direction: column; gap: 16px"},"\n            ",h("div",{"style":"display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px"},h("span",{"style":"font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #5E5D58"},"01 / HOW THE SCORE IS BUILT"),h("span",{"style":"font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5E5D58"},"HOVER OR CLICK A SLICE")),"\n            ",h("div",{"style":"display: flex; height: 64px; border-radius: 12px; overflow: hidden; gap: 3px"},"\n              ",(A(L(s,"qWeights")).map(function(it){return (function(s){s["w"]=it;return ["\n                ",h("button",{"type":"button","onmouseenter":L(s,"w.pick"),"onclick":L(s,"w.pick"),"onfocus":L(s,"w.pick"),"aria-label":T(L(s,"w.k"))+", "+T(L(s,"w.w"))+" percent","style":"flex: "+T(L(s,"w.w"))+" 1 0; border: 0; padding: 0 14px; background: "+T(L(s,"w.bg"))+"; color: "+T(L(s,"w.fg"))+"; text-align: left; font-family: inherit; cursor: pointer; outline: "+T(L(s,"w.ring"))+"; outline-offset: -3px; transition: background 200ms"},"\n                  ",h("span",{"style":"font-size: 22px; font-weight: 600"},T(L(s,"w.w"))+"%"),"\n                "),"\n              "];})(Object.create(s));})),"\n            "),"\n            ",h("div",{"style":"display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 24px; padding: 18px 20px; border-radius: 12px; background: #F4F3EF","class":"av-qw"},"\n              ",h("span",{"style":"font-size: 22px; font-weight: 600; letter-spacing: -0.02em"},T(L(s,"qW.k"))),"\n              ",h("span",{"style":"font-size: 16px; line-height: 1.5; color: #2A2A28"},T(L(s,"qW.sub"))),"\n            "),"\n          "),"\n\n          ",h("div",{"style":"display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 40px"},"\n            ",h("div",{"style":"display: flex; flex-direction: column; gap: 16px"},"\n              ",h("span",{"style":"font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #5E5D58"},"02 / HEALTH SCORE BY STATE"),"\n              ",h("div",{"style":"display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: repeat(7, auto); gap: 4px"},"\n                ",(A(L(s,"qStates")).map(function(it){return (function(s){s["s"]=it;return ["\n                  ",h("button",{"type":"button","onmouseenter":L(s,"s.pick"),"onclick":L(s,"s.pick"),"onfocus":L(s,"s.pick"),"aria-label":T(L(s,"s.name"))+", health score "+T(L(s,"s.score")),"style":"grid-column: "+T(L(s,"s.col"))+"; grid-row: "+T(L(s,"s.row"))+"; aspect-ratio: 1; border: 0; border-radius: 6px; padding: 0; background: "+T(L(s,"s.bg"))+"; color: "+T(L(s,"s.fg"))+"; font-family: 'JetBrains Mono', monospace; font-size: 11px; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; outline: "+T(L(s,"s.ring"))+"; outline-offset: 2px"},"\n                    ",h("span",{"style":"font-weight: 500"},T(L(s,"s.st"))),h("span",{"style":"font-size: 10px; opacity: 0.85"},T(L(s,"s.scoreR"))),"\n                  "),"\n                "];})(Object.create(s));})),"\n              "),"\n              ",h("div",{"style":"display: flex; justify-content: space-between; align-items: center; gap: 12px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #5E5D58"},"\n                ",h("span",{"style":"display: flex; align-items: center; gap: 8px"},"40 ",h("span",{"style":"width: 120px; height: 8px; border-radius: 4px; background: linear-gradient(90deg, #FF4F1F, #E4E2DB, #2E3F8F)"})," 64"),"\n                ",h("span",{},"REVIEW-WEIGHTED SCORE"),"\n              "),"\n              ",h("div",{"style":"border-top: 1px solid #111111; padding-top: 14px; display: flex; flex-wrap: wrap; gap: 6px 24px; align-items: baseline"},"\n                ",h("span",{"style":"font-size: 26px; font-weight: 600; letter-spacing: -0.02em"},T(L(s,"qS.name"))),"\n                ",h("span",{"style":"font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5E5D58"},"SCORE "+T(L(s,"qS.score"))+" · "+T(L(s,"qS.outletsF"))+" OUTLETS · "+T(L(s,"qS.stars"))+"★ AVG REVIEW · "+T(L(s,"qS.region"))),"\n              "),"\n            "),"\n\n            ",h("div",{"style":"display: flex; flex-direction: column; gap: 16px"},"\n              ",h("span",{"style":"font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #5E5D58"},"03 / PICK A CHAIN, COMPARE REGIONS"),"\n              ",h("div",{"style":"display: flex; flex-wrap: wrap; gap: 6px"},"\n                ",(A(L(s,"qChains")).map(function(it){return (function(s){s["c"]=it;return ["\n                  ",h("button",{"type":"button","onclick":L(s,"c.pick"),"aria-pressed":L(s,"c.pressed"),"style":"min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid "+T(L(s,"c.bd"))+"; background: "+T(L(s,"c.bg"))+"; color: "+T(L(s,"c.fg"))+"; font-family: inherit; font-size: 13px; cursor: pointer"},T(L(s,"c.name"))),"\n                "];})(Object.create(s));})),"\n              "),"\n              ",h("div",{"style":"display: flex; flex-direction: column; gap: 12px; margin-top: 6px"},"\n                ",(A(L(s,"qRegions")).map(function(it){return (function(s){s["r"]=it;return ["\n                  ",h("div",{"style":"display: grid; grid-template-columns: 90px minmax(0, 1fr) 96px; gap: 12px; align-items: center"},"\n                    ",h("span",{"style":"font-size: 15px"},T(L(s,"r.r"))),"\n                    ",h("span",{"style":"height: 26px; background: #F4F3EF; border-radius: 6px; overflow: hidden"},h("span",{"style":"display: block; height: 100%; width: "+T(L(s,"r.pct"))+"%; background: "+T(L(s,"r.bg"))+"; border-radius: 6px; transition: width 450ms cubic-bezier(.2,.7,.2,1)"})),"\n                    ",h("span",{"style":"font-family: 'JetBrains Mono', monospace; font-size: 12px; text-align: right"},h("b",{"style":"font-size: 15px"},T(L(s,"r.score")))," · "+T(L(s,"r.outlets"))),"\n                  "),"\n                "];})(Object.create(s));})),"\n              "),"\n              ",h("p",{"style":"margin: 6px 0 0; font-size: 15px; line-height: 1.5; color: #2A2A28"},T(L(s,"qChainNote"))),"\n              ",h("span",{"style":"font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #5E5D58"},"BAR = REVIEW-WEIGHTED HEALTH SCORE · NUMBER = OUTLETS · LOWEST REGION IN ORANGE"),"\n            "),"\n          "),"\n\n          ",h("div",{"style":"display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 40px"},"\n            ",h("div",{"style":"display: flex; flex-direction: column; gap: 16px"},"\n              ",h("span",{"style":"font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #5E5D58"},"04 / LONGER HOURS, LOWER RATINGS"),"\n              ",h("div",{"style":"display: flex; align-items: flex-end; gap: 8px; height: 200px; border-bottom: 1px solid #111111"},"\n                ",(A(L(s,"qHours")).map(function(it){return (function(s){s["h"]=it;return ["\n                  ",h("div",{"style":"flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 6px; height: 100%"},"\n                    ",h("span",{"style":"font-family: 'JetBrains Mono', monospace; font-size: 11px"},T(L(s,"h.rating"))+"★"),"\n                    ",h("span",{"style":"display: block; width: 100%; height: "+T(L(s,"h.h"))+"%; border-radius: 6px 6px 0 0; background: "+T(L(s,"h.bg"))}),"\n                  "),"\n                "];})(Object.create(s));})),"\n              "),"\n              ",h("div",{"style":"display: flex; gap: 8px"},"\n                ",(A(L(s,"qHours")).map(function(it){return (function(s){s["h"]=it;return ["\n                  ",h("span",{"style":"flex: 1; text-align: center; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #5E5D58"},T(L(s,"h.b"))),"\n                "];})(Object.create(s));})),"\n              "),"\n              ",h("p",{"style":"margin: 0; font-size: 15px; line-height: 1.5; color: #2A2A28"},"Average Yelp rating by average daily opening hours. Outlets open 16 hours or more average around 2.3 stars, against 3.9 for those open 8–10 hours. Most 24/7 outlets are chains."),"\n            "),"\n\n            ",h("div",{"style":"display: flex; flex-direction: column; gap: 16px"},"\n              ",h("div",{"style":"display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; align-items: center"},"\n                ",h("span",{"style":"font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #5E5D58"},"05 / % OF REVIEWS THAT ARE 1–2★"),"\n                ",h("span",{"style":"display: flex; gap: 4px"},"\n                  ",(A(L(s,"qYears")).map(function(it){return (function(s){s["y"]=it;return ["\n                    ",h("button",{"type":"button","onclick":L(s,"y.pick"),"aria-pressed":L(s,"y.pressed"),"style":"min-height: 30px; padding: 0 10px; border-radius: 999px; border: 1px solid "+T(L(s,"y.bd"))+"; background: "+T(L(s,"y.bg"))+"; color: "+T(L(s,"y.fg"))+"; font-family: 'JetBrains Mono', monospace; font-size: 11px; cursor: pointer"},T(L(s,"y.y"))),"\n                  "];})(Object.create(s));})),"\n                "),"\n              "),"\n              ",h("svg",{"viewBox":"0 0 520 220","width":"100%","role":"img","aria-label":"Share of negative reviews by month, 2018 to 2021","style":"display: block; overflow: visible"},"\n                ",(A(L(s,"qNegGrid")).map(function(it){return (function(s){s["g"]=it;return ["\n                  ",h("line",{"x1":"34","x2":"514","y1":L(s,"g.y"),"y2":L(s,"g.y"),"stroke":"#ECEAE4","stroke-width":"1"}),"\n                  ",h("text",{"x":"0","y":L(s,"g.ty"),"font-family":"JetBrains Mono, monospace","font-size":"10","fill":"#5E5D58"},T(L(s,"g.label"))),"\n                "];})(Object.create(s));})),"\n                ",(A(L(s,"qNegLines")).map(function(it){return (function(s){s["l"]=it;return ["\n                  ",h("polyline",{"points":L(s,"l.pts"),"fill":"none","stroke":L(s,"l.color"),"stroke-width":L(s,"l.sw"),"stroke-linejoin":"round","stroke-linecap":"round","opacity":L(s,"l.op")}),"\n                "];})(Object.create(s));})),"\n                ",(A(L(s,"qNegDots")).map(function(it){return (function(s){s["d"]=it;return ["\n                  ",h("circle",{"cx":L(s,"d.x"),"cy":L(s,"d.y"),"r":"3.5","fill":L(s,"d.fill")}),"\n                "];})(Object.create(s));})),"\n                ",(A(L(s,"qMonths")).map(function(it){return (function(s){s["m"]=it;return ["\n                  ",h("text",{"x":L(s,"m.x"),"y":"216","text-anchor":"middle","font-family":"JetBrains Mono, monospace","font-size":"10","fill":"#5E5D58"},T(L(s,"m.l"))),"\n                "];})(Object.create(s));})),"\n              "),"\n              ",h("p",{"style":"margin: 0; font-size: 15px; line-height: 1.5; color: #2A2A28"},T(L(s,"qNegNote"))),"\n            "),"\n          "),"\n\n          ",h("div",{"style":"display: flex; flex-direction: column; gap: 16px"},"\n            ",h("div",{"style":"display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px"},h("span",{"style":"font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #5E5D58"},"06 / THE TABLEAU DASHBOARDS WE BUILT"),h("span",{"style":"font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5E5D58"},"CLICK TO ENLARGE")),"\n            ",h("div",{"style":"display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px"},"\n              ",(A(L(s,"qShots")).map(function(it){return (function(s){s["sh"]=it;return ["\n                ",h("button",{"type":"button","class":"av-tile","onclick":L(s,"sh.open"),"aria-label":"Enlarge: "+T(L(s,"sh.cap")),"data-cur":"VIEW","style":"padding: 0; border: 1px solid #DAD8D1; border-radius: 12px; overflow: hidden; background: #FFFFFF; cursor: pointer; text-align: left"},"\n                  ",h("img",{"src":L(s,"sh.src"),"alt":L(s,"sh.alt"),"style":"width: 100%; aspect-ratio: 5 / 3; object-fit: cover; object-position: top; display: block"}),"\n                  ",h("span",{"style":"display: block; padding: 10px 14px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #5E5D58"},T(L(s,"sh.cap"))),"\n                "),"\n              "];})(Object.create(s));})),"\n            "),"\n          "),"\n\n          ",h("div",{"style":"display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px; border-top: 1px solid #111111; padding-top: 28px"},"\n            ",h("div",{"style":"display: flex; flex-direction: column; gap: 12px"},"\n              ",h("span",{"style":"font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #5E5D58"},"WHAT WE FOUND"),"\n              ",h("ul",{"style":"margin: 0; padding: 0 0 0 18px; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.5"},"\n                ",h("li",{},"Customer service comes up in 42% of negative reviews. Value comes up in just 2%, so people are mostly happy with what they pay."),"\n                ",h("li",{},"McDonald's is weakest in the Northeast (34.9), with New Jersey lowest at 32.4. Order accuracy, service and cleanliness drive the complaints."),"\n                ",h("li",{},"Negative reviews peak in late autumn and around Christmas, so fixes need to land before the holidays."),"\n              "),"\n            "),"\n            ",h("div",{"style":"display: flex; flex-direction: column; gap: 12px"},"\n              ",h("span",{"style":"font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #5E5D58"},"MY PART"),"\n              ",h("ul",{"style":"margin: 0; padding: 0 0 0 18px; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.5"},"\n                ",h("li",{},"Built the recency weighting and star-distribution logic behind the score."),"\n                ",h("li",{},"Helped design the structure of the scoring method."),"\n                ",h("li",{},"Led the written report and presented the findings for the team."),"\n              "),"\n              ",h("a",{"href":"https://github.com/annievert123-byte/-data-portfolio/tree/main/qsr-location-health-index","target":"_blank","rel":"noopener","class":"av-ghost","style":"align-self: flex-start; margin-top: 6px; border: 1px solid #111111; color: #111111; text-decoration: none; padding: 12px 20px; border-radius: 999px; font-family: 'JetBrains Mono', monospace; font-size: 12px"},"NOTEBOOK ON GITHUB ↗"),"\n            "),"\n          "),"\n        "),"\n      "),"\n    "),"\n\n    ","\n    ",h("section",{"aria-label":"Turtle Games customer loyalty","style":"max-width: 1280px; margin: 0 auto; padding: 0 32px 48px"},"\n      ",h("article",{"style":"border: 1px solid #DAD8D1; border-radius: 20px; background: #FFFFFF; padding: 40px; display: flex; flex-direction: column; gap: 32px"},"\n        ",h("div",{"style":"display: flex; flex-direction: column; gap: 18px"},"\n          ",h("div",{"style":"display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #5E5D58"},h("span",{},h("span",{"style":"color: #2E3F8F"},"D-02")),h("span",{},"LSE · DA301 · INDIVIDUAL · PYTHON + R")),"\n          ",h("h2",{"style":"margin: 0; font-size: clamp(36px, 4.5vw, 60px); line-height: 0.95; letter-spacing: -0.04em; font-weight: 600"},"Turtle Games customer loyalty"),"\n          ",h("p",{"style":"margin: 0; max-width: 760px; font-size: 19px; line-height: 1.45; color: #2A2A28"},"What makes a customer rack up loyalty points, and which groups should marketing go after? I modelled loyalty for 2,000 customers of a games retailer, then split them into segments."),"\n          ",h("div",{"style":"display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1px; background: #DAD8D1; border: 1px solid #DAD8D1; border-radius: 14px; overflow: hidden"},"\n            ",h("div",{"style":"background: #FFFFFF; padding: 16px 18px"},h("span",{"style":"display: block; font-size: 30px; font-weight: 600"},"2,000"),h("span",{"style":"font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #5E5D58"},"CUSTOMERS")),"\n            ",h("div",{"style":"background: #FFFFFF; padding: 16px 18px"},h("span",{"style":"display: block; font-size: 30px; font-weight: 600"},"5"),h("span",{"style":"font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #5E5D58"},"K-MEANS SEGMENTS")),"\n            ",h("div",{"style":"background: #FFFFFF; padding: 16px 18px"},h("span",{"style":"display: block; font-size: 30px; font-weight: 600"},"0.995"),h("span",{"style":"font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #5E5D58"},"RANDOM FOREST R²")),"\n            ",h("div",{"style":"background: #FFFFFF; padding: 16px 18px"},h("span",{"style":"display: block; font-size: 30px; font-weight: 600"},"25–35"),h("span",{"style":"font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #5E5D58"},"HIGHEST-SPENDING AGE GROUP")),"\n          "),"\n        "),"\n\n        ",h("div",{"style":"display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 40px; align-items: start"},"\n          ",h("div",{"style":"display: flex; flex-direction: column; gap: 14px"},"\n            ",h("span",{"style":"font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #5E5D58"},"01 / THE FIVE SEGMENTS · CLICK ONE"),"\n            ",h("svg",{"viewBox":"0 0 560 380","width":"100%","role":"img","aria-label":"Customers plotted by income and spending score, coloured by segment","style":"display: block; overflow: visible; background: #F9F8F5; border-radius: 12px"},"\n              ",(A(L(s,"tGrid")).map(function(it){return (function(s){s["g"]=it;return ["\n                ",h("line",{"x1":L(s,"g.x1"),"x2":L(s,"g.x2"),"y1":L(s,"g.y1"),"y2":L(s,"g.y2"),"stroke":"#ECEAE4","stroke-width":"1"}),"\n                ",h("text",{"x":L(s,"g.tx"),"y":L(s,"g.ty"),"text-anchor":L(s,"g.anchor"),"font-family":"JetBrains Mono, monospace","font-size":"10","fill":"#5E5D58"},T(L(s,"g.label"))),"\n              "];})(Object.create(s));})),"\n              ",(A(L(s,"tPts")).map(function(it){return (function(s){s["p"]=it;return ["\n                ",h("circle",{"cx":L(s,"p.cx"),"cy":L(s,"p.cy"),"r":L(s,"p.r"),"fill":L(s,"p.fill"),"opacity":L(s,"p.op")}),"\n              "];})(Object.create(s));})),"\n              ",h("text",{"x":"300","y":"376","text-anchor":"middle","font-family":"JetBrains Mono, monospace","font-size":"10","fill":"#5E5D58"},"INCOME (£K) →"),"\n              ",h("text",{"x":"12","y":"20","font-family":"JetBrains Mono, monospace","font-size":"10","fill":"#5E5D58"},"SPENDING SCORE ↑"),"\n            "),"\n          "),"\n          ",h("div",{"style":"display: flex; flex-direction: column; gap: 10px"},"\n            ",(A(L(s,"tClusters")).map(function(it){return (function(s){s["c"]=it;return ["\n              ",h("button",{"type":"button","onclick":L(s,"c.pick"),"aria-pressed":L(s,"c.pressed"),"style":"display: grid; grid-template-columns: 14px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 12px 14px; border-radius: 12px; border: 1px solid "+T(L(s,"c.bd"))+"; background: "+T(L(s,"c.bg"))+"; font-family: inherit; text-align: left; cursor: pointer"},"\n                ",h("span",{"style":"width: 14px; height: 14px; border-radius: 50%; background: "+T(L(s,"c.color"))}),"\n                ",h("span",{"style":"font-size: 16px; font-weight: 500"},T(L(s,"c.name"))),"\n                ",h("span",{"style":"font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5E5D58"},T(L(s,"c.n"))),"\n              "),"\n            "];})(Object.create(s));})),"\n            ",h("div",{"style":"margin-top: 6px; padding: 16px 18px; border-radius: 12px; background: #111111; color: #F4F3EF; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px"},"\n              ",h("div",{},h("span",{"style":"display: block; font-size: 24px; font-weight: 600"},"£"+T(L(s,"tSel.rem"))+"k"),h("span",{"style":"font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #B9B7B0"},"AVG INCOME")),"\n              ",h("div",{},h("span",{"style":"display: block; font-size: 24px; font-weight: 600"},T(L(s,"tSel.spend"))),h("span",{"style":"font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #B9B7B0"},"AVG SPEND SCORE")),"\n              ",h("div",{},h("span",{"style":"display: block; font-size: 24px; font-weight: 600"},T(L(s,"tSel.loyalF"))),h("span",{"style":"font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #B9B7B0"},"AVG LOYALTY PTS")),"\n            "),"\n            ",h("p",{"style":"margin: 4px 0 0; font-size: 15px; line-height: 1.5; color: #2A2A28"},T(L(s,"tSel.note"))),"\n          "),"\n        "),"\n\n        ",h("div",{"style":"display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px; border-top: 1px solid #111111; padding-top: 28px"},"\n          ",h("div",{"style":"display: flex; flex-direction: column; gap: 12px"},"\n            ",h("span",{"style":"font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #5E5D58"},"02 / AVERAGE SPENDING SCORE BY AGE"),"\n            ",(A(L(s,"tAges")).map(function(it){return (function(s){s["a"]=it;return ["\n              ",h("div",{"style":"display: grid; grid-template-columns: 60px minmax(0, 1fr) 40px; gap: 10px; align-items: center"},"\n                ",h("span",{"style":"font-family: 'JetBrains Mono', monospace; font-size: 12px"},T(L(s,"a.b"))),"\n                ",h("span",{"style":"height: 18px; background: #F4F3EF; border-radius: 4px; overflow: hidden"},h("span",{"style":"display: block; height: 100%; width: "+T(L(s,"a.pct"))+"%; background: "+T(L(s,"a.bg"))+"; border-radius: 4px"})),"\n                ",h("span",{"style":"font-family: 'JetBrains Mono', monospace; font-size: 12px; text-align: right"},T(L(s,"a.spend"))),"\n              "),"\n            "];})(Object.create(s));})),"\n          "),"\n          ",h("div",{"style":"display: flex; flex-direction: column; gap: 12px"},"\n            ",h("span",{"style":"font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #5E5D58"},"WHAT I FOUND"),"\n            ",h("ul",{"style":"margin: 0; padding: 0 0 0 18px; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.5"},"\n              ",h("li",{},"Spending score and income are the strongest predictors of loyalty points. Age isn't a significant one."),"\n              ",h("li",{},"Together, age, income and spending score explain 84% of the variation in loyalty points (multiple linear regression, R² 0.84). A random forest tested on held-out customers does even better (R² 0.995)."),"\n              ",h("li",{},"High earners who spend little are the clearest opportunity: give them premium products to spend on."),"\n              ",h("li",{},"Review sentiment is mostly positive, but it flagged two products (IDs 9080 and 263) for a quality check."),"\n            "),"\n            ",h("a",{"href":"https://github.com/annievert123-byte/-data-portfolio/tree/main/turtle-games-customer-loyalty","target":"_blank","rel":"noopener","class":"av-ghost","style":"align-self: flex-start; margin-top: 6px; border: 1px solid #111111; color: #111111; text-decoration: none; padding: 12px 20px; border-radius: 999px; font-family: 'JetBrains Mono', monospace; font-size: 12px"},"NOTEBOOK, R SCRIPT + REPORT ↗"),"\n          "),"\n        "),"\n      "),"\n    "),"\n\n    ","\n    ",h("section",{"aria-label":"NHS appointments","style":"max-width: 1280px; margin: 0 auto; padding: 0 32px 48px"},"\n      ",h("article",{"style":"border: 1px solid #DAD8D1; border-radius: 20px; background: #FFFFFF; padding: 40px; display: flex; flex-direction: column; gap: 32px"},"\n        ",h("div",{"style":"display: flex; flex-direction: column; gap: 18px"},"\n          ",h("div",{"style":"display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #5E5D58"},h("span",{},h("span",{"style":"color: #2E3F8F"},"D-03")),h("span",{},"LSE · DA201 · INDIVIDUAL · PYTHON")),"\n          ",h("h2",{"style":"margin: 0; font-size: clamp(36px, 4.5vw, 60px); line-height: 0.95; letter-spacing: -0.04em; font-weight: 600"},"Is the NHS running out of room?"),"\n          ",h("p",{"style":"margin: 0; max-width: 760px; font-size: 19px; line-height: 1.45; color: #2A2A28"},"The NHS asked whether GP networks had enough staff and capacity, and how much of it was actually used. I cleaned and merged 30 months of appointment data to find out."),"\n          ",h("div",{"style":"display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1px; background: #DAD8D1; border: 1px solid #DAD8D1; border-radius: 14px; overflow: hidden"},"\n            ",h("div",{"style":"background: #FFFFFF; padding: 16px 18px"},h("span",{"style":"display: block; font-size: 30px; font-weight: 600"},"1.5M"),h("span",{"style":"font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #5E5D58"},"ROWS ACROSS 3 DATASETS")),"\n            ",h("div",{"style":"background: #FFFFFF; padding: 16px 18px"},h("span",{"style":"display: block; font-size: 30px; font-weight: 600; color: #FF4F1F"},"125%"),h("span",{"style":"font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #5E5D58"},"PEAK VS 2019 BASELINE")),"\n            ",h("div",{"style":"background: #FFFFFF; padding: 16px 18px"},h("span",{"style":"display: block; font-size: 30px; font-weight: 600"},"10 / 12"),h("span",{"style":"font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #5E5D58"},"MONTHS ABOVE BASELINE")),"\n            ",h("div",{"style":"background: #FFFFFF; padding: 16px 18px"},h("span",{"style":"display: block; font-size: 30px; font-weight: 600"},"Autumn"),h("span",{"style":"font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #5E5D58"},"BUSIEST SEASON")),"\n          "),"\n        "),"\n\n        ",h("div",{"style":"display: flex; flex-direction: column; gap: 14px"},"\n          ",h("div",{"style":"display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px"},h("span",{"style":"font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #5E5D58"},"01 / MONTHLY APPOINTMENTS AT GP PRACTICES VS THE 2019 BASELINE (24.2M)"),h("span",{"style":"font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5E5D58"},"HOVER A MONTH")),"\n          ",h("svg",{"viewBox":"0 0 900 300","width":"100%","role":"img","aria-label":"Monthly NHS appointments from January 2020 to June 2022 against the 2019 baseline","style":"display: block; overflow: visible"},"\n            ",(A(L(s,"nGrid")).map(function(it){return (function(s){s["g"]=it;return ["\n              ",h("line",{"x1":"40","x2":"896","y1":L(s,"g.y"),"y2":L(s,"g.y"),"stroke":"#ECEAE4","stroke-width":"1"}),"\n              ",h("text",{"x":"0","y":L(s,"g.ty"),"font-family":"JetBrains Mono, monospace","font-size":"10","fill":"#5E5D58"},T(L(s,"g.label"))),"\n            "];})(Object.create(s));})),"\n            ",h("line",{"x1":"40","x2":"896","y1":L(s,"nBaseY"),"y2":L(s,"nBaseY"),"stroke":"#111111","stroke-width":"1.5","stroke-dasharray":"6 5"}),"\n            ",h("text",{"x":"894","y":L(s,"nBaseTy"),"text-anchor":"end","font-family":"JetBrains Mono, monospace","font-size":"10","fill":"#111111"},"2019 BASELINE"),"\n            ",h("polyline",{"points":L(s,"nLine"),"fill":"none","stroke":"#2E3F8F","stroke-width":"2.5","stroke-linejoin":"round"}),"\n            ",(A(L(s,"nPts")).map(function(it){return (function(s){s["p"]=it;return ["\n              ",h("circle",{"cx":L(s,"p.x"),"cy":L(s,"p.y"),"r":L(s,"p.r"),"fill":L(s,"p.fill"),"stroke":"#FFFFFF","stroke-width":"1.5"}),"\n              ",h("rect",{"x":L(s,"p.hx"),"y":"0","width":L(s,"p.hw"),"height":"270","fill":"transparent","onmouseenter":L(s,"p.pick"),"style":"cursor: crosshair"}),"\n            "];})(Object.create(s));})),"\n            ",(A(L(s,"nYears")).map(function(it){return (function(s){s["y"]=it;return ["\n              ",h("text",{"x":L(s,"y.x"),"y":"292","font-family":"JetBrains Mono, monospace","font-size":"10","fill":"#5E5D58"},T(L(s,"y.l"))),"\n            "];})(Object.create(s));})),"\n          "),"\n          ",h("div",{"style":"display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: baseline; border-top: 1px solid #111111; padding-top: 12px"},"\n            ",h("span",{"style":"font-size: 24px; font-weight: 600; letter-spacing: -0.02em"},T(L(s,"nSel.label"))+": "+T(L(s,"nSel.v"))+"M appointments"),"\n            ",h("span",{"style":"font-family: 'JetBrains Mono', monospace; font-size: 12px; color: "+T(L(s,"nSel.color"))},T(L(s,"nSel.pct"))+"% OF BASELINE · ",h("span",{"style":"color: #FF4F1F"},"●")," SEP–NOV"),"\n          "),"\n        "),"\n\n        ",h("div",{"style":"display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px; border-top: 1px solid #111111; padding-top: 28px"},"\n          ",h("div",{"style":"display: flex; flex-direction: column; gap: 12px"},"\n            ",h("span",{"style":"font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #5E5D58"},"WHAT I FOUND"),"\n            ",h("ul",{"style":"margin: 0; padding: 0 0 0 18px; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.5"},"\n              ",h("li",{},"Autumn (September–November) runs hottest on volume, wait times and staff utilisation, peaking at 125% of the 2019 baseline."),"\n              ",h("li",{},"The NHS ran above that baseline in 10 of the last 12 months, so this is steady pressure, not the odd spike."),"\n              ",h("li",{},"Other practice staff have longer waits than GPs in every season."),"\n              ",h("li",{},"The Twitter data we were given was mostly about the US and Canada, so it couldn't tell us anything about UK patients. Spotting that was a finding in itself."),"\n            "),"\n          "),"\n          ",h("div",{"style":"display: flex; flex-direction: column; gap: 12px"},"\n            ",h("span",{"style":"font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #5E5D58"},"HOW I DID IT"),"\n            ",h("ul",{"style":"margin: 0; padding: 0 0 0 18px; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.5"},"\n              ",h("li",{},"Found missing values hiding as text (\"Unknown\", \"Unmapped\") and mapped them to proper nulls."),"\n              ",h("li",{},"Merged the regional and national datasets on ICB codes without duplicating records."),"\n              ",h("li",{},"Built a did-not-attend rate per location and a weighted average wait time from the booking bands."),"\n            "),"\n            ",h("a",{"href":"https://github.com/annievert123-byte/-data-portfolio/tree/main/nhs-appointment-analysis","target":"_blank","rel":"noopener","class":"av-ghost","style":"align-self: flex-start; margin-top: 6px; border: 1px solid #111111; color: #111111; text-decoration: none; padding: 12px 20px; border-radius: 999px; font-family: 'JetBrains Mono', monospace; font-size: 12px"},"NOTEBOOK + REPORT ↗"),"\n          "),"\n        "),"\n      "),"\n    "),"\n\n    ","\n    ",h("section",{"aria-label":"My listening","style":"max-width: 1280px; margin: 0 auto; padding: 0 32px 120px"},"\n      ",h("article",{"style":"border: 1px solid #111111; border-radius: 20px; background: #FF4F1F; color: #111111; padding: 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px; align-items: end"},"\n        ",h("div",{"style":"display: flex; flex-direction: column; gap: 16px"},"\n          ",h("span",{"style":"font-family: 'JetBrains Mono', monospace; font-size: 13px"},"D-04 · PERSONAL PROJECT"),"\n          ",h("h2",{"style":"margin: 0; font-size: clamp(36px, 4.5vw, 60px); line-height: 0.95; letter-spacing: -0.04em; font-weight: 600"},"My listening: genres, decades & vinyl picks"),"\n          ",h("p",{"style":"margin: 0; font-size: 18px; line-height: 1.45"},"A dashboard of my own music. It pulls 70 artists and tracks from my Spotify (top artists, most-played tracks, recent plays), tags each by genre and decade, weights the top ones higher, and turns it into record picks for my vinyl collection."),"\n        "),"\n        ",h("div",{"style":"display: flex; flex-direction: column; gap: 14px; align-items: flex-start"},"\n          ",h("span",{"style":"font-family: 'JetBrains Mono', monospace; font-size: 12px"},"SPOTIFY DATA → GENRE + DECADE TAGS → WEIGHTING → D3 CHARTS"),"\n          ",h("a",{"href":"/listening/","class":"av-ghost","style":"display: inline-flex; align-items: center; gap: 12px; min-height: 52px; box-sizing: border-box; padding: 0 24px; border-radius: 999px; background: #111111; color: #F4F3EF; text-decoration: none; font-size: 16px; font-weight: 500"},"Open the dashboard ↗"),"\n        "),"\n      "),"\n    "),"\n\n    ",h("button",{"type":"button","class":"av-next","onclick":L(s,"goFilm"),"data-cur":"NEXT","style":"width: 100%; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; padding: 48px 32px; border: 0; border-top: 1px solid #111111; background: #F4F3EF; color: #111111; font-family: inherit; text-align: left; cursor: pointer"},"\n      ",h("span",{"style":"font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.08em"},"NEXT SECTION"),"\n      ",h("span",{"style":"font-size: clamp(36px, 5vw, 72px); font-weight: 600; letter-spacing: -0.045em"},"03 Creative →"),"\n    "),"\n  "] : null),"\n\n  ",(L(s,"shotOpen") ? ["\n    ",h("div",{"role":"dialog","aria-modal":"true","aria-label":L(s,"shot.cap"),"style":"position: fixed; inset: 0; z-index: 150; background: rgba(17,17,17,0.96); color: #F4F3EF; display: flex; flex-direction: column"},"\n      ",h("div",{"style":"display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px 24px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.06em; color: #B9B7B0"},"\n        ",h("span",{},T(L(s,"shot.cap"))),"\n        ",h("button",{"type":"button","onclick":L(s,"closeShot"),"aria-label":"Close","style":"min-width: 44px; min-height: 44px; padding: 0 16px; background: transparent; border: 1px solid #5E5D58; border-radius: 999px; color: #F4F3EF; font-family: 'JetBrains Mono', monospace; font-size: 12px; cursor: pointer"},"CLOSE ✕"),"\n      "),"\n      ",h("div",{"style":"flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 0 24px 32px"},"\n        ",h("img",{"src":L(s,"shot.src"),"alt":L(s,"shot.alt"),"style":"max-width: min(92vw, 1400px); max-height: 82vh; object-fit: contain; display: block; border-radius: 8px"}),"\n      "),"\n    "),"\n  "] : null),"\n\n  ","\n  ",(L(s,"isFilm") ? ["\n    ",h("section",{"aria-label":"Film","style":"position: relative; max-width: 1280px; margin: 0 auto; padding: 72px 32px 0"},"\n      ",h("div",{"style":"display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.08em; color: #5E5D58"},"\n        ",h("span",{},"03 / CREATIVE — FILM PHOTOGRAPHY"),"\n        ",h("button",{"type":"button","onclick":L(s,"goHome"),"style":"min-height: 32px; padding: 0; border: 0; background: transparent; font-family: inherit; font-size: inherit; letter-spacing: inherit; color: #111111; cursor: pointer"},"← BACK TO INDEX"),"\n      "),"\n      ",h("h1",{"style":"margin: 32px 0 40px; font-size: clamp(56px, 9vw, 144px); line-height: 0.9; letter-spacing: -0.055em; font-weight: 600"},"Shot on film."),"\n      ",h("a",{"href":"/listening/","style":"display: inline-block; margin: -24px 0 40px; font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.06em; color: #111111"},"ALSO OFF THE CLOCK: WHAT I LISTEN TO ↗"),"\n      ",h("div",{"style":"background: #111111; color: #F4F3EF; border-radius: 20px; padding: 28px 0 24px; margin-bottom: 72px; display: flex; flex-direction: column; gap: 20px; overflow: hidden"},"\n        ",h("div",{"style":"display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 0 28px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.06em; color: #B9B7B0"},"\n          ",h("span",{},"ROLL 01 — "+T(L(s,"frameCount"))+" FRAMES · DRAG IT, FLING IT, CLICK A FRAME"),"\n          ",h("span",{"style":"display: flex; gap: 8px"},"\n            ",h("button",{"type":"button","class":"av-ghost-inv","onclick":L(s,"aPrev"),"aria-label":"Previous frame","style":"min-width: 44px; min-height: 40px; border: 1px solid #5E5D58; border-radius: 999px; background: transparent; color: #F4F3EF; font-family: inherit; cursor: pointer"},"←"),"\n            ",h("button",{"type":"button","class":"av-ghost-inv","onclick":L(s,"aNext"),"aria-label":"Next frame","style":"min-width: 44px; min-height: 40px; border: 1px solid #5E5D58; border-radius: 999px; background: transparent; color: #F4F3EF; font-family: inherit; cursor: pointer"},"→"),"\n            ",h("button",{"type":"button","class":"av-ghost-inv","onclick":L(s,"aShuffle"),"style":"min-height: 40px; padding: 0 16px; border: 1px solid #5E5D58; border-radius: 999px; background: transparent; color: #F4F3EF; font-family: inherit; font-size: 12px; cursor: pointer"},"SHUFFLE ROLL"),"\n          "),"\n        "),"\n        ",h("div",{"onpointerdown":L(s,"aDown"),"onpointermove":L(s,"aMove"),"onpointerup":L(s,"aUp"),"onpointercancel":L(s,"aUp"),"data-cur":L(s,"aCurLabel"),"style":"position: relative; height: 300px; cursor: grab; touch-action: pan-y; user-select: none"},"\n          ",h("div",{"style":"position: absolute; left: 0; top: 0; height: 100%; display: flex; flex-direction: column; justify-content: center; gap: 14px; transform: translateX("+T(L(s,"aOff"))+"px); will-change: transform"},"\n            ",h("div",{"class":"av-holes-lg","aria-hidden":"true","style":"height: 12px; width: "+T(L(s,"aTotal"))+"px"}),"\n            ",h("div",{"style":"display: flex; gap: 12px; height: 200px"},"\n              ",(A(L(s,"aFrames")).map(function(it){return (function(s){s["f"]=it;return ["\n                ",h("div",{"style":"flex: none; width: 300px; height: 200px; border-radius: 4px; overflow: hidden; background: #1C1C1A; opacity: "+T(L(s,"f.op"))+"; transform: scale("+T(L(s,"f.sc"))+"); transition: opacity 250ms, transform 250ms"},"\n                  ",h("img",{"src":L(s,"f.src"),"alt":L(s,"f.alt"),"draggable":"false","style":"width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none"}),"\n                "),"\n              "];})(Object.create(s));})),"\n            "),"\n            ",h("div",{"class":"av-holes-lg","aria-hidden":"true","style":"height: 12px; width: "+T(L(s,"aTotal"))+"px"}),"\n          "),"\n          ",h("div",{"aria-hidden":"true","style":"position: absolute; left: 50%; top: 18px; bottom: 18px; width: 1px; background: rgba(255,79,31,0.6)"}),"\n        "),"\n        ",h("div",{"style":"display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding: 0 28px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.06em"},"\n          ",h("span",{"style":"color: #FF4F1F"},"▸ FR "+T(L(s,"aCur.id"))+" · "+T(L(s,"aCur.place"))+" · "+T(L(s,"aCur.country"))),"\n          ",h("span",{"style":"color: #B9B7B0"},T(L(s,"aPos"))+" · ",h("a",{"href":"#archive","style":"color: #F4F3EF; text-decoration: none"},"ARCHIVE ↓")),"\n        "),"\n      "),"\n    "),"\n\n    ",h("section",{"id":"archive","style":"background: #111111; color: #F4F3EF"},"\n      ",h("div",{"style":"max-width: 1280px; margin: 0 auto; padding: 120px 32px 120px"},"\n        ",h("div",{"style":"display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 32px; margin-bottom: 40px"},"\n          ",h("h2",{"style":"margin: 0; font-size: clamp(40px, 6vw, 80px); line-height: 0.95; letter-spacing: -0.045em; font-weight: 600"},"The archive."),"\n          ",h("div",{"style":"display: flex; flex-direction: column; gap: 10px; min-width: 280px"},"\n            ",h("span",{"style":"font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #B9B7B0; letter-spacing: 0.06em"},"FRAMES BY COUNTRY — CLICK A BAR"),"\n            ",h("div",{"style":"display: flex; align-items: flex-end; gap: 6px; height: 120px; border-bottom: 1px solid #5E5D58"},"\n              ",(A(L(s,"regions")).map(function(it){return (function(s){s["r"]=it;return ["\n                ",h("button",{"type":"button","onclick":L(s,"r.pick"),"aria-label":"Show "+T(L(s,"r.label"))+", "+T(L(s,"r.count"))+" frames","data-cur":L(s,"r.cur"),"style":"width: 38px; min-height: 44px; height: 100%; padding: 0; border: 0; background: transparent; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 4px; cursor: pointer"},"\n                  ",h("span",{"style":"font-family: 'JetBrains Mono', monospace; font-size: 11px; color: "+T(L(s,"r.numFg"))},T(L(s,"r.count"))),"\n                  ",h("span",{"style":"display: block; width: 100%; height: "+T(L(s,"r.h"))+"px; border-radius: 3px 3px 0 0; background: "+T(L(s,"r.bar"))+"; transition: height 400ms, background 250ms"}),"\n                "),"\n              "];})(Object.create(s));})),"\n            "),"\n            ",h("div",{"style":"display: flex; gap: 6px"},"\n              ",(A(L(s,"regions")).map(function(it){return (function(s){s["r"]=it;return ["\n                ",h("span",{"style":"width: 38px; text-align: center; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #B9B7B0"},T(L(s,"r.short"))),"\n              "];})(Object.create(s));})),"\n            "),"\n          "),"\n        "),"\n\n        ",h("div",{"style":"display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; padding: 16px 0; border-top: 1px solid #33332F; border-bottom: 1px solid #33332F; margin-bottom: 32px"},"\n          ",h("div",{"style":"display: flex; flex-wrap: wrap; gap: 8px"},"\n            ",h("button",{"type":"button","class":"av-chip","onclick":L(s,"pickAll"),"style":"min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid #5E5D58; background: "+T(L(s,"allBg"))+"; color: "+T(L(s,"allFg"))+"; font-family: 'JetBrains Mono', monospace; font-size: 12px; cursor: pointer"},"ALL ("+T(L(s,"frameCount"))+")"),"\n            ",(A(L(s,"regions")).map(function(it){return (function(s){s["r"]=it;return ["\n              ",h("button",{"type":"button","class":"av-chip","onclick":L(s,"r.pick"),"style":"min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid #5E5D58; background: "+T(L(s,"r.chipBg"))+"; color: "+T(L(s,"r.chipFg"))+"; font-family: 'JetBrains Mono', monospace; font-size: 12px; cursor: pointer"},T(L(s,"r.label"))+" ("+T(L(s,"r.count"))+")"),"\n            "];})(Object.create(s));})),"\n          "),"\n          ",h("div",{"role":"group","aria-label":"View","style":"display: flex; border: 1px solid #5E5D58; border-radius: 999px; overflow: hidden"},"\n            ",h("button",{"type":"button","onclick":L(s,"setGrid"),"aria-pressed":L(s,"isGrid"),"style":"min-height: 40px; padding: 0 16px; border: 0; background: "+T(L(s,"gridBg"))+"; color: "+T(L(s,"gridFg"))+"; font-family: 'JetBrains Mono', monospace; font-size: 12px; cursor: pointer"},"GRID"),"\n            ",h("button",{"type":"button","onclick":L(s,"setStrip"),"aria-pressed":L(s,"isStrip"),"style":"min-height: 40px; padding: 0 16px; border: 0; background: "+T(L(s,"stripBg"))+"; color: "+T(L(s,"stripFg"))+"; font-family: 'JetBrains Mono', monospace; font-size: 12px; cursor: pointer"},"CONTACT STRIP"),"\n          "),"\n        "),"\n\n        ",(L(s,"isGrid") ? ["\n          ",h("div",{"class":"av-masonry"},"\n            ",(A(L(s,"shown")).map(function(it){return (function(s){s["p"]=it;return ["\n              ",h("button",{"type":"button","class":"av-tile","onclick":L(s,"p.open"),"aria-label":"Open frame "+T(L(s,"p.id"))+", "+T(L(s,"p.place")),"data-cur":"OPEN FR "+T(L(s,"p.id")),"style":"display: block; width: 100%; margin: 0 0 16px; padding: 0; border: 0; border-radius: 12px; background: #1C1C1A; position: relative; overflow: hidden; break-inside: avoid; cursor: pointer; text-align: left"},"\n                ",h("img",{"src":L(s,"p.src"),"alt":L(s,"p.alt"),"style":"width: 100%; height: auto; display: block"}),"\n                ",h("span",{"class":"av-meta","style":"position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 14px 12px; background: linear-gradient(transparent, rgba(17,17,17,0.85)); display: flex; justify-content: space-between; gap: 12px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.04em; color: #F4F3EF"},"\n                  ",h("span",{},"FR "+T(L(s,"p.id"))+" · "+T(L(s,"p.place"))),h("span",{},T(L(s,"p.country"))),"\n                "),"\n              "),"\n            "];})(Object.create(s));})),"\n          "),"\n        "] : null),"\n\n        ",(L(s,"isStrip") ? ["\n          ",h("div",{"style":"overflow-x: auto; padding-bottom: 12px"},"\n            ",h("div",{"style":"display: flex; flex-direction: column; gap: 10px; width: max-content; background: #1C1C1A; padding: 12px 0"},"\n              ",h("div",{"class":"av-sprockets","aria-hidden":"true","style":"height: 10px; width: 100%; opacity: 0.85"}),"\n              ",h("div",{"style":"display: flex; gap: 10px; padding: 0 10px"},"\n                ",(A(L(s,"shown")).map(function(it){return (function(s){s["p"]=it;return ["\n                  ",h("button",{"type":"button","class":"av-tile","onclick":L(s,"p.open"),"aria-label":"Open frame "+T(L(s,"p.id"))+", "+T(L(s,"p.place")),"data-cur":"OPEN FR "+T(L(s,"p.id")),"style":"position: relative; height: 300px; padding: 0; border: 0; background: #111111; overflow: hidden; cursor: pointer; flex: none"},"\n                    ",h("img",{"src":L(s,"p.src"),"alt":L(s,"p.alt"),"style":"height: 100%; width: auto; display: block"}),"\n                  "),"\n                "];})(Object.create(s));})),"\n              "),"\n              ",h("div",{"style":"display: flex; gap: 10px; padding: 4px 10px 0; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #FF4F1F; letter-spacing: 0.1em"},"\n                ",h("span",{},"▶ ROLL 01 · "+T(L(s,"shownCount"))+" FRAMES · "+T(L(s,"filterLabel"))),"\n              "),"\n              ",h("div",{"class":"av-sprockets","aria-hidden":"true","style":"height: 10px; width: 100%; opacity: 0.85"}),"\n            "),"\n          "),"\n        "] : null),"\n      "),"\n    "),"\n\n    ",h("button",{"type":"button","class":"av-next","onclick":L(s,"goMkt"),"data-cur":"NEXT","style":"width: 100%; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; padding: 48px 32px; border: 0; border-top: 1px solid #111111; background: #F4F3EF; color: #111111; font-family: inherit; text-align: left; cursor: pointer"},"\n      ",h("span",{"style":"font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.08em"},"BACK TO THE START"),"\n      ",h("span",{"style":"font-size: clamp(36px, 5vw, 72px); font-weight: 600; letter-spacing: -0.045em"},"01 Marketing →"),"\n    "),"\n  "] : null),"\n\n  ","\n  ",h("section",{"id":"contact","style":"background: #FF4F1F; color: #111111"},"\n    ",h("div",{"style":"max-width: 1280px; margin: 0 auto; padding: 120px 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 56px; align-items: end"},"\n      ",h("div",{},"\n        ",h("p",{"style":"margin: 0 0 28px; font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.08em"},"● OPEN TO MARKETING, BRAND AND ANALYTICS ROLES — SF OR REMOTE"),"\n        ",h("h2",{"style":"margin: 0; font-size: clamp(56px, 9vw, 140px); line-height: 0.9; letter-spacing: -0.055em; font-weight: 600"},"Let's talk."),"\n      "),"\n      ",h("div",{"style":"display: flex; flex-direction: column; gap: 12px; background: #FFFFFF; border-radius: 20px; padding: 28px"},"\n        ",h("a",{"href":"mailto:annie@vert.org","class":"av-ghost","style":"display: flex; justify-content: space-between; align-items: center; min-height: 56px; box-sizing: border-box; padding: 0 24px; background: #111111; color: #F4F3EF; border-radius: 999px; text-decoration: none; font-size: 18px; font-weight: 500"},h("span",{},"annie@vert.org"),h("span",{},"↗")),"\n        ",h("a",{"href":"https://www.linkedin.com/in/vert","target":"_blank","rel":"noopener","class":"av-ghost","style":"display: flex; justify-content: space-between; align-items: center; min-height: 56px; box-sizing: border-box; padding: 0 24px; border: 1px solid #111111; color: #111111; border-radius: 999px; text-decoration: none; font-size: 18px; font-weight: 500"},h("span",{},"LinkedIn"),h("span",{},"↗")),"\n        ",h("a",{"href":"https://github.com/annievert123-byte/-data-portfolio","target":"_blank","rel":"noopener","class":"av-ghost","style":"display: flex; justify-content: space-between; align-items: center; min-height: 56px; box-sizing: border-box; padding: 0 24px; border: 1px solid #111111; color: #111111; border-radius: 999px; text-decoration: none; font-size: 18px; font-weight: 500"},h("span",{},"GitHub"),h("span",{},"↗")),"\n      "),"\n    "),"\n  "),"\n\n  ",h("footer",{"style":"background: #111111; color: #B9B7B0"},"\n    ",h("div",{"style":"max-width: 1280px; margin: 0 auto; padding: 48px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px"},"\n      ",h("span",{"style":"position: relative; display: inline-flex; align-items: center; gap: 20px; padding: 34px 28px; border: 1px solid #33332F; border-radius: 10px; overflow: hidden; color: #F4F3EF"},"\n        ",h("span",{"class":"av-holes-lg","aria-hidden":"true","style":"position: absolute; left: 14px; right: 14px; top: 10px; height: 10px"}),"\n        ",h("span",{"class":"av-holes-lg","aria-hidden":"true","style":"position: absolute; left: 14px; right: 14px; bottom: 10px; height: 10px"}),"\n        ",h("span",{"style":"font-size: clamp(48px, 7vw, 88px); font-weight: 600; letter-spacing: -0.05em; line-height: 1"},"annie vert"),"\n        ",h("span",{"style":"font-family: 'JetBrains Mono', monospace; font-size: 16px; color: #FF4F1F"},"▸"+T(L(s,"frameNo"))),"\n      "),"\n      ",h("div",{"style":"display: flex; flex-wrap: wrap; align-items: center; gap: 28px; font-family: 'JetBrains Mono', monospace; font-size: 13px"},"\n        ",h("span",{},T(L(s,"footNote"))),"\n        ",h("button",{"type":"button","onclick":L(s,"goHome"),"style":"min-height: 44px; padding: 0; border: 0; background: transparent; color: #F4F3EF; font-family: inherit; font-size: inherit; cursor: pointer"},"INDEX ↑"),"\n      "),"\n    "),"\n  "),"\n\n  ",(L(s,"evOpen") ? ["\n    ",h("div",{"role":"dialog","aria-modal":"true","aria-label":L(s,"ev.cap"),"style":"position: fixed; inset: 0; z-index: 150; background: rgba(17,17,17,0.96); color: #F4F3EF; display: flex; flex-direction: column"},"\n      ",h("div",{"style":"display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px 24px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.06em; color: #B9B7B0"},"\n        ",h("span",{},T(L(s,"evCount"))),"\n        ",h("button",{"type":"button","onclick":L(s,"closeEv"),"aria-label":"Close","style":"min-width: 44px; min-height: 44px; padding: 0 16px; background: transparent; border: 1px solid #5E5D58; border-radius: 999px; color: #F4F3EF; font-family: 'JetBrains Mono', monospace; font-size: 12px; cursor: pointer"},"CLOSE ✕"),"\n      "),"\n      ",h("div",{"style":"flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; gap: 16px; padding: 0 16px"},"\n        ",h("button",{"type":"button","onclick":L(s,"prevEv"),"aria-label":"Previous photo","style":"flex: none; width: 52px; height: 52px; border-radius: 50%; background: transparent; border: 1px solid #5E5D58; color: #F4F3EF; font-size: 20px; cursor: pointer"},"←"),"\n        ",h("img",{"src":L(s,"ev.src"),"alt":L(s,"ev.alt"),"style":"max-width: min(80vw, 1100px); max-height: 76vh; object-fit: contain; display: block; border-radius: 8px"}),"\n        ",h("button",{"type":"button","onclick":L(s,"nextEv"),"aria-label":"Next photo","style":"flex: none; width: 52px; height: 52px; border-radius: 50%; background: transparent; border: 1px solid #5E5D58; color: #F4F3EF; font-size: 20px; cursor: pointer"},"→"),"\n      "),"\n      ",h("div",{"style":"display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; padding: 20px 24px 28px; border-top: 1px solid #33332F"},"\n        ",h("span",{"style":"font-size: 26px; font-weight: 600; letter-spacing: -0.02em"},T(L(s,"ev.cap"))),"\n        ",h("span",{"style":"font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.06em; color: #B9B7B0; align-self: center"},T(L(s,"evTitle"))),"\n      "),"\n    "),"\n  "] : null),"\n\n  ",(L(s,"lbOpen") ? ["\n    ",h("div",{"role":"dialog","aria-modal":"true","aria-label":"Frame "+T(L(s,"lb.id")),"style":"position: fixed; inset: 0; z-index: 150; background: rgba(17,17,17,0.96); color: #F4F3EF; display: flex; flex-direction: column"},"\n      ",h("div",{"style":"display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px 24px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.06em; color: #B9B7B0"},"\n        ",h("span",{},"FR "+T(L(s,"lb.id"))+" / "+T(L(s,"frameCount"))),"\n        ",h("button",{"type":"button","onclick":L(s,"closeLb"),"aria-label":"Close","style":"min-width: 44px; min-height: 44px; padding: 0 16px; background: transparent; border: 1px solid #5E5D58; border-radius: 999px; color: #F4F3EF; font-family: 'JetBrains Mono', monospace; font-size: 12px; cursor: pointer"},"CLOSE ✕"),"\n      "),"\n      ",h("div",{"style":"flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; gap: 16px; padding: 0 16px"},"\n        ",h("button",{"type":"button","onclick":L(s,"prevLb"),"aria-label":"Previous frame","style":"flex: none; width: 52px; height: 52px; border-radius: 50%; background: transparent; border: 1px solid #5E5D58; color: #F4F3EF; font-size: 20px; cursor: pointer"},"←"),"\n        ",h("img",{"src":L(s,"lb.src"),"alt":L(s,"lb.alt"),"style":"max-width: min(80vw, 1100px); max-height: 72vh; object-fit: contain; display: block; border-radius: 8px; box-shadow: 0 40px 80px rgba(0,0,0,0.5)"}),"\n        ",h("button",{"type":"button","onclick":L(s,"nextLb"),"aria-label":"Next frame","style":"flex: none; width: 52px; height: 52px; border-radius: 50%; background: transparent; border: 1px solid #5E5D58; color: #F4F3EF; font-size: 20px; cursor: pointer"},"→"),"\n      "),"\n      ",h("div",{"style":"display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; padding: 20px 24px 28px; border-top: 1px solid #33332F"},"\n        ",h("span",{"style":"font-size: 26px; font-weight: 600; letter-spacing: -0.02em"},T(L(s,"lb.place"))),"\n        ",h("span",{"style":"font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.06em; color: #B9B7B0; align-self: center"},T(L(s,"lb.country"))+" · "+T(L(s,"lb.orient"))+" · FILM"),"\n      "),"\n    "),"\n  "] : null),"\n\n  ",(L(s,"xhOn") ? ["\n    \n  "] : null),"\n\n"),"\n"];}
+var PROPS = {"startSection":"home"};
+class App extends preact.Component {
+  constructor() { super(); this.logic = new Component(PROPS); this.logic.__app = this; }
+  componentDidMount() { if (this.logic.componentDidMount) this.logic.componentDidMount(); }
+  componentWillUnmount() { if (this.logic.componentWillUnmount) this.logic.componentWillUnmount(); }
+  render() { return RENDER(this.logic.renderVals ? this.logic.renderVals() : {}); }
+}
+preact.render(h(App, null), document.getElementById('dc-root'));
+
+</script>
 </body>
 </html>
