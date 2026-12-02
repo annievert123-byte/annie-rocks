@@ -233,7 +233,6 @@ ul.lx-rank { list-style: none; padding: 0; }
     <div class="lx-card">
       <p class="lx-kpi-label">Artists &amp; tracks analysed</p>
       <div class="lx-kpi-val" data-draw="kpi-items">—</div>
-      <p class="lx-kpi-note">My Spotify top artists, most-played and recent tracks, followed artists and all of Anytime Vibe</p>
     </div>
     <div class="lx-card">
       <p class="lx-kpi-label">Top genre</p>
@@ -343,7 +342,7 @@ ul.lx-rank { list-style: none; padding: 0; }
 
   <details id="method">
     <summary>How this was worked out</summary>
-    <p>Spotify gives artists and tracks but no genres or release dates, so each one was tagged with a broad genre, a style and the decade its music comes from (for artists, the decade of their core catalogue). Top artists and most-played tracks count 3×, because they say more about long-run taste; recently played tracks, followed artists and each of the 119 songs on the Anytime Vibe playlist count 1×. Spotify only returns about 20 items per question (top artists, top tracks, recent plays, followed artists); Anytime Vibe was read from its playlist page. Liked Songs couldn't be read item by item, and one artist is left out because they couldn't be placed. Tracks that couldn't be identified with confidence are marked "Unconfirmed", and those without a confirmed release date count toward genres but not decades. Countries, the genre lessons, the family tree and the liner notes were written with Claude, based on general music history; map outlines come from Natural Earth via world-atlas. Listening data is a snapshot from 28 November 2026.</p>
+    <p>Spotify gives artists and tracks but no genres or release dates, so each one was tagged with a broad genre, a style and the decade its music comes from (for artists, the decade of their core catalogue). Top artists and most-played tracks count 3×, because they say more about long-run taste; recently played tracks, followed artists, each of the 119 songs on the Anytime Vibe playlist and each of my 777 Liked Songs count 1×. Spotify only returns about 20 items per question (top artists, top tracks, recent plays, followed artists); Anytime Vibe and Liked Songs were read from their playlist pages. Plenty of the liked songs are deep cuts, reissues and compilation tracks, so their tags are a best guess: songs whose artist's home country couldn't be placed are left off the map, and those without a confident release decade count toward genres but not decades. Countries, the genre lessons, the family tree and the liner notes were written with Claude, based on general music history; map outlines come from Natural Earth via world-atlas. Listening data is a snapshot from 2 December 2026.</p>
   </details>
   </section>
 </div>
@@ -821,7 +820,7 @@ dash.draw('tracks', (tb) => {
   const L = dash.data('listening');
   tb.replaceChildren();
   if (L.status !== 'ok') { const tr = tb.insertRow(); const td = tr.insertCell(); td.colSpan = 7; td.textContent = '—'; return; }
-  const order = { 'Top artist': 0, 'Most-played track': 1, 'Recently played': 2, 'Followed artist': 3, 'Anytime Vibe': 4 };
+  const order = { 'Top artist': 0, 'Most-played track': 1, 'Recently played': 2, 'Followed artist': 3, 'Anytime Vibe': 4, 'Liked Songs': 5 };
   L.data.filter(window.LX.match).sort((a, b) => order[a.kind] - order[b.kind] || +a.id - +b.id).forEach((r) => {
     const tr = tb.insertRow();
     ['item', 'artist', 'kind', 'genre', 'style', 'decade', 'country'].forEach((f) => { tr.insertCell().textContent = r[f] ?? ''; });
