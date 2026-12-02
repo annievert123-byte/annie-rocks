@@ -219,7 +219,6 @@ ul.lx-rank { list-style: none; padding: 0; }
   <div class="lx-bar" id="selection" hidden>
     <span>Showing:</span> <b data-draw="sel-label">—</b>
     <button class="lx-btn" type="button" id="clear-sel" disabled>Clear selection</button>
-    <span class="lx-empty">Pick a genre or decade on the Overview charts to filter the lessons and data pages too.</span>
   </div>
 
   <section class="lx-page" id="overview" hidden>
@@ -274,7 +273,7 @@ ul.lx-rank { list-style: none; padding: 0; }
   <section class="lx-page" id="where" hidden>
   <section class="lx-card" id="map-card">
     <h2 class="lx-h">Where the music comes from</h2>
-    <p class="lx-sub">Weighted listening by the country each artist comes from. Click a country to see who's from there.</p>
+    <p class="lx-sub">Weighted listening by the country each artist comes from.</p>
     <div class="lx-map-wrap">
       <div class="lx-chart lx-map" data-draw="world-map"></div>
       <div class="lx-map-side" data-draw="country-list"></div>
@@ -285,7 +284,7 @@ ul.lx-rank { list-style: none; padding: 0; }
   <section class="lx-page" id="family" hidden>
   <section class="lx-card" id="tree-card">
     <h2 class="lx-h">Family tree of the genres</h2>
-    <p class="lx-sub">How the styles I play grew out of each other. Each dot sits where the style took off; bigger dots are ones I play more. Click a dot for details and its lesson.</p>
+    <p class="lx-sub">How the styles I play grew out of each other. Each dot sits where the style took off; bigger dots are ones I play more.</p>
     <div class="lx-tree-scroll"><div class="lx-chart lx-tree" data-draw="tree"></div></div>
     <div class="lx-tree-detail" data-draw="tree-detail"></div>
   </section>
@@ -294,7 +293,7 @@ ul.lx-rank { list-style: none; padding: 0; }
   <section class="lx-page" id="learn" hidden>
   <section class="lx-card" id="lessons-card">
     <h2 class="lx-h">Genre lessons</h2>
-    <p class="lx-sub">A short guide to each part of my taste: where it came from, what to listen for, my own tracks as examples, and three records to start with. Picking a genre on the Overview page filters these.</p>
+    <p class="lx-sub">A short guide to each part of my taste: where it came from, what to listen for, my own tracks as examples, and three records to start with.</p>
     <div class="lx-lessons" data-draw="lessons"></div>
   </section>
   </section>
@@ -763,7 +762,7 @@ dash.draw('tree-detail', (el) => {
   const T = dash.data('tree'), TW = dash.data('tree_weights');
   el.replaceChildren();
   const sel = window.LX.treeSel;
-  if (!sel || T.status !== 'ok' || TW.status !== 'ok' || !TW.data) { const p = document.createElement('p'); p.className = 'lx-empty'; p.textContent = 'Click a style to see where it came from and what it led to.'; el.appendChild(p); return; }
+  if (!sel || T.status !== 'ok' || TW.status !== 'ok' || !TW.data) { const p = document.createElement('p'); p.className = 'lx-empty'; p.textContent = ''; el.appendChild(p); return; }
   const n = T.data.find((d) => d.nid === sel); if (!n) return;
   const byId = new Map(T.data.map((d) => [d.nid, d]));
   const w = TW.data.find((d) => d.nid === sel) || { weight: 0, items: 0 };
@@ -1008,7 +1007,7 @@ dash.draw('turntable', (el) => {
   });
 
   const note = document.createElement('p'); note.className = 'lx-tt-note';
-  note.textContent = 'Pick a record and drop the needle to play it right here through Spotify. If you\'re logged in to Spotify in this browser you\'ll hear full tracks; otherwise Spotify plays 30-second previews. Grab the record and drag it to scratch.';
+  note.textContent = 'Records play through Spotify. If you\'re logged in to Spotify in this browser you\'ll hear full tracks; otherwise Spotify plays 30-second previews.';
   side.append(lcd, ctl, list, note);
   el.append(deck, side);
 });

@@ -109,7 +109,7 @@ class Component extends DCLogic {
         index: '0' + (i + 1),
         label: 'Spin ' + p.name + ' and show the bio',
         deg: frame * 10,
-        readout: on ? ('FRAME ' + String(Math.min(shown, 36)).padStart(2, '0') + '/36 · ' + String(Math.min(frame * 10, 360)).padStart(3, '0') + '°') : 'HOVER TO SPIN',
+        readout: on ? ('FRAME ' + String(Math.min(shown, 36)).padStart(2, '0') + '/36 · ' + String(Math.min(frame * 10, 360)).padStart(3, '0') + '°') : 'FRAME 00/36 · 000°',
         progress: Math.round((Math.min(frame, 36) / 36) * 100),
         bioOpacity: done ? 1 : 0,
         bioShift: done ? 0 : 8,
@@ -125,7 +125,7 @@ class Component extends DCLogic {
       xhX: xs.xhX,
       xhY: xs.xhY,
       xhLink: xs.xhLink,
-      xhCoords: 'X ' + String(Math.round(xs.xhX)).padStart(4, '0') + '  Y ' + String(Math.round(xs.xhY)).padStart(4, '0') + (xs.xhLink ? '  · CLICK' : '')
+      xhCoords: 'X ' + String(Math.round(xs.xhX)).padStart(4, '0') + '  Y ' + String(Math.round(xs.xhY)).padStart(4, '0') + ''
     };
   }
 }
