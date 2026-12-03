@@ -60,7 +60,7 @@ a{color:#111111}a:hover{color:#5E5D58}
 @media (max-width:860px){.av-masonry{column-count:2}.av-3col{grid-template-columns:1fr}.av-work-grid{grid-template-columns:44px minmax(0,1fr) 48px}.av-hide-sm{display:none !important}}
 @media (max-width:640px){a.av-ease,.av-pad{padding:24px !important;gap:24px !important}.av-scale{transform:scale(.46)}.av-masonry{column-count:1}}
 @media (prefers-reduced-motion: reduce){.av-spin,.av-track,.av-blink,.av-dot{animation:none}}
-@media (pointer: fine){.av-xh,.av-xh *{cursor:none !important}}
+@media (pointer: fine){body,body *{cursor:url(/cursors/arrow.svg) 1 0,auto !important}body a,body a *,body button,body button *,body [role=button],body summary,body select,body label{cursor:url(/cursors/hand.svg) 9 0,pointer !important}body input[type=text],body input[type=email],body textarea{cursor:text !important}}
 </style>
 
 </head>
@@ -880,7 +880,7 @@ class Component extends DCLogic {
       evTitle: ((this.W[this.evRow] || {}).title || '').toUpperCase(),
       closeEv: this.closeEv, prevEv: this.prevEv, nextEv: this.nextEv,
       closeLb: this.closeLb, prevLb: this.prevLb, nextLb: this.nextLb,
-      xhOn: this.state.xhOn, xhX: this.state.xhX, xhY: this.state.xhY,
+      xhOn: false, xhX: this.state.xhX, xhY: this.state.xhY,
       xhRing: this.state.xhLink ? 3.5 : 1,
       xhLabel: this.state.xhLabel || ('X ' + String(Math.round(this.state.xhX)).padStart(4, '0') + '  Y ' + String(Math.round(this.state.xhY)).padStart(4, '0'))
     };
