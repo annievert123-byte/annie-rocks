@@ -203,7 +203,7 @@ ul.lx-rank { list-style: none; padding: 0; }
 <div class="lx">
   <nav class="lx-nav" id="site-nav" aria-label="Pages">
     <span class="lx-brandrow">
-      <a class="lx-brand" href="/" aria-label="Back to Annie Vert's portfolio"><span class="lx-brand-holes t" aria-hidden="true"></span><span class="lx-brand-holes b" aria-hidden="true"></span>listening room<span class="lx-brand-fr">▸33⅓</span></a>
+      <a class="lx-brand" href="/" aria-label="annie vert, back to the portfolio"><canvas id="lx-logo" width="171" height="21" aria-hidden="true" style="display:block;width:171px;height:21px;image-rendering:pixelated"></canvas></a>
       <a class="lx-home" href="/">← ANNIE.ROCKS</a>
     </span>
     <div class="lx-nav-links">
@@ -1083,5 +1083,13 @@ dash.draw('turntable', (el) => {
 }
 </script>
 <script src="https://open.spotify.com/embed/iframe-api/v1" async></script>
+<script>
+(function () {
+  var G = { a: ['00000','00000','01110','00001','01111','10001','01111'], n: ['00000','00000','10110','11001','10001','10001','10001'], i: ['00100','00000','01100','00100','00100','00100','01110'], e: ['00000','00000','01110','10001','11111','10000','01110'], v: ['00000','00000','10001','10001','10001','01010','00100'], r: ['00000','00000','10110','11001','10000','10000','10000'], t: ['01000','01000','11100','01000','01000','01001','00110'], ' ': ['000','000','000','000','000','000','000'] };
+  var cv = document.getElementById('lx-logo'); if (!cv) return;
+  var ctx = cv.getContext('2d'); ctx.fillStyle = '#111111'; ctx.fillRect(0, 0, cv.width, cv.height);
+  var x = 0; 'annie vert'.split('').forEach(function (ch) { var g = G[ch]; g.forEach(function (row, r) { row.split('').forEach(function (v, c) { if (v === '1') { ctx.fillStyle = (ch === 'i' && r === 0) ? '#FF4F1F' : '#F4F3EF'; ctx.fillRect((x + c) * 3, r * 3, 3, 3); } }); }); x += g[0].length + 1; });
+})();
+</script>
 </body>
 </html>
