@@ -25,7 +25,18 @@
     '.avp-sp{position:absolute;left:0;bottom:100%;width:300px;height:80px;opacity:0;pointer-events:none;overflow:hidden}',
     '.avp button:focus-visible,.avp a:focus-visible{outline:2px solid #FF4F1F;outline-offset:2px}',
     '@media (max-width:900px){.avp-recs{display:none}.avp-in{gap:12px;padding:8px 14px}.avp canvas{width:76px;height:52px}.avp-now{flex:1 1 auto}.avp-link{padding:0 14px}.avp-link .avp-long{display:none}}',
-    '@media (max-width:420px){.avp-t{font-size:16px}.avp-play{padding:0 16px}}'
+    '@media (max-width:420px){.avp-t{font-size:16px}.avp-play{padding:0 16px}}',
+    '.avp{transition:transform .35s ease}',
+    '.avp.avp-off{transform:translateY(115%);pointer-events:none}',
+    '.avp-min{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid #3D3B36;background:transparent;color:#F4F3EF;font:500 18px/1 "Inter Tight",sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center}',
+    '.avp-min:hover{background:#F4F3EF;color:#111111}',
+    '.avp-mini{position:fixed;left:20px;bottom:20px;z-index:100;width:60px;height:60px;padding:0;border-radius:50%;border:2px solid #111111;cursor:pointer;background:radial-gradient(circle,#FF4F1F 0 7px,#111111 7.5px 9px,#FF4F1F 9.5px 15px,#111111 15.5px) ;box-shadow:3px 3px 0 #111111;transition:transform .2s,opacity .3s}',
+    '.avp-mini::after{content:"";position:absolute;left:50%;top:6px;width:2px;height:10px;margin-left:-1px;background:#3D3B36;border-radius:1px}',
+    '.avp-mini.spin{animation:avp-spin 1.8s linear infinite}',
+    '.avp-mini[hidden]{display:none}',
+    '.avp-mini:focus-visible{outline:2px solid #FF4F1F;outline-offset:3px}',
+    '@keyframes avp-spin{to{transform:rotate(360deg)}}',
+    '@media (prefers-reduced-motion:reduce){.avp-mini.spin{animation:none}.avp{transition:none}}'
   ].join('\n');
   document.head.appendChild(css);
 
@@ -35,11 +46,26 @@
     '<div class="avp-now"><span class="avp-st">PICK A RECORD</span><span class="avp-t">—</span><span class="avp-a"></span></div>' +
     '<button type="button" class="avp-play" aria-pressed="false">▶ Play</button>' +
     '<div class="avp-recs" role="list" aria-label="Records"></div>' +
-    '<a class="avp-link" href="/listening/"><span class="avp-long">The Listening Room&nbsp;</span>→</a></div>' +
+    '<a class="avp-link" href="/listening/"><span class="avp-long">The Listening Room&nbsp;</span>→</a>' +
+    '<button type="button" class="avp-min" aria-label="Hide the record player" title="Hide">▾</button></div>' +
     '<div class="avp-sp" aria-hidden="true"><div id="avp-embed"></div></div>';
   document.body.appendChild(bar);
-  var pad = function () { document.body.style.paddingBottom = bar.offsetHeight + 'px'; };
-  pad(); window.addEventListener('resize', pad);
+  var mini = document.createElement('button');
+  mini.type = 'button'; mini.className = 'avp-mini'; mini.setAttribute('aria-label', 'Show the record player'); mini.title = 'Records';
+  document.body.appendChild(mini);
+  var off = false;
+  try { off = localStorage.getItem('avp-off') === '1'; } catch (e) {}
+  var pad = function () { document.body.style.paddingBottom = off ? '0px' : bar.offsetHeight + 'px'; };
+  function setOff(v) {
+    off = v; bar.classList.toggle('avp-off', off); mini.hidden = !off;
+    bar.setAttribute('aria-hidden', off ? 'true' : 'false');
+    try { localStorage.setItem('avp-off', off ? '1' : '0'); } catch (e) {}
+    pad();
+  }
+  setOff(off);
+  bar.querySelector('.avp-min').addEventListener('click', function () { setOff(true); mini.focus(); });
+  mini.addEventListener('click', function () { setOff(false); });
+  window.addEventListener('resize', pad);
 
   var cv = bar.querySelector('canvas'), stEl = bar.querySelector('.avp-st'), tEl = bar.querySelector('.avp-t'), aEl = bar.querySelector('.avp-a');
   var playBtn = bar.querySelector('.avp-play'), list = bar.querySelector('.avp-recs');
@@ -54,6 +80,7 @@
     stEl.textContent = T.playing ? 'NOW SPINNING' : 'PICK A RECORD';
     playBtn.textContent = T.playing ? '❚❚ Pause' : '▶ Play';
     playBtn.setAttribute('aria-pressed', T.playing ? 'true' : 'false');
+    mini.classList.toggle('spin', !!T.playing);
     var gi = Math.max(0, G.indexOf(r.genre)); T.color = COLORS[gi % COLORS.length];
     [].forEach.call(list.children, function (b, i) { b.classList.toggle('on', i === cur); b.setAttribute('aria-pressed', i === cur ? 'true' : 'false'); });
   }
