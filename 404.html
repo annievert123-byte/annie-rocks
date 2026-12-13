@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found — Annie Vert</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;background:#F4F3EF;color:#111111;font-family:'Inter Tight',system-ui,sans-serif}
+@media (pointer: fine){body,body *{cursor:url(/cursors/arrow.svg) 1 0,auto !important}body a,body a *,body button,body button *,body #av-game{cursor:url(/cursors/hand.svg) 9 0,pointer !important}}
+.wrap{max-width:1280px;margin:0 auto;padding:0 32px;box-sizing:border-box}
+header{border-bottom:1px solid #DAD8D1}
+header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;padding-top:14px;padding-bottom:14px}
+.brand{display:inline-flex;align-items:center;height:44px;padding:0 14px;background:#111111;border-radius:6px}
+.mono{font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.08em}
+.pill{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;text-decoration:none;font-size:15px;font-weight:500;box-sizing:border-box}
+.pill.hot{background:#FF4F1F;color:#111111}
+.pill.line{border:1px solid #C9C7C0;color:#111111}
+.pill.line:hover{border-color:#111111}
+h1{margin:28px 0 0;font-size:clamp(48px,8vw,120px);line-height:.92;letter-spacing:-.05em;font-weight:600}
+.lede{margin:28px 0 0;max-width:620px;font-size:clamp(19px,1.8vw,24px);line-height:1.4;letter-spacing:-.01em}
+#av-game{display:block;width:100%;height:auto;image-rendering:pixelated;touch-action:manipulation;outline:none}
+#av-game:focus-visible{box-shadow:0 0 0 2px #FF4F1F}
+@media (max-width:640px){.wrap{padding:0 20px}}
+</style>
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="annie vert, home"><canvas id="av-logo" width="171" height="21" aria-hidden="true" style="display:block;width:171px;height:21px;image-rendering:pixelated"></canvas></a>
+    <a class="pill line" href="/">← Back to annie.rocks</a>
+  </div>
+</header>
+<main class="wrap" style="padding-top:88px;padding-bottom:96px">
+  <p class="mono" style="margin:0;color:#5E5D58">ERROR 404</p>
+  <h1>This page<br>doesn't exist.</h1>
+  <p class="lede">The link might be wrong, or the page has moved. Have a quick run around San Francisco while you're here.</p>
+  <div style="margin-top:56px">
+    <canvas id="av-game" tabindex="0" width="400" height="40" role="img" aria-label="A tiny pixel game: Annie runs through San Francisco jumping cones, Waymos and Golden Gate towers, over hills, without jumping into the fog"></canvas>
+    <p class="mono" style="margin:12px 0 0;font-size:11px;letter-spacing:.06em;color:#8C8A83">SPACE / TAP TO JUMP · DON'T JUMP INTO THE FOG</p>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:56px">
+    <a class="pill hot" href="/">Homepage</a>
+    <a class="pill line" href="/#marketing">Marketing</a>
+    <a class="pill line" href="/#data">Data</a>
+    <a class="pill line" href="/#creative">Creative</a>
+    <a class="pill line" href="/#about">About</a>
+  </div>
+</main>
+<script>
+(function () {
+  var G = { a: ['00000','00000','01110','00001','01111','10001','01111'], n: ['00000','00000','10110','11001','10001','10001','10001'], i: ['00100','00000','01100','00100','00100','00100','01110'], e: ['00000','00000','01110','10001','11111','10000','01110'], v: ['00000','00000','10001','10001','10001','01010','00100'], r: ['00000','00000','10110','11001','10000','10000','10000'], t: ['01000','01000','11100','01000','01000','01001','00110'], ' ': ['000','000','000','000','000','000','000'] };
+  var cv = document.getElementById('av-logo'); if (!cv) return;
+  var ctx = cv.getContext('2d'); ctx.fillStyle = '#111111'; ctx.fillRect(0, 0, cv.width, cv.height);
+  var x = 0; 'annie vert'.split('').forEach(function (ch) { var g = G[ch]; g.forEach(function (row, r) { row.split('').forEach(function (v, c) { if (v === '1') { ctx.fillStyle = (ch === 'i' && r === 0) ? '#FF4F1F' : '#F4F3EF'; ctx.fillRect((x + c) * 3, r * 3, 3, 3); } }); }); x += g[0].length + 1; });
+})();
+(function () {
+  var self = {};
+  (function () {
+    const K = '#111111', O = '#FF4F1F', BG = '#F4F3EF', GR = '#8C8A83';
+    const spr = (rows) => ({ rows, w: rows[0].length, h: rows.length });
+    const top = ['..KKK..', '.KKKKK.', '.OOKOO.', '.KKKKK.', 'KK.K.KK', 'K.KKK.K', '..KKK..', '..KKK..'];
+    const run = [spr(top.concat(['.K...K.', 'K.....K'])), spr(top.concat(['..K.K..', '..K.K..'])), spr(top.concat(['.K..K..', '.K...K.']))];
+    const OB = {
+      cone: spr(['..K..', '..K..', '.KKK.', '.K.K.', '.KKK.', 'KKKKK']),
+      waymo: spr(['....KK.....', '..KKKKKK...', '.K..K...K..', 'KKKKKKKKKKK', 'KKKKKKKKKKK', '.KK....KK..']),
+      tower: spr(['K...K', 'KKKKK', 'K...K', 'K...K', 'KKKKK', 'K...K', 'K...K', 'K...K', 'K...K', 'KKKKK']),
+      fog: spr(['...KKK.....', '.KK...KKK..', 'K.........K', '.KKKKKKKKK.'])
+    };
+    const F = {
+      '0': '111101101101111', '1': '010110010010111', '2': '111001111100111', '3': '111001111001111', '4': '101101111001001',
+      '5': '111100111001111', '6': '111100111101111', '7': '111001001001001', '8': '111101111101111', '9': '111101111001111',
+      A: '010101111101101', C: '111100100100111', E: '111100110100111', G: '111100101101111', H: '101101111101101',
+      I: '111010010010111', M: '101111111101101', O: '111101101101111', P: '111101111100100', R: '110101110101101',
+      S: '111100111001111', T: '111010010010010', V: '101101101101010', ' ': '000000000000000'
+    };
+    const text = (g, str, x, y, col) => {
+      g.fillStyle = col;
+      for (let i = 0; i < str.length; i++) {
+        const f = F[str[i]] || F[' '];
+        for (let k = 0; k < 15; k++) if (f[k] === '1') g.fillRect(x + i * 4 + (k % 3), y + ((k / 3) | 0), 1, 1);
+      }
+    };
+    const draw = (g, s, x, y) => {
+      const xi = Math.round(x), yi = Math.round(y);
+      for (let r = 0; r < s.h; r++) for (let c = 0; c < s.w; c++) {
+        const ch = s.rows[r][c]; if (ch === '.') continue;
+        g.fillStyle = ch === 'O' ? O : K; g.fillRect(xi + c, yi + r, 1, 1);
+      }
+    };
+    const H = 40, GY = 35, PX = 14, SCALE = (window.innerWidth || 1000) < 700 ? 3 : 4;
+    let UW = 400;
+    const st = { mode: 'idle', t: 0, x: 0, speed: 0, y: GY - 10, vy: 0, ground: true, obs: [], hills: [], next: 0, nextHill: 0, score: 0, hi: 0 };
+    try { st.hi = parseInt(localStorage.getItem('av-game-hi') || '0', 10) || 0; } catch (e) {}
+    
+    const cv = () => document.getElementById('av-game');
+    const hillAt = (x) => {
+      let h = 0;
+      for (const hl of st.hills) { const u = (x - hl.x) / hl.w; if (u > 0 && u < 1) h = Math.max(h, hl.h * (0.5 - 0.5 * Math.cos(u * Math.PI * 2))); }
+      return h;
+    };
+    const floorAt = (x) => Math.round(GY - hillAt(x));
+    const reset = () => {
+      Object.assign(st, { mode: 'run', t: 0, x: 0, speed: 62, vy: 0, ground: true, obs: [], hills: [], next: 90, nextHill: 200, score: 0 });
+      st.y = floorAt(PX + 3) - 10;
+    };
+    const act = () => {
+      if (st.mode !== 'run') { reset(); return; }
+      if (st.ground) { st.vy = -92; st.ground = false; }
+    };
+    const onScreen = () => { const c = cv(); if (!c) return false; const b = c.getBoundingClientRect(); return b.bottom > 0 && b.top < (window.innerHeight || 0) && b.width > 0; };
+    self.gKey = (e) => {
+      if (e.code !== 'Space' && e.code !== 'ArrowUp' && e.key !== ' ') return;
+      const c = cv(); if (!c || !onScreen()) return;
+      const tag = (document.activeElement && document.activeElement.tagName) || '';
+      if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+      e.preventDefault(); act();
+    };
+    window.addEventListener('keydown', self.gKey);
+    const spawn = () => {
+      const tier = Math.min(1, st.score / 500);
+      const pool = [['cone', 34], ['waymo', 22 + tier * 8], ['tower', 18 + tier * 8], ['fog', st.score > 30 ? 16 + tier * 6 : 0]];
+      let r = Math.random() * pool.reduce((a, p) => a + p[1], 0), kind = 'cone';
+      for (const p of pool) { if ((r -= p[1]) < 0) { kind = p[0]; break; } }
+      st.obs.push({ kind, x: UW + 2 });
+      st.next = (60 + Math.random() * 80) * (st.speed / 62) * 0.85;
+    };
+    let last = null;
+    const loop = (ts) => {
+      self.gRaf = requestAnimationFrame(loop);
+      const c = cv(); if (!c) return;
+      if (!c.dataset.bound) {
+        c.dataset.bound = '1';
+        c.addEventListener('pointerdown', (e) => { e.preventDefault(); c.focus({ preventScroll: true }); act(); });
+      }
+      const cw = Math.max(90, Math.floor(c.getBoundingClientRect().width / SCALE) || 400);
+      if (c.width !== cw) { c.width = cw; c.height = H; }
+      UW = cw;
+      const dt = last === null ? 0 : Math.min(0.05, (ts - last) / 1000); last = ts;
+      if (!onScreen()) return;
+      if (st.mode === 'run') {
+        st.t += dt;
+        st.speed = Math.min(135, 62 + st.t * 2.2);
+        const dx = st.speed * dt;
+        st.x += dx; st.score = Math.floor(st.x / 8);
+        for (const o of st.obs) o.x -= dx;
+        for (const h of st.hills) h.x -= dx;
+        st.obs = st.obs.filter((o) => o.x > -15);
+        st.hills = st.hills.filter((h) => h.x + h.w > -5);
+        st.next -= dx; st.nextHill -= dx;
+        if (st.nextHill <= 0) {
+          st.hills.push({ x: UW + 4, w: 50 + Math.random() * 30, h: 3 + Math.min(4, st.score / 120) + Math.random() * 2 });
+          st.nextHill = 220 + Math.random() * 180; st.next = Math.max(st.next, 110);
+        }
+        if (st.next <= 0) { if (st.hills.some((h) => h.x + h.w > UW - 6)) st.next = 12; else spawn(); }
+        const fl = floorAt(PX + 3) - 10;
+        if (!st.ground) { st.vy += 265 * dt; st.y += st.vy * dt; if (st.y >= fl) { st.y = fl; st.vy = 0; st.ground = true; } }
+        else st.y = fl;
+        const a = { x: PX + 1, y: st.y, w: 5, h: 10 };
+        for (const o of st.obs) {
+          const s = OB[o.kind];
+          const oy = o.kind === 'fog' ? GY - 13 - s.h : GY - s.h;
+          const b = { x: o.x + 0.5, y: oy, w: s.w - 1, h: s.h };
+          if (a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y) {
+            st.mode = 'over';
+            if (st.score > st.hi) { st.hi = st.score; try { localStorage.setItem('av-game-hi', String(st.hi)); } catch (e) {} }
+          }
+        }
+      }
+      if (st.mode === 'idle') st.y = floorAt(PX + 3) - 10;
+      const g = c.getContext('2d');
+      g.fillStyle = BG; g.fillRect(0, 0, c.width, c.height);
+      g.fillStyle = K;
+      for (let ux = 0; ux < UW; ux++) g.fillRect(ux, floorAt(ux), 1, 1);
+      for (let ux = -((st.x | 0) % 17); ux < UW; ux += 17) g.fillRect(ux + 3, GY + 2, 2, 1);
+      for (let ux = -((st.x | 0) % 29); ux < UW; ux += 29) g.fillRect(ux + 11, GY + 4, 1, 1);
+      for (const o of st.obs) { const s = OB[o.kind]; draw(g, s, o.x, o.kind === 'fog' ? GY - 13 - s.h : GY - s.h); }
+      const fr = (st.mode !== 'run' || !st.ground) ? run[0] : run[1 + (Math.floor(st.t * 9) % 2)];
+      draw(g, fr, PX, st.y);
+      const pad = (n) => String(n).padStart(5, '0');
+      const hiS = 'HI ' + pad(st.hi);
+      text(g, hiS, UW - 24 - hiS.length * 4 - 4, 2, GR);
+      text(g, pad(st.score), UW - 22, 2, K);
+      if (st.mode !== 'run') {
+        const m = st.mode === 'over' ? 'GAME OVER' : 'TAP OR SPACE TO START';
+        text(g, m, Math.round(UW / 2 - m.length * 2), 12, K);
+      }
+    };
+    self.gRaf = requestAnimationFrame(loop);
+
+  }).call(self);
+})();
+</script>
+</body>
+</html>

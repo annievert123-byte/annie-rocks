@@ -872,7 +872,7 @@ class Component extends DCLogic {
     const lb = lbI >= 0 ? photos[lbI] : photos[0];
     const isGrid = this.state.view === 'grid';
     const fl = this.R.find((r) => r.key === f);
-    const notes = { home: 'SAN FRANCISCO, CA', mkt: '01 / MARKETING & BRAND', data: '02 / DATA ANALYTICS', film: '03 / CREATIVE · SHOT ON FILM', about: '04 / ABOUT' };
+    const notes = { home: '', mkt: '01 / MARKETING & BRAND', data: '02 / DATA ANALYTICS', film: '03 / CREATIVE · SHOT ON FILM', about: '04 / ABOUT' };
     const dropItems = this.bodies.map((b) => ({
       w: b.w, h: b.h,
       x: Math.round(b.x), y: Math.round(b.y),
