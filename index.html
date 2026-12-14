@@ -63,7 +63,7 @@ a{color:#111111}a:hover{color:#5E5D58}
 @media (pointer: fine){body,body *{cursor:url(/cursors/arrow.svg) 1 0,auto !important}body a,body a *,body button,body button *,body [role=button],body summary,body select,body label{cursor:url(/cursors/hand.svg) 9 0,pointer !important}body input[type=text],body input[type=email],body textarea{cursor:text !important}}
 </style>
 
-<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); }; try { if (/[?&]notme\b/.test(location.search)) localStorage.setItem('va-disable', '1'); if (/[?&]countme\b/.test(location.search)) localStorage.removeItem('va-disable'); } catch (e) {} window.va('beforeSend', function (ev) { try { if (localStorage.getItem('va-disable')) return null; } catch (e) {} return ev; });</script>
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
