@@ -446,13 +446,35 @@ class Component extends DCLogic {
     let reduce = false; try { reduce = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
     const states = new WeakMap();
     const setup = (cv) => {
-      const s = { key: cv.dataset.key, mx: -999, my: -999, hover: false, off: 0, speed: 1, w: 0, h: 0, last: performance.now() };
+      const s = { key: cv.dataset.key, mx: -999, my: -999, hover: false, off: 0, speed: 1, w: 0, h: 0, last: performance.now(), drag: null, vel: 0 };
       const mv = (e) => { const r = cv.getBoundingClientRect(); s.mx = e.clientX - r.left; s.my = e.clientY - r.top; };
-      cv.addEventListener('pointermove', mv);
-      cv.addEventListener('pointerdown', (e) => { mv(e); s.hover = true; });
+      cv.style.cursor = 'grab';
+      cv.addEventListener('pointermove', (e) => {
+        mv(e);
+        if (s.drag) {
+          const dx = e.clientX - s.drag.x, dt = Math.max(1, e.timeStamp - s.drag.t);
+          s.off -= dx; s.vel = -dx / dt * 1000; s.drag.x = e.clientX; s.drag.t = e.timeStamp;
+          if (Math.abs(e.clientX - s.drag.x0) > 4) s.drag.moved = true;
+        }
+      });
+      cv.addEventListener('pointerdown', (e) => {
+        mv(e); s.hover = true; s.drag = { x: e.clientX, x0: e.clientX, t: e.timeStamp, moved: false }; s.vel = 0;
+        try { cv.setPointerCapture(e.pointerId); } catch (er) {}
+        cv.style.cursor = 'grabbing';
+      });
+      const endDrag = (e) => {
+        if (!s.drag) return; s.drag = null; cv.style.cursor = 'grab';
+        if (e && e.pointerType !== 'mouse') { s.hover = false; s.mx = -999; s.my = -999; }
+      };
+      cv.addEventListener('pointerup', endDrag);
+      cv.addEventListener('pointercancel', endDrag);
       cv.addEventListener('pointerenter', (e) => { mv(e); s.hover = true; });
-      cv.addEventListener('pointerleave', () => { s.hover = false; s.mx = -999; s.my = -999; });
-      cv.addEventListener('pointerup', (e) => { if (e.pointerType !== 'mouse') { s.hover = false; s.mx = -999; s.my = -999; } });
+      cv.addEventListener('pointerleave', () => { if (s.drag) return; s.hover = false; s.mx = -999; s.my = -999; });
+      cv.addEventListener('wheel', (e) => {
+        const dx = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : (e.shiftKey ? e.deltaY : 0);
+        if (!dx) return;
+        e.preventDefault(); s.off += dx; s.vel = 0;
+      }, { passive: false });
       states.set(cv, s); return s;
     };
     const build = (s) => {
@@ -503,8 +525,11 @@ class Component extends DCLogic {
         const g = cv.getContext('2d'); g.setTransform(s.dpr, 0, 0, s.dpr, 0, 0);
         const dt = Math.min(0.05, (now - s.last) / 1000); s.last = now;
         s.speed += ((s.hover ? 0.3 : 1) - s.speed) * 0.08;
-        if (!reduce) s.off += 46 * s.speed * dt;
-        if (s.off > s.loopW) s.off -= s.loopW;
+        if (!s.drag) {
+          if (Math.abs(s.vel) > 5) { s.off += s.vel * dt; s.vel *= Math.pow(0.04, dt); }
+          else { s.vel = 0; if (!reduce) s.off += 46 * s.speed * dt; }
+        }
+        s.off = ((s.off % s.loopW) + s.loopW) % s.loopW;
         g.fillStyle = '#111111'; g.fillRect(0, 0, s.w, s.h);
         draw(g, s);
       }
