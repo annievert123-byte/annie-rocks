@@ -23,6 +23,7 @@ a{color:#111111}a:hover{color:#5E5D58}
 .av-card img{transition:transform 500ms cubic-bezier(.2,.7,.2,1),filter 500ms}
 .av-card:hover img{transform:scale(1.08);filter:saturate(1.25)}
 .av-card:focus-visible{outline:2px solid #FF4F1F;outline-offset:4px}
+html,body{overflow-anchor:none}
 @keyframes av-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 .av-track{animation:av-marquee 30s linear infinite}
 @keyframes av-pulse{0%{box-shadow:0 0 0 0 rgba(255,79,31,.6)}70%{box-shadow:0 0 0 10px rgba(255,79,31,0)}100%{box-shadow:0 0 0 0 rgba(255,79,31,0)}}
@@ -194,7 +195,10 @@ class Component extends DCLogic {
     this.go = (lane) => {
       this.setState({ lane, lb: -1 });
       try { const hm = { mkt: '#marketing', data: '#data', film: '#creative', about: '#about' }; history.replaceState(null, '', hm[lane] || location.pathname + location.search); } catch (e) {}
-      try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, 0); }
+      const toTop = () => { try { window.scrollTo({ top: 0, left: 0, behavior: 'instant' }); } catch (e) { window.scrollTo(0, 0); } document.documentElement.scrollTop = 0; if (document.body) document.body.scrollTop = 0; };
+      toTop();
+      setTimeout(() => requestAnimationFrame(toTop), 0);
+      setTimeout(toTop, 120);
     };
     this.CV = {
       sheet: [
