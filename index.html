@@ -48,6 +48,19 @@ html,body{overflow-anchor:none}
 .av-masonry{column-count:3;column-gap:16px}
 .av-sprockets{background-image:repeating-linear-gradient(90deg,transparent 0 10px,#F4F3EF 10px 22px,transparent 22px 34px);background-size:34px 10px;background-repeat:repeat-x}
 .av-navbtn:hover{border-color:#111111 !important}
+/* keycap buttons */
+.av-cta,.av-ghost,.av-ghost-inv,.av-navbtn,.av-chip{border-radius:12px !important;box-shadow:inset 0 -4px 0 rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.35);transition:transform 70ms ease,box-shadow 70ms ease,background 150ms,color 150ms}
+.av-ghost-inv,.av-chip,a.av-ghost[href^="mailto"]{box-shadow:inset 0 -4px 0 rgba(255,255,255,.16),inset 0 1px 0 rgba(255,255,255,.08)}
+.av-cta:hover,.av-ghost:hover{box-shadow:inset 0 -4px 0 rgba(255,255,255,.2),inset 0 1px 0 rgba(255,255,255,.08)}
+.av-ghost-inv:hover{box-shadow:inset 0 -4px 0 rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.35)}
+.av-navbtn{box-shadow:none}
+.av-navbtn:hover{box-shadow:inset 0 -3px 0 rgba(0,0,0,.14)}
+.av-navbtn[aria-pressed="true"]{box-shadow:inset 0 -3px 0 rgba(255,255,255,.18)}
+.av-cta:active,.av-ghost:active,.av-ghost-inv:active,.av-navbtn:active,.av-chip:active,.av-key-down{transform:translateY(3px) !important;box-shadow:inset 0 -1px 0 rgba(0,0,0,.25) !important}
+.av-next:active>span:last-child{transform:translateY(3px)}
+.av-next>span:last-child{transition:transform 70ms ease}
+.av-door:active{transform:translateY(-1px) !important;transition-duration:60ms !important}
+@media (prefers-reduced-motion:reduce){.av-cta:active,.av-ghost:active,.av-ghost-inv:active,.av-navbtn:active,.av-chip:active,.av-key-down{transform:none !important}}
 .av-next:hover{background:#111111 !important;color:#F4F3EF !important}
 .av-ease:hover{background:#111111 !important;color:#F4F3EF !important}
 .av-ease:hover .av-ease-sub{color:#B9B7B0 !important}
@@ -427,6 +440,7 @@ class Component extends DCLogic {
     window.addEventListener('hashchange', this.onHash);
     this.logoInit();
     this.dustInit();
+    this.keyInit();
     this.risoInit();
     this.tickClock();
     this.clockT = setInterval(() => this.tickClock(), 1000);
@@ -437,6 +451,34 @@ class Component extends DCLogic {
     }
   }
   // Pixel wordmark: lowercase pixels that rain down and stack into place
+  keyInit() {
+    let ac = null;
+    const SEL = '.av-cta,.av-ghost,.av-ghost-inv,.av-navbtn,.av-chip,.av-next,.av-door';
+    const click = (low) => {
+      try {
+        ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+        if (ac.state === 'suspended') ac.resume();
+        const len = Math.floor(ac.sampleRate * 0.028), b = ac.createBuffer(1, len, ac.sampleRate), d = b.getChannelData(0);
+        for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 6);
+        const src = ac.createBufferSource(); src.buffer = b;
+        const f = ac.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = low ? 1500 : 2500; f.Q.value = 1.2;
+        const gn = ac.createGain(); gn.gain.value = 0.12;
+        src.connect(f); f.connect(gn); gn.connect(ac.destination); src.start();
+      } catch (e) {}
+    };
+    this.keyDown = (e) => {
+      if (e.pointerType && e.pointerType !== 'mouse') return;
+      const el = e.target && e.target.closest && e.target.closest(SEL); if (!el) return;
+      click(el.classList.contains('av-next') || el.classList.contains('av-door'));
+    };
+    this.keyKey = (e) => {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      const el = document.activeElement; if (!el || !el.matches || !el.matches(SEL)) return;
+      el.classList.add('av-key-down'); setTimeout(() => el.classList.remove('av-key-down'), 110);
+    };
+    document.addEventListener('pointerdown', this.keyDown);
+    document.addEventListener('keydown', this.keyKey);
+  }
   dustInit() {
     const OR = '#FF4F1F', CR = '#F4F3EF';
     const WORDS = {
@@ -807,6 +849,8 @@ class Component extends DCLogic {
   componentWillUnmount() {
     window.removeEventListener("hashchange", this.onHash);
     if (this.dustRaf) cancelAnimationFrame(this.dustRaf);
+    if (this.keyDown) document.removeEventListener('pointerdown', this.keyDown);
+    if (this.keyKey) document.removeEventListener('keydown', this.keyKey);
     if (this.risoRaf) cancelAnimationFrame(this.risoRaf);
     if (this.aRaf) cancelAnimationFrame(this.aRaf);
     window.removeEventListener('scroll', this.onScroll, true);
