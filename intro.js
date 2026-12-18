@@ -1,7 +1,9 @@
 /* annie.rocks intro: pixel loading bar, then the logo drops in. Once per visit; click or any key skips. */
 (function () {
   try {
-    if (sessionStorage.getItem('av-intro')) return;
+    var ext = false;
+    try { ext = !!document.referrer && new URL(document.referrer).host !== location.host; } catch (e) {}
+    if (sessionStorage.getItem('av-intro') && !ext) return;
     if (location.hash) return;
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     sessionStorage.setItem('av-intro', '1');
